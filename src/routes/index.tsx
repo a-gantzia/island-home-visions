@@ -158,6 +158,30 @@ function Index() {
         </div>
       </section>
 
+      <section id="family" className="mx-auto max-w-[1600px] px-5 py-24 md:px-10 md:py-40">
+        <div className="grid gap-12 md:grid-cols-12">
+          <div className="md:col-span-3">
+            <p className="text-xs uppercase text-muted-foreground">03 / {t.familyLabel}</p>
+            <p className="mt-6 font-display text-2xl font-light text-primary md:text-3xl">{t.familyYears}</p>
+          </div>
+          <div className="md:col-span-8 md:col-start-5">
+            <h2 data-reveal className="reveal-text font-display text-4xl font-light leading-tight md:text-6xl">{t.familyTitle}</h2>
+            <p className="mt-8 max-w-2xl text-base leading-8 text-muted-foreground md:text-lg">{t.familyBody}</p>
+            <ol className="mt-12 grid gap-6 md:grid-cols-2">
+              {t.team.map((member) => (
+                <li key={member.name} className="border border-border p-8 md:p-10">
+                  <div className="flex aspect-[4/5] items-center justify-center bg-muted text-muted-foreground" aria-hidden="true">
+                    <UserRound size={48} strokeWidth={1} />
+                  </div>
+                  <h3 className="mt-6 font-display text-2xl font-light md:text-3xl">{member.name}</h3>
+                  <p className="mt-2 text-xs uppercase text-muted-foreground">{member.role}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
+      </section>
+
       <section id="services" className="mx-auto max-w-[1600px] px-5 py-24 md:px-10 md:py-40">
         <div className="grid gap-12 md:grid-cols-12">
           <p className="text-xs uppercase text-muted-foreground md:col-span-4">03 / {t.servicesLabel}</p>
