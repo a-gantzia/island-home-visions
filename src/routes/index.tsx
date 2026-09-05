@@ -184,7 +184,7 @@ function Index() {
 
       <section id="services" className="mx-auto max-w-[1600px] px-5 py-24 md:px-10 md:py-40">
         <div className="grid gap-12 md:grid-cols-12">
-          <p className="text-xs uppercase text-muted-foreground md:col-span-4">03 / {t.servicesLabel}</p>
+          <p className="text-xs uppercase text-muted-foreground md:col-span-4">04 / {t.servicesLabel}</p>
           <ol className="divide-y divide-border border-y border-border md:col-span-8">
             {t.services.map((service, index) => <li key={service} className="flex items-center justify-between py-7 md:py-9"><span className="font-display text-2xl font-light md:text-4xl">{service}</span><span className="text-xs text-primary">0{index + 1}</span></li>)}
           </ol>
@@ -195,7 +195,7 @@ function Index() {
         <img src={terrace.url} alt="Terrace overlooking the Leros coastline" width={1600} height={1200} loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
         <div className="absolute inset-0 bg-hero-shade" />
         <div className="relative z-10 mx-auto flex min-h-[80svh] max-w-[1600px] flex-col justify-between px-5 py-16 text-hero-foreground md:px-10 md:py-20">
-          <p className="text-xs uppercase text-hero-foreground/70">04 / Contact</p>
+          <p className="text-xs uppercase text-hero-foreground/70">05 / Contact</p>
           <div>
             <h2 data-reveal className="reveal-text max-w-5xl font-display text-5xl font-light leading-[0.95] md:text-8xl">{t.closing}</h2>
             <a href="mailto:studio@katoikia.gr.com" className="mt-10 inline-flex items-center gap-3 border-b border-hero-foreground pb-2 text-sm uppercase">{t.contact} <ArrowUpRight size={17} /></a>
