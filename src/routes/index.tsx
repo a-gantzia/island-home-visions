@@ -1,24 +1,172 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { ArrowDown, ArrowUpRight, Menu, X } from "lucide-react";
+import { useEffect, useState } from "react";
 
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+import courtyard from "../assets/katoikia-courtyard.jpg.asset.json";
+import door from "../assets/katoikia-door.jpg.asset.json";
+import hero from "../assets/katoikia-hero.jpg.asset.json";
+import terrace from "../assets/katoikia-terrace.jpg.asset.json";
+
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "Katoikia Leros — Traditional Island Architecture" },
+      { name: "description", content: "Architecture and restoration of traditional houses on Leros, shaped by island light, local stone and the Aegean." },
+      { property: "og:title", content: "Katoikia Leros — Traditional Island Architecture" },
+      { property: "og:description", content: "Traditional houses, restored and reimagined on the island of Leros." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
+type Language = "el" | "en";
+
+const copy = {
+  en: {
+    nav: ["Projects", "Studio", "Services", "Contact"],
+    eyebrow: "Architecture · Leros, Greece",
+    hero: "Houses shaped by island light.",
+    scroll: "Discover",
+    intro: "We restore and design houses that belong to Leros — grounded in local craft, attentive to climate, and open to the Aegean.",
+    projects: "Selected houses",
+    projectNames: ["House above Pandeli", "The White Courtyard", "Alinda Terrace"],
+    projectTypes: ["Restoration · 2025", "Renovation · 2024", "New residence · 2026"],
+    studioLabel: "The studio",
+    studioTitle: "A quiet architecture, rooted in place.",
+    studioBody: "Katoikia Leros is an island architecture practice devoted to the thoughtful restoration of traditional homes and the design of new residences with an old soul. We work with lime, stone, timber, shadow and wind — materials that have always belonged here.",
+    servicesLabel: "What we do",
+    services: ["Restoration", "New residences", "Planning & permits", "Interior architecture"],
+    closing: "Your house on Leros begins with a conversation.",
+    contact: "Start a project",
+    location: "Leros · Dodecanese · Greece",
+  },
+  el: {
+    nav: ["Έργα", "Γραφείο", "Υπηρεσίες", "Επικοινωνία"],
+    eyebrow: "Αρχιτεκτονική · Λέρος",
+    hero: "Κατοικίες πλασμένες από το φως του νησιού.",
+    scroll: "Ανακαλύψτε",
+    intro: "Αποκαθιστούμε και σχεδιάζουμε κατοικίες που ανήκουν στη Λέρο — με σεβασμό στην τοπική τέχνη, το κλίμα και το Αιγαίο.",
+    projects: "Επιλεγμένες κατοικίες",
+    projectNames: ["Κατοικία στο Παντέλι", "Η Λευκή Αυλή", "Βεράντα στην Άλιντα"],
+    projectTypes: ["Αποκατάσταση · 2025", "Ανακαίνιση · 2024", "Νέα κατοικία · 2026"],
+    studioLabel: "Το γραφείο",
+    studioTitle: "Ήσυχη αρχιτεκτονική, ριζωμένη στον τόπο.",
+    studioBody: "Το Katoikia Leros είναι ένα αρχιτεκτονικό γραφείο αφιερωμένο στην προσεκτική αποκατάσταση παραδοσιακών σπιτιών και στον σχεδιασμό νέων κατοικιών με παλιά ψυχή. Δουλεύουμε με ασβέστη, πέτρα, ξύλο, σκιά και άνεμο — υλικά που ανήκαν πάντα εδώ.",
+    servicesLabel: "Υπηρεσίες",
+    services: ["Αποκατάσταση", "Νέες κατοικίες", "Μελέτη & άδειες", "Εσωτερική αρχιτεκτονική"],
+    closing: "Το σπίτι σας στη Λέρο ξεκινά με μια συζήτηση.",
+    contact: "Ξεκινήστε ένα έργο",
+    location: "Λέρος · Δωδεκάνησα · Ελλάδα",
+  },
+} as const;
+
 function Index() {
+  const [language, setLanguage] = useState<Language>("en");
+  const [menuOpen, setMenuOpen] = useState(false);
+  const t = copy[language];
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => entries.forEach((entry) => entry.isIntersecting && entry.target.classList.add("is-visible")),
+      { threshold: 0.14 },
+    );
+    document.querySelectorAll("[data-reveal]").forEach((element) => observer.observe(element));
+    return () => observer.disconnect();
+  }, []);
+
+  const setLang = (next: Language) => {
+    setLanguage(next);
+    document.documentElement.lang = next;
+  };
+
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <main className="overflow-clip bg-background text-foreground">
+      <header className="fixed inset-x-0 top-0 z-50 border-b border-hero-foreground/20 bg-hero-overlay backdrop-blur-md">
+        <div className="mx-auto flex h-20 max-w-[1600px] items-center justify-between px-5 md:px-10">
+          <a href="#top" className="font-display text-xl font-semibold text-hero-foreground">KATOIKIA <span className="font-light">LEROS</span></a>
+          <nav className="hidden items-center gap-8 md:flex">
+            {["projects", "studio", "services", "contact"].map((id, index) => (
+              <a key={id} href={`#${id}`} className="text-xs font-medium uppercase text-hero-foreground/80 transition-colors hover:text-hero-foreground">{t.nav[index]}</a>
+            ))}
+          </nav>
+          <div className="flex items-center gap-4">
+            <div className="flex items-center text-[11px] font-semibold text-hero-foreground">
+              <button aria-pressed={language === "el"} onClick={() => setLang("el")} className={`px-2 py-1 ${language === "el" ? "opacity-100" : "opacity-50"}`}>ΕΛ</button>
+              <span className="opacity-40">/</span>
+              <button aria-pressed={language === "en"} onClick={() => setLang("en")} className={`px-2 py-1 ${language === "en" ? "opacity-100" : "opacity-50"}`}>EN</button>
+            </div>
+            <button aria-label={menuOpen ? "Close menu" : "Open menu"} onClick={() => setMenuOpen(!menuOpen)} className="text-hero-foreground md:hidden">{menuOpen ? <X /> : <Menu />}</button>
+          </div>
+        </div>
+        {menuOpen && <nav className="border-t border-hero-foreground/20 bg-primary px-5 py-6 md:hidden">{["projects", "studio", "services", "contact"].map((id, index) => <a key={id} href={`#${id}`} onClick={() => setMenuOpen(false)} className="block py-3 text-sm uppercase text-primary-foreground">{t.nav[index]}</a>)}</nav>}
+      </header>
+
+      <section id="top" className="hero-scene relative flex min-h-[96svh] items-end overflow-hidden">
+        <img src={hero.url} alt="Whitewashed island house overlooking the Aegean Sea" width={1920} height={1280} className="hero-image absolute inset-0 h-full w-full object-cover" />
+        <div className="absolute inset-0 bg-hero-shade" />
+        <div aria-hidden="true" className="hero-outline-word absolute inset-x-0 top-[24%] z-10 text-center font-display font-light">KATOIKIA</div>
+        <div className="relative z-10 mx-auto w-full max-w-[1600px] px-5 pb-10 pt-32 md:px-10 md:pb-12">
+          <p className="mb-6 text-xs font-medium uppercase text-hero-foreground/80">{t.eyebrow}</p>
+          <h1 className="hero-title max-w-[13ch] font-display font-light leading-[0.85] text-hero-foreground">{t.hero}</h1>
+          <div className="mt-12 flex items-end justify-between border-t border-hero-foreground/40 pt-5">
+            <span className="max-w-sm text-sm leading-relaxed text-hero-foreground/80">Katoikia.gr.com</span>
+            <a href="#introduction" className="flex items-center gap-2 text-xs uppercase text-hero-foreground"><ArrowDown size={16} /> {t.scroll}</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="introduction" className="mx-auto max-w-[1600px] px-5 py-24 md:px-10 md:py-40">
+        <p data-reveal className="reveal-text max-w-5xl font-display text-4xl font-light leading-tight md:text-7xl">{t.intro}</p>
+      </section>
+
+      <section id="projects" className="pb-28 md:pb-44">
+        <div className="mx-auto mb-12 flex max-w-[1600px] items-end justify-between px-5 md:px-10">
+          <h2 className="font-display text-4xl font-light md:text-6xl">{t.projects}</h2><span className="text-xs text-muted-foreground">01—03</span>
+        </div>
+        <div className="project-grid mx-auto grid max-w-[1600px] gap-6 px-5 md:grid-cols-12 md:px-10">
+          <Project image={courtyard.url} alt="Restored white Leros courtyard" title={t.projectNames[0]} meta={t.projectTypes[0]} className="md:col-span-7" width={1280} height={1600} />
+          <Project image={door.url} alt="Blue arched door in a traditional house" title={t.projectNames[1]} meta={t.projectTypes[1]} className="md:col-span-5 md:pt-32" width={1280} height={1600} />
+          <Project image={terrace.url} alt="Aegean terrace with blue shutters" title={t.projectNames[2]} meta={t.projectTypes[2]} className="md:col-span-9 md:col-start-3 md:pt-24" width={1600} height={1200} landscape />
+        </div>
+      </section>
+
+      <section id="studio" className="bg-primary py-24 text-primary-foreground md:py-40">
+        <div className="mx-auto grid max-w-[1600px] gap-12 px-5 md:grid-cols-12 md:px-10">
+          <p className="text-xs uppercase text-primary-foreground/60 md:col-span-3">02 / {t.studioLabel}</p>
+          <div className="md:col-span-8 md:col-start-5">
+            <h2 data-reveal className="reveal-text font-display text-4xl font-light leading-tight md:text-7xl">{t.studioTitle}</h2>
+            <p className="mt-10 max-w-2xl text-base leading-8 text-primary-foreground/70 md:text-lg">{t.studioBody}</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="services" className="mx-auto max-w-[1600px] px-5 py-24 md:px-10 md:py-40">
+        <div className="grid gap-12 md:grid-cols-12">
+          <p className="text-xs uppercase text-muted-foreground md:col-span-4">03 / {t.servicesLabel}</p>
+          <ol className="divide-y divide-border border-y border-border md:col-span-8">
+            {t.services.map((service, index) => <li key={service} className="flex items-center justify-between py-7 md:py-9"><span className="font-display text-2xl font-light md:text-4xl">{service}</span><span className="text-xs text-primary">0{index + 1}</span></li>)}
+          </ol>
+        </div>
+      </section>
+
+      <section id="contact" className="relative min-h-[80svh] overflow-hidden">
+        <img src={terrace.url} alt="Terrace overlooking the Leros coastline" width={1600} height={1200} loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+        <div className="absolute inset-0 bg-hero-shade" />
+        <div className="relative z-10 mx-auto flex min-h-[80svh] max-w-[1600px] flex-col justify-between px-5 py-16 text-hero-foreground md:px-10 md:py-20">
+          <p className="text-xs uppercase text-hero-foreground/70">04 / Contact</p>
+          <div>
+            <h2 data-reveal className="reveal-text max-w-5xl font-display text-5xl font-light leading-[0.95] md:text-8xl">{t.closing}</h2>
+            <a href="mailto:studio@katoikia.gr.com" className="mt-10 inline-flex items-center gap-3 border-b border-hero-foreground pb-2 text-sm uppercase">{t.contact} <ArrowUpRight size={17} /></a>
+          </div>
+          <div className="flex flex-col justify-between gap-3 border-t border-hero-foreground/30 pt-5 text-xs text-hero-foreground/70 md:flex-row"><span>{t.location}</span><span>studio@katoikia.gr.com</span><span>© 2026 Katoikia Leros</span></div>
+        </div>
+      </section>
+    </main>
   );
+}
+
+function Project({ image, alt, title, meta, className, width, height, landscape = false }: { image: string; alt: string; title: string; meta: string; className: string; width: number; height: number; landscape?: boolean }) {
+  return <article data-reveal className={`project-card ${className}`}><div className={`image-reveal overflow-hidden ${landscape ? "aspect-[4/3] md:aspect-[16/9]" : "aspect-[4/5]"}`}><img src={image} alt={alt} width={width} height={height} loading="lazy" className="h-full w-full object-cover" /></div><div className="mt-4 flex items-start justify-between gap-4"><h3 className="font-display text-2xl font-light md:text-3xl">{title}</h3><p className="pt-2 text-right text-[10px] uppercase text-muted-foreground">{meta}</p></div></article>;
 }
