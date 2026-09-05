@@ -25,7 +25,7 @@ type Language = "el" | "en";
 
 const copy = {
   en: {
-    nav: ["Projects", "Studio", "Services", "Contact"],
+    nav: ["Projects", "Studio", "Family", "Services", "Contact"],
     eyebrow: "Architecture · Leros, Greece",
     hero: "Houses shaped by island light.",
     scroll: "Discover",
@@ -36,6 +36,14 @@ const copy = {
     studioLabel: "The studio",
     studioTitle: "A quiet architecture, rooted in place.",
     studioBody: "Katoikia Leros is an island architecture practice devoted to the thoughtful restoration of traditional homes and the design of new residences with an old soul. We work with lime, stone, timber, shadow and wind — materials that have always belonged here.",
+    familyLabel: "The family",
+    familyTitle: "A family practice, more than thirty years on Leros.",
+    familyBody: "Three decades of building on the island, passed from one generation to the next. The same hands, the same care, the same respect for how a house should sit in the landscape.",
+    familyYears: "30+ years of experience",
+    team: [
+      { name: "Dionysis Gantzias", role: "Civil Engineer" },
+      { name: "Spyros Gantzias", role: "Civil Engineer · studying Architecture" },
+    ],
     servicesLabel: "What we do",
     services: ["Restoration", "New residences", "Planning & permits", "Interior architecture"],
     closing: "Your house on Leros begins with a conversation.",
@@ -43,7 +51,7 @@ const copy = {
     location: "Leros · Dodecanese · Greece",
   },
   el: {
-    nav: ["Έργα", "Γραφείο", "Υπηρεσίες", "Επικοινωνία"],
+    nav: ["Έργα", "Γραφείο", "Οικογένεια", "Υπηρεσίες", "Επικοινωνία"],
     eyebrow: "Αρχιτεκτονική · Λέρος",
     hero: "Κατοικίες πλασμένες από το φως του νησιού.",
     scroll: "Ανακαλύψτε",
@@ -54,6 +62,14 @@ const copy = {
     studioLabel: "Το γραφείο",
     studioTitle: "Ήσυχη αρχιτεκτονική, ριζωμένη στον τόπο.",
     studioBody: "Το Katoikia Leros είναι ένα αρχιτεκτονικό γραφείο αφιερωμένο στην προσεκτική αποκατάσταση παραδοσιακών σπιτιών και στον σχεδιασμό νέων κατοικιών με παλιά ψυχή. Δουλεύουμε με ασβέστη, πέτρα, ξύλο, σκιά και άνεμο — υλικά που ανήκαν πάντα εδώ.",
+    familyLabel: "Η οικογένεια",
+    familyTitle: "Οικογενειακό γραφείο, πάνω από τριάντα χρόνια στη Λέρο.",
+    familyBody: "Τρεις δεκαετίες δουλειάς στο νησί, από τη μια γενιά στην επόμενη. Τα ίδια χέρια, η ίδια φροντίδα, ο ίδιος σεβασμός στο πώς κάθεται ένα σπίτι στο τοπίο.",
+    familyYears: "30+ χρόνια εμπειρίας",
+    team: [
+      { name: "Διονύσης Γκαντζιάς", role: "Πολιτικός Μηχανικός" },
+      { name: "Σπύρος Γκαντζιάς", role: "Πολιτικός Μηχανικός · σπουδές Αρχιτεκτονικής" },
+    ],
     servicesLabel: "Υπηρεσίες",
     services: ["Αποκατάσταση", "Νέες κατοικίες", "Μελέτη & άδειες", "Εσωτερική αρχιτεκτονική"],
     closing: "Το σπίτι σας στη Λέρο ξεκινά με μια συζήτηση.",
