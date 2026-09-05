@@ -55,6 +55,9 @@ const copy = {
     projects: "Selected houses",
     projectNames: ["House above Pandeli", "The White Courtyard", "Alinda Terrace"],
     projectTypes: ["Restoration · 2025", "Renovation · 2024", "New residence · 2026"],
+    viewGallery: "View photos",
+    galleryHint: "5 photographs of this house",
+
     studioLabel: "The studio",
     studioTitle: "A quiet architecture, rooted in place.",
     studioBody: "Katoikia Leros is an island architecture practice devoted to the thoughtful restoration of traditional homes and the design of new residences with an old soul. We work with lime, stone, timber, shadow and wind — materials that have always belonged here.",
@@ -81,6 +84,9 @@ const copy = {
     projects: "Επιλεγμένες κατοικίες",
     projectNames: ["Κατοικία στο Παντέλι", "Η Λευκή Αυλή", "Βεράντα στην Άλιντα"],
     projectTypes: ["Αποκατάσταση · 2025", "Ανακαίνιση · 2024", "Νέα κατοικία · 2026"],
+    viewGallery: "Δείτε φωτογραφίες",
+    galleryHint: "5 φωτογραφίες της κατοικίας",
+
     studioLabel: "Το γραφείο",
     studioTitle: "Ήσυχη αρχιτεκτονική, ριζωμένη στον τόπο.",
     studioBody: "Το Katoikia Leros είναι ένα αρχιτεκτονικό γραφείο αφιερωμένο στην προσεκτική αποκατάσταση παραδοσιακών σπιτιών και στον σχεδιασμό νέων κατοικιών με παλιά ψυχή. Δουλεύουμε με ασβέστη, πέτρα, ξύλο, σκιά και άνεμο — υλικά που ανήκαν πάντα εδώ.",
