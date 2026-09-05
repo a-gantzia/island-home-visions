@@ -109,6 +109,8 @@ const copy = {
 function Index() {
   const [language, setLanguage] = useState<Language>("en");
   const [menuOpen, setMenuOpen] = useState(false);
+  const [openProject, setOpenProject] = useState<number | null>(null);
+
   const t = copy[language];
 
   useEffect(() => {
@@ -170,9 +172,10 @@ function Index() {
           <h2 className="font-display text-4xl font-light md:text-6xl">{t.projects}</h2><span className="text-xs text-muted-foreground">01—03</span>
         </div>
         <div className="project-grid mx-auto grid max-w-[1600px] gap-6 px-5 md:grid-cols-12 md:px-10">
-          <Project image={courtyard.url} alt="Restored white Leros courtyard" title={t.projectNames[0]} meta={t.projectTypes[0]} className="md:col-span-7" width={1280} height={1600} />
-          <Project image={door.url} alt="Blue arched door in a traditional house" title={t.projectNames[1]} meta={t.projectTypes[1]} className="md:col-span-5 md:pt-32" width={1280} height={1600} />
-          <Project image={terrace.url} alt="Aegean terrace with blue shutters" title={t.projectNames[2]} meta={t.projectTypes[2]} className="md:col-span-9 md:col-start-3 md:pt-24" width={1600} height={1200} landscape />
+          <Project image={courtyard.url} alt="Restored white Leros courtyard" title={t.projectNames[0]} meta={t.projectTypes[0]} cta={t.viewGallery} onOpen={() => setOpenProject(0)} className="md:col-span-7" width={1280} height={1600} />
+          <Project image={door.url} alt="Blue arched door in a traditional house" title={t.projectNames[1]} meta={t.projectTypes[1]} cta={t.viewGallery} onOpen={() => setOpenProject(1)} className="md:col-span-5 md:pt-32" width={1280} height={1600} />
+          <Project image={terrace.url} alt="Aegean terrace with blue shutters" title={t.projectNames[2]} meta={t.projectTypes[2]} cta={t.viewGallery} onOpen={() => setOpenProject(2)} className="md:col-span-9 md:col-start-3 md:pt-24" width={1600} height={1200} landscape />
+
         </div>
       </section>
 
