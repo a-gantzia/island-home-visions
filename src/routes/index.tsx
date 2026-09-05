@@ -234,10 +234,59 @@ function Index() {
           <div className="flex flex-col justify-between gap-3 border-t border-hero-foreground/30 pt-5 text-xs text-hero-foreground/70 md:flex-row"><span>{t.location}</span><span>studio@katoikia.gr.com</span><span>© 2026 Katoikia Leros</span></div>
         </div>
       </section>
+
+      <Dialog open={openProject !== null} onOpenChange={(open) => !open && setOpenProject(null)}>
+        <DialogContent className="max-w-[95vw] border-border bg-background p-6 md:max-w-5xl md:p-10">
+          <DialogTitle className="font-display text-2xl font-light md:text-3xl">
+            {openProject !== null ? t.projectNames[openProject] : ""}
+          </DialogTitle>
+          <DialogDescription className="text-xs uppercase text-muted-foreground">
+            {openProject !== null ? `${t.projectTypes[openProject]} · ${t.galleryHint}` : ""}
+          </DialogDescription>
+          {openProject !== null && (
+            <Carousel className="mt-4">
+              <CarouselContent>
+                {galleries[openProject].map((src, index) => (
+                  <CarouselItem key={src}>
+                    <div className="aspect-[4/3] overflow-hidden bg-muted">
+                      <img
+                        src={src}
+                        alt={`${t.projectNames[openProject]} — ${index + 1}`}
+                        width={1600}
+                        height={1200}
+                        loading="lazy"
+                        className="h-full w-full object-cover"
+                      />
+                    </div>
+                  </CarouselItem>
+                ))}
+              </CarouselContent>
+              <CarouselPrevious className="left-3" />
+              <CarouselNext className="right-3" />
+            </Carousel>
+          )}
+        </DialogContent>
+      </Dialog>
     </main>
   );
 }
 
-function Project({ image, alt, title, meta, className, width, height, landscape = false }: { image: string; alt: string; title: string; meta: string; className: string; width: number; height: number; landscape?: boolean }) {
-  return <article data-reveal className={`project-card ${className}`}><div className={`image-reveal overflow-hidden ${landscape ? "aspect-[4/3] md:aspect-[16/9]" : "aspect-[4/5]"}`}><img src={image} alt={alt} width={width} height={height} loading="lazy" className="h-full w-full object-cover" /></div><div className="mt-4 flex items-start justify-between gap-4"><h3 className="font-display text-2xl font-light md:text-3xl">{title}</h3><p className="pt-2 text-right text-[10px] uppercase text-muted-foreground">{meta}</p></div></article>;
+function Project({ image, alt, title, meta, cta, onOpen, className, width, height, landscape = false }: { image: string; alt: string; title: string; meta: string; cta: string; onOpen: () => void; className: string; width: number; height: number; landscape?: boolean }) {
+  return (
+    <article data-reveal className={`project-card ${className}`}>
+      <button type="button" onClick={onOpen} className="group block w-full text-left">
+        <div className={`image-reveal overflow-hidden ${landscape ? "aspect-[4/3] md:aspect-[16/9]" : "aspect-[4/5]"}`}>
+          <img src={image} alt={alt} width={width} height={height} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
+        </div>
+        <div className="mt-4 flex items-start justify-between gap-4">
+          <div>
+            <h3 className="font-display text-2xl font-light md:text-3xl">{title}</h3>
+            <span className="mt-2 inline-flex items-center gap-2 text-[11px] uppercase text-primary opacity-70 transition-opacity group-hover:opacity-100">{cta} <ArrowUpRight size={14} /></span>
+          </div>
+          <p className="pt-2 text-right text-[10px] uppercase text-muted-foreground">{meta}</p>
+        </div>
+      </button>
+    </article>
+  );
 }
+
