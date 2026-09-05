@@ -106,6 +106,7 @@ function Index() {
       <section id="top" className="hero-scene relative flex min-h-[96svh] items-end overflow-hidden">
         <img src={hero.url} alt="Whitewashed island house overlooking the Aegean Sea" width={1920} height={1280} className="hero-image absolute inset-0 h-full w-full object-cover" />
         <div className="absolute inset-0 bg-hero-shade" />
+        <div aria-hidden="true" className="hero-outline-word absolute inset-x-0 top-[24%] z-10 text-center font-display font-light">KATOIKIA</div>
         <div className="relative z-10 mx-auto w-full max-w-[1600px] px-5 pb-10 pt-32 md:px-10 md:pb-12">
           <p className="mb-6 text-xs font-medium uppercase text-hero-foreground/80">{t.eyebrow}</p>
           <h1 className="hero-title max-w-[13ch] font-display font-light leading-[0.85] text-hero-foreground">{t.hero}</h1>

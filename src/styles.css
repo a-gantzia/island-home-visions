@@ -87,6 +87,8 @@
   --hero-foreground: oklch(0.99 0.004 230);
   --hero-overlay: oklch(0.18 0.06 245 / 36%);
   --hero-shade: linear-gradient(to top, oklch(0.12 0.04 245 / 66%), oklch(0.18 0.03 245 / 4%) 68%);
+  --hero-glass: oklch(1 0 0 / 8%);
+  --hero-line: oklch(1 0 0 / 64%);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -161,6 +163,14 @@
 }
 
 .hero-title { font-size: clamp(3.4rem, 9vw, 9rem); }
+.hero-outline-word {
+  color: var(--hero-glass);
+  font-size: clamp(4rem, 15vw, 14rem);
+  line-height: .8;
+  -webkit-text-stroke: 1px var(--hero-line);
+  text-stroke: 1px var(--hero-line);
+  pointer-events: none;
+}
 .hero-image { animation: hero-settle 1.5s cubic-bezier(.2,.7,.2,1) both; }
 .reveal-text { opacity: .12; transform: translateY(36px); transition: opacity 1s ease, transform 1s cubic-bezier(.2,.7,.2,1); }
 .reveal-text.is-visible { opacity: 1; transform: translateY(0); }
