@@ -246,7 +246,7 @@ function Index() {
           {openProject !== null && (
             <Carousel className="mt-4">
               <CarouselContent>
-                {galleries[openProject].map((src, index) => (
+                {(galleries[openProject] ?? []).map((src, index) => (
                   <CarouselItem key={src}>
                     <div className="aspect-[4/3] overflow-hidden bg-muted">
                       <img
