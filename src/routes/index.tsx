@@ -103,7 +103,7 @@ function Index() {
         <div className="mx-auto flex h-20 max-w-[1600px] items-center justify-between px-5 md:px-10">
           <a href="#top" className="font-display text-xl font-semibold text-hero-foreground">KATOIKIA <span className="font-light">LEROS</span></a>
           <nav className="hidden items-center gap-8 md:flex">
-            {["projects", "studio", "services", "contact"].map((id, index) => (
+            {["projects", "studio", "family", "services", "contact"].map((id, index) => (
               <a key={id} href={`#${id}`} className="text-xs font-medium uppercase text-hero-foreground/80 transition-colors hover:text-hero-foreground">{t.nav[index]}</a>
             ))}
           </nav>
