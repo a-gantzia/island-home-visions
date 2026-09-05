@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ArrowDown, ArrowUpRight, Menu, X } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Menu, UserRound, X } from "lucide-react";
 import { useEffect, useState } from "react";
 
 import courtyard from "../assets/katoikia-courtyard.jpg.asset.json";
@@ -25,7 +25,7 @@ type Language = "el" | "en";
 
 const copy = {
   en: {
-    nav: ["Projects", "Studio", "Services", "Contact"],
+    nav: ["Projects", "Studio", "Family", "Services", "Contact"],
     eyebrow: "Architecture · Leros, Greece",
     hero: "Houses shaped by island light.",
     scroll: "Discover",
@@ -36,6 +36,14 @@ const copy = {
     studioLabel: "The studio",
     studioTitle: "A quiet architecture, rooted in place.",
     studioBody: "Katoikia Leros is an island architecture practice devoted to the thoughtful restoration of traditional homes and the design of new residences with an old soul. We work with lime, stone, timber, shadow and wind — materials that have always belonged here.",
+    familyLabel: "The family",
+    familyTitle: "A family practice, more than thirty years on Leros.",
+    familyBody: "Three decades of building on the island, passed from one generation to the next. The same hands, the same care, the same respect for how a house should sit in the landscape.",
+    familyYears: "30+ years of experience",
+    team: [
+      { name: "Dionysis Gantzias", role: "Civil Engineer" },
+      { name: "Spyros Gantzias", role: "Civil Engineer · studying Architecture" },
+    ],
     servicesLabel: "What we do",
     services: ["Restoration", "New residences", "Planning & permits", "Interior architecture"],
     closing: "Your house on Leros begins with a conversation.",
@@ -43,7 +51,7 @@ const copy = {
     location: "Leros · Dodecanese · Greece",
   },
   el: {
-    nav: ["Έργα", "Γραφείο", "Υπηρεσίες", "Επικοινωνία"],
+    nav: ["Έργα", "Γραφείο", "Οικογένεια", "Υπηρεσίες", "Επικοινωνία"],
     eyebrow: "Αρχιτεκτονική · Λέρος",
     hero: "Κατοικίες πλασμένες από το φως του νησιού.",
     scroll: "Ανακαλύψτε",
@@ -54,6 +62,14 @@ const copy = {
     studioLabel: "Το γραφείο",
     studioTitle: "Ήσυχη αρχιτεκτονική, ριζωμένη στον τόπο.",
     studioBody: "Το Katoikia Leros είναι ένα αρχιτεκτονικό γραφείο αφιερωμένο στην προσεκτική αποκατάσταση παραδοσιακών σπιτιών και στον σχεδιασμό νέων κατοικιών με παλιά ψυχή. Δουλεύουμε με ασβέστη, πέτρα, ξύλο, σκιά και άνεμο — υλικά που ανήκαν πάντα εδώ.",
+    familyLabel: "Η οικογένεια",
+    familyTitle: "Οικογενειακό γραφείο, πάνω από τριάντα χρόνια στη Λέρο.",
+    familyBody: "Τρεις δεκαετίες δουλειάς στο νησί, από τη μια γενιά στην επόμενη. Τα ίδια χέρια, η ίδια φροντίδα, ο ίδιος σεβασμός στο πώς κάθεται ένα σπίτι στο τοπίο.",
+    familyYears: "30+ χρόνια εμπειρίας",
+    team: [
+      { name: "Διονύσης Γκαντζιάς", role: "Πολιτικός Μηχανικός" },
+      { name: "Σπύρος Γκαντζιάς", role: "Πολιτικός Μηχανικός · σπουδές Αρχιτεκτονικής" },
+    ],
     servicesLabel: "Υπηρεσίες",
     services: ["Αποκατάσταση", "Νέες κατοικίες", "Μελέτη & άδειες", "Εσωτερική αρχιτεκτονική"],
     closing: "Το σπίτι σας στη Λέρο ξεκινά με μια συζήτηση.",
@@ -87,7 +103,7 @@ function Index() {
         <div className="mx-auto flex h-20 max-w-[1600px] items-center justify-between px-5 md:px-10">
           <a href="#top" className="font-display text-xl font-semibold text-hero-foreground">KATOIKIA <span className="font-light">LEROS</span></a>
           <nav className="hidden items-center gap-8 md:flex">
-            {["projects", "studio", "services", "contact"].map((id, index) => (
+            {["projects", "studio", "family", "services", "contact"].map((id, index) => (
               <a key={id} href={`#${id}`} className="text-xs font-medium uppercase text-hero-foreground/80 transition-colors hover:text-hero-foreground">{t.nav[index]}</a>
             ))}
           </nav>
@@ -100,7 +116,7 @@ function Index() {
             <button aria-label={menuOpen ? "Close menu" : "Open menu"} onClick={() => setMenuOpen(!menuOpen)} className="text-hero-foreground md:hidden">{menuOpen ? <X /> : <Menu />}</button>
           </div>
         </div>
-        {menuOpen && <nav className="border-t border-hero-foreground/20 bg-primary px-5 py-6 md:hidden">{["projects", "studio", "services", "contact"].map((id, index) => <a key={id} href={`#${id}`} onClick={() => setMenuOpen(false)} className="block py-3 text-sm uppercase text-primary-foreground">{t.nav[index]}</a>)}</nav>}
+        {menuOpen && <nav className="border-t border-hero-foreground/20 bg-primary px-5 py-6 md:hidden">{["projects", "studio", "family", "services", "contact"].map((id, index) => <a key={id} href={`#${id}`} onClick={() => setMenuOpen(false)} className="block py-3 text-sm uppercase text-primary-foreground">{t.nav[index]}</a>)}</nav>}
       </header>
 
       <section id="top" className="hero-scene relative flex min-h-[96svh] items-end overflow-hidden">
@@ -142,9 +158,33 @@ function Index() {
         </div>
       </section>
 
+      <section id="family" className="mx-auto max-w-[1600px] px-5 py-24 md:px-10 md:py-40">
+        <div className="grid gap-12 md:grid-cols-12">
+          <div className="md:col-span-3">
+            <p className="text-xs uppercase text-muted-foreground">03 / {t.familyLabel}</p>
+            <p className="mt-6 font-display text-2xl font-light text-primary md:text-3xl">{t.familyYears}</p>
+          </div>
+          <div className="md:col-span-8 md:col-start-5">
+            <h2 data-reveal className="reveal-text font-display text-4xl font-light leading-tight md:text-6xl">{t.familyTitle}</h2>
+            <p className="mt-8 max-w-2xl text-base leading-8 text-muted-foreground md:text-lg">{t.familyBody}</p>
+            <ol className="mt-12 grid gap-6 md:grid-cols-2">
+              {t.team.map((member) => (
+                <li key={member.name} className="border border-border p-8 md:p-10">
+                  <div className="flex aspect-[4/5] items-center justify-center bg-muted text-muted-foreground" aria-hidden="true">
+                    <UserRound size={48} strokeWidth={1} />
+                  </div>
+                  <h3 className="mt-6 font-display text-2xl font-light md:text-3xl">{member.name}</h3>
+                  <p className="mt-2 text-xs uppercase text-muted-foreground">{member.role}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
+      </section>
+
       <section id="services" className="mx-auto max-w-[1600px] px-5 py-24 md:px-10 md:py-40">
         <div className="grid gap-12 md:grid-cols-12">
-          <p className="text-xs uppercase text-muted-foreground md:col-span-4">03 / {t.servicesLabel}</p>
+          <p className="text-xs uppercase text-muted-foreground md:col-span-4">04 / {t.servicesLabel}</p>
           <ol className="divide-y divide-border border-y border-border md:col-span-8">
             {t.services.map((service, index) => <li key={service} className="flex items-center justify-between py-7 md:py-9"><span className="font-display text-2xl font-light md:text-4xl">{service}</span><span className="text-xs text-primary">0{index + 1}</span></li>)}
           </ol>
@@ -155,7 +195,7 @@ function Index() {
         <img src={terrace.url} alt="Terrace overlooking the Leros coastline" width={1600} height={1200} loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
         <div className="absolute inset-0 bg-hero-shade" />
         <div className="relative z-10 mx-auto flex min-h-[80svh] max-w-[1600px] flex-col justify-between px-5 py-16 text-hero-foreground md:px-10 md:py-20">
-          <p className="text-xs uppercase text-hero-foreground/70">04 / Contact</p>
+          <p className="text-xs uppercase text-hero-foreground/70">05 / Contact</p>
           <div>
             <h2 data-reveal className="reveal-text max-w-5xl font-display text-5xl font-light leading-[0.95] md:text-8xl">{t.closing}</h2>
             <a href="mailto:studio@katoikia.gr.com" className="mt-10 inline-flex items-center gap-3 border-b border-hero-foreground pb-2 text-sm uppercase">{t.contact} <ArrowUpRight size={17} /></a>
