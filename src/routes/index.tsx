@@ -2,10 +2,32 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ArrowDown, ArrowUpRight, Menu, UserRound, X } from "lucide-react";
 import { useEffect, useState } from "react";
 
+import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
+
 import courtyard from "../assets/katoikia-courtyard.jpg.asset.json";
+import courtyard1 from "../assets/courtyard-1.jpg.asset.json";
+import courtyard2 from "../assets/courtyard-2.jpg.asset.json";
+import courtyard3 from "../assets/courtyard-3.jpg.asset.json";
+import courtyard4 from "../assets/courtyard-4.jpg.asset.json";
 import door from "../assets/katoikia-door.jpg.asset.json";
 import hero from "../assets/katoikia-hero.jpg.asset.json";
+import pandeli1 from "../assets/pandeli-1.jpg.asset.json";
+import pandeli2 from "../assets/pandeli-2.jpg.asset.json";
+import pandeli3 from "../assets/pandeli-3.jpg.asset.json";
+import pandeli4 from "../assets/pandeli-4.jpg.asset.json";
 import terrace from "../assets/katoikia-terrace.jpg.asset.json";
+import terrace1 from "../assets/terrace-1.jpg.asset.json";
+import terrace2 from "../assets/terrace-2.jpg.asset.json";
+import terrace3 from "../assets/terrace-3.jpg.asset.json";
+import terrace4 from "../assets/terrace-4.jpg.asset.json";
+
+const galleries = [
+  [courtyard.url, pandeli1.url, pandeli2.url, pandeli3.url, pandeli4.url],
+  [door.url, courtyard1.url, courtyard2.url, courtyard3.url, courtyard4.url],
+  [terrace.url, terrace1.url, terrace2.url, terrace3.url, terrace4.url],
+];
+
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -33,6 +55,9 @@ const copy = {
     projects: "Selected houses",
     projectNames: ["House above Pandeli", "The White Courtyard", "Alinda Terrace"],
     projectTypes: ["Restoration · 2025", "Renovation · 2024", "New residence · 2026"],
+    viewGallery: "View photos",
+    galleryHint: "5 photographs of this house",
+
     studioLabel: "The studio",
     studioTitle: "A quiet architecture, rooted in place.",
     studioBody: "Katoikia Leros is an island architecture practice devoted to the thoughtful restoration of traditional homes and the design of new residences with an old soul. We work with lime, stone, timber, shadow and wind — materials that have always belonged here.",
@@ -59,6 +84,9 @@ const copy = {
     projects: "Επιλεγμένες κατοικίες",
     projectNames: ["Κατοικία στο Παντέλι", "Η Λευκή Αυλή", "Βεράντα στην Άλιντα"],
     projectTypes: ["Αποκατάσταση · 2025", "Ανακαίνιση · 2024", "Νέα κατοικία · 2026"],
+    viewGallery: "Δείτε φωτογραφίες",
+    galleryHint: "5 φωτογραφίες της κατοικίας",
+
     studioLabel: "Το γραφείο",
     studioTitle: "Ήσυχη αρχιτεκτονική, ριζωμένη στον τόπο.",
     studioBody: "Το Katoikia Leros είναι ένα αρχιτεκτονικό γραφείο αφιερωμένο στην προσεκτική αποκατάσταση παραδοσιακών σπιτιών και στον σχεδιασμό νέων κατοικιών με παλιά ψυχή. Δουλεύουμε με ασβέστη, πέτρα, ξύλο, σκιά και άνεμο — υλικά που ανήκαν πάντα εδώ.",
@@ -81,6 +109,8 @@ const copy = {
 function Index() {
   const [language, setLanguage] = useState<Language>("en");
   const [menuOpen, setMenuOpen] = useState(false);
+  const [openProject, setOpenProject] = useState<number | null>(null);
+
   const t = copy[language];
 
   useEffect(() => {
@@ -142,9 +172,10 @@ function Index() {
           <h2 className="font-display text-4xl font-light md:text-6xl">{t.projects}</h2><span className="text-xs text-muted-foreground">01—03</span>
         </div>
         <div className="project-grid mx-auto grid max-w-[1600px] gap-6 px-5 md:grid-cols-12 md:px-10">
-          <Project image={courtyard.url} alt="Restored white Leros courtyard" title={t.projectNames[0]} meta={t.projectTypes[0]} className="md:col-span-7" width={1280} height={1600} />
-          <Project image={door.url} alt="Blue arched door in a traditional house" title={t.projectNames[1]} meta={t.projectTypes[1]} className="md:col-span-5 md:pt-32" width={1280} height={1600} />
-          <Project image={terrace.url} alt="Aegean terrace with blue shutters" title={t.projectNames[2]} meta={t.projectTypes[2]} className="md:col-span-9 md:col-start-3 md:pt-24" width={1600} height={1200} landscape />
+          <Project image={courtyard.url} alt="Restored white Leros courtyard" title={t.projectNames[0]} meta={t.projectTypes[0]} cta={t.viewGallery} onOpen={() => setOpenProject(0)} className="md:col-span-7" width={1280} height={1600} />
+          <Project image={door.url} alt="Blue arched door in a traditional house" title={t.projectNames[1]} meta={t.projectTypes[1]} cta={t.viewGallery} onOpen={() => setOpenProject(1)} className="md:col-span-5 md:pt-32" width={1280} height={1600} />
+          <Project image={terrace.url} alt="Aegean terrace with blue shutters" title={t.projectNames[2]} meta={t.projectTypes[2]} cta={t.viewGallery} onOpen={() => setOpenProject(2)} className="md:col-span-9 md:col-start-3 md:pt-24" width={1600} height={1200} landscape />
+
         </div>
       </section>
 
@@ -203,10 +234,59 @@ function Index() {
           <div className="flex flex-col justify-between gap-3 border-t border-hero-foreground/30 pt-5 text-xs text-hero-foreground/70 md:flex-row"><span>{t.location}</span><span>studio@katoikia.gr.com</span><span>© 2026 Katoikia Leros</span></div>
         </div>
       </section>
+
+      <Dialog open={openProject !== null} onOpenChange={(open) => !open && setOpenProject(null)}>
+        <DialogContent className="max-w-[95vw] border-border bg-background p-6 md:max-w-5xl md:p-10">
+          <DialogTitle className="font-display text-2xl font-light md:text-3xl">
+            {openProject !== null ? t.projectNames[openProject] : ""}
+          </DialogTitle>
+          <DialogDescription className="text-xs uppercase text-muted-foreground">
+            {openProject !== null ? `${t.projectTypes[openProject]} · ${t.galleryHint}` : ""}
+          </DialogDescription>
+          {openProject !== null && (
+            <Carousel className="mt-4">
+              <CarouselContent>
+                {(galleries[openProject] ?? []).map((src, index) => (
+                  <CarouselItem key={src}>
+                    <div className="aspect-[4/3] overflow-hidden bg-muted">
+                      <img
+                        src={src}
+                        alt={`${t.projectNames[openProject]} — ${index + 1}`}
+                        width={1600}
+                        height={1200}
+                        loading="lazy"
+                        className="h-full w-full object-cover"
+                      />
+                    </div>
+                  </CarouselItem>
+                ))}
+              </CarouselContent>
+              <CarouselPrevious className="left-3" />
+              <CarouselNext className="right-3" />
+            </Carousel>
+          )}
+        </DialogContent>
+      </Dialog>
     </main>
   );
 }
 
-function Project({ image, alt, title, meta, className, width, height, landscape = false }: { image: string; alt: string; title: string; meta: string; className: string; width: number; height: number; landscape?: boolean }) {
-  return <article data-reveal className={`project-card ${className}`}><div className={`image-reveal overflow-hidden ${landscape ? "aspect-[4/3] md:aspect-[16/9]" : "aspect-[4/5]"}`}><img src={image} alt={alt} width={width} height={height} loading="lazy" className="h-full w-full object-cover" /></div><div className="mt-4 flex items-start justify-between gap-4"><h3 className="font-display text-2xl font-light md:text-3xl">{title}</h3><p className="pt-2 text-right text-[10px] uppercase text-muted-foreground">{meta}</p></div></article>;
+function Project({ image, alt, title, meta, cta, onOpen, className, width, height, landscape = false }: { image: string; alt: string; title: string; meta: string; cta: string; onOpen: () => void; className: string; width: number; height: number; landscape?: boolean }) {
+  return (
+    <article data-reveal className={`project-card ${className}`}>
+      <button type="button" onClick={onOpen} className="group block w-full text-left">
+        <div className={`image-reveal overflow-hidden ${landscape ? "aspect-[4/3] md:aspect-[16/9]" : "aspect-[4/5]"}`}>
+          <img src={image} alt={alt} width={width} height={height} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
+        </div>
+        <div className="mt-4 flex items-start justify-between gap-4">
+          <div>
+            <h3 className="font-display text-2xl font-light md:text-3xl">{title}</h3>
+            <span className="mt-2 inline-flex items-center gap-2 text-[11px] uppercase text-primary opacity-70 transition-opacity group-hover:opacity-100">{cta} <ArrowUpRight size={14} /></span>
+          </div>
+          <p className="pt-2 text-right text-[10px] uppercase text-muted-foreground">{meta}</p>
+        </div>
+      </button>
+    </article>
+  );
 }
+
