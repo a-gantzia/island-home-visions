@@ -2,10 +2,32 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ArrowDown, ArrowUpRight, Menu, UserRound, X } from "lucide-react";
 import { useEffect, useState } from "react";
 
+import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
+
 import courtyard from "../assets/katoikia-courtyard.jpg.asset.json";
+import courtyard1 from "../assets/courtyard-1.jpg.asset.json";
+import courtyard2 from "../assets/courtyard-2.jpg.asset.json";
+import courtyard3 from "../assets/courtyard-3.jpg.asset.json";
+import courtyard4 from "../assets/courtyard-4.jpg.asset.json";
 import door from "../assets/katoikia-door.jpg.asset.json";
 import hero from "../assets/katoikia-hero.jpg.asset.json";
+import pandeli1 from "../assets/pandeli-1.jpg.asset.json";
+import pandeli2 from "../assets/pandeli-2.jpg.asset.json";
+import pandeli3 from "../assets/pandeli-3.jpg.asset.json";
+import pandeli4 from "../assets/pandeli-4.jpg.asset.json";
 import terrace from "../assets/katoikia-terrace.jpg.asset.json";
+import terrace1 from "../assets/terrace-1.jpg.asset.json";
+import terrace2 from "../assets/terrace-2.jpg.asset.json";
+import terrace3 from "../assets/terrace-3.jpg.asset.json";
+import terrace4 from "../assets/terrace-4.jpg.asset.json";
+
+const galleries = [
+  [courtyard.url, pandeli1.url, pandeli2.url, pandeli3.url, pandeli4.url],
+  [door.url, courtyard1.url, courtyard2.url, courtyard3.url, courtyard4.url],
+  [terrace.url, terrace1.url, terrace2.url, terrace3.url, terrace4.url],
+];
+
 
 export const Route = createFileRoute("/")({
   head: () => ({
