@@ -77,9 +77,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Katoikia Leros" },
-      { name: "description", content: "Traditional island architecture in Leros, Greece." },
-      { name: "author", content: "Katoikia Leros" },
+      { title: "Katoikia — Civil Engineering on Leros, Greece" },
+      { name: "description", content: "Katoikia: family civil engineering office on Leros, Greece, restoring traditional Leros houses and building new residences." },
+      { name: "author", content: "Katoikia" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@Lovable" },
