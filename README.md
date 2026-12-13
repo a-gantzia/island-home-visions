@@ -55,7 +55,7 @@ The dev server prints a local address to open in the browser.
 
 ## Deployment
 
-Every push to `main` runs `.github/workflows/deploy-pages.yml`. The workflow installs the packages, runs the linter and the type check, builds the site and publishes `.output/public` to GitHub Pages.
+Every pull request and every push to `main` runs `.github/workflows/deploy-pages.yml`. It installs the packages, runs the linter, the formatting check, the type check and `npm audit`, and builds the site. On `main` it then publishes `.output/public` to GitHub Pages. Dependabot opens monthly pull requests for package and GitHub Actions updates.
 
 The site lives under `/island-home-visions/` on GitHub Pages. The workflow passes that path to the build in `PAGES_BASE_PATH`. Once the office's own domain points here, the path becomes `/`.
 
