@@ -51,9 +51,9 @@ export function Wordmark({ className, strokeWidth = 5.5 }: MarkProps) {
 /** House over wordmark, laid out as on the back of the card. */
 export function LogoLockup({ className }: { className?: string }) {
   return (
-    <div className={`flex flex-col items-center gap-[0.9em] ${className ?? ""}`}>
+    <div className={`inline-flex flex-col items-center gap-[0.6em] ${className ?? ""}`}>
       <HouseMark className="h-[3.2em] w-auto" />
-      <Wordmark className="h-[1.1em] w-auto" />
+      <Wordmark className="h-[2.3em] w-auto" />
     </div>
   );
 }

@@ -217,7 +217,7 @@ function Index() {
       </section>
 
       <section id="introduction" className="relative mx-auto max-w-[1600px] overflow-hidden px-5 py-24 md:px-10 md:py-40">
-        <HouseMark className="pointer-events-none absolute -right-24 bottom-6 h-auto w-[min(70rem,110vw)] text-primary opacity-[0.07] md:-right-10 md:bottom-10" strokeWidth={10} />
+        <HouseMark className="pointer-events-none absolute -right-24 bottom-6 h-auto w-[min(70rem,110vw)] text-primary opacity-[0.05] md:-right-10 md:bottom-10" strokeWidth={10} />
         <p className="relative max-w-4xl font-display text-3xl leading-[1.18] md:text-5xl lg:text-6xl">{t.intro}</p>
       </section>
 
@@ -331,8 +331,8 @@ function Index() {
               </div>
             </dl>
           </div>
-          <div className="border-t border-hero-foreground/30 pt-8">
-            <LogoLockup className="items-start text-[15px] text-hero-foreground md:text-base" />
+          <div className="mt-16 border-t border-hero-foreground/30 pt-10">
+            <LogoLockup className="text-[13px] text-hero-foreground md:text-[15px]" />
             <div className="mt-8 flex flex-col justify-between gap-3 text-xs text-hero-foreground/70 md:flex-row"><span>{t.location}</span><span>{EMAIL}</span><span>© 2026 Katoikia</span></div>
           </div>
         </div>
