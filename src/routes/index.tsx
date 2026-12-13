@@ -5,27 +5,27 @@ import { useState } from "react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 
-import courtyard from "../assets/katoikia-courtyard.jpg.asset.json";
-import courtyard1 from "../assets/courtyard-1.jpg.asset.json";
-import courtyard2 from "../assets/courtyard-2.jpg.asset.json";
-import courtyard3 from "../assets/courtyard-3.jpg.asset.json";
-import courtyard4 from "../assets/courtyard-4.jpg.asset.json";
-import door from "../assets/katoikia-door.jpg.asset.json";
-import hero from "../assets/katoikia-hero.jpg.asset.json";
-import pandeli1 from "../assets/pandeli-1.jpg.asset.json";
-import pandeli2 from "../assets/pandeli-2.jpg.asset.json";
-import pandeli3 from "../assets/pandeli-3.jpg.asset.json";
-import pandeli4 from "../assets/pandeli-4.jpg.asset.json";
-import terrace from "../assets/katoikia-terrace.jpg.asset.json";
-import terrace1 from "../assets/terrace-1.jpg.asset.json";
-import terrace2 from "../assets/terrace-2.jpg.asset.json";
-import terrace3 from "../assets/terrace-3.jpg.asset.json";
-import terrace4 from "../assets/terrace-4.jpg.asset.json";
+import courtyard from "../assets/katoikia-courtyard.jpg";
+import courtyard1 from "../assets/courtyard-1.jpg";
+import courtyard2 from "../assets/courtyard-2.jpg";
+import courtyard3 from "../assets/courtyard-3.jpg";
+import courtyard4 from "../assets/courtyard-4.jpg";
+import door from "../assets/katoikia-door.jpg";
+import hero from "../assets/katoikia-hero.jpg";
+import pandeli1 from "../assets/pandeli-1.jpg";
+import pandeli2 from "../assets/pandeli-2.jpg";
+import pandeli3 from "../assets/pandeli-3.jpg";
+import pandeli4 from "../assets/pandeli-4.jpg";
+import terrace from "../assets/katoikia-terrace.jpg";
+import terrace1 from "../assets/terrace-1.jpg";
+import terrace2 from "../assets/terrace-2.jpg";
+import terrace3 from "../assets/terrace-3.jpg";
+import terrace4 from "../assets/terrace-4.jpg";
 
 const galleries = [
-  [courtyard.url, pandeli1.url, pandeli2.url, pandeli3.url, pandeli4.url],
-  [door.url, courtyard1.url, courtyard2.url, courtyard3.url, courtyard4.url],
-  [terrace.url, terrace1.url, terrace2.url, terrace3.url, terrace4.url],
+  [courtyard, pandeli1, pandeli2, pandeli3, pandeli4],
+  [door, courtyard1, courtyard2, courtyard3, courtyard4],
+  [terrace, terrace1, terrace2, terrace3, terrace4],
 ];
 
 // Collage tiles: rectangles of varying size, arranged over a 6-column grid.
@@ -177,7 +177,7 @@ function Index() {
       </header>
 
       <section id="top" className="hero-scene relative flex min-h-[96svh] items-end overflow-hidden">
-        <img src={hero.url} alt="Whitewashed traditional Leros house overlooking the Aegean Sea" width={1920} height={1280} className="hero-image absolute inset-0 h-full w-full object-cover" />
+        <img src={hero} alt="Whitewashed traditional Leros house overlooking the Aegean Sea" width={1920} height={1280} className="hero-image absolute inset-0 h-full w-full object-cover" />
         <div className="absolute inset-0 bg-hero-shade" />
         <div className="relative z-10 mx-auto w-full max-w-[1600px] px-5 pb-10 pt-32 md:px-10 md:pb-12">
           <h1 className="hero-title max-w-[14ch] font-display leading-[0.95] text-hero-foreground">{t.hero}</h1>
@@ -207,9 +207,9 @@ function Index() {
           <h2 className="font-display text-4xl md:text-6xl">{t.projects}</h2>
         </div>
         <div className="project-grid mx-auto grid max-w-[1600px] gap-6 px-5 md:grid-cols-12 md:px-10">
-          <Project image={courtyard.url} alt="Restored white Leros courtyard" title={t.projectNames[0]} meta={t.projectTypes[0]} cta={t.viewGallery} onOpen={() => setOpenProject(0)} className="md:col-span-7" width={1280} height={1600} />
-          <Project image={door.url} alt="Blue arched door in a traditional house" title={t.projectNames[1]} meta={t.projectTypes[1]} cta={t.viewGallery} onOpen={() => setOpenProject(1)} className="md:col-span-5 md:pt-32" width={1280} height={1600} />
-          <Project image={terrace.url} alt="Aegean terrace with blue shutters" title={t.projectNames[2]} meta={t.projectTypes[2]} cta={t.viewGallery} onOpen={() => setOpenProject(2)} className="md:col-span-9 md:col-start-3 md:pt-24" width={1600} height={1200} landscape />
+          <Project image={courtyard} alt="Restored white Leros courtyard" title={t.projectNames[0]} meta={t.projectTypes[0]} cta={t.viewGallery} onOpen={() => setOpenProject(0)} className="md:col-span-7" width={1280} height={1600} />
+          <Project image={door} alt="Blue arched door in a traditional house" title={t.projectNames[1]} meta={t.projectTypes[1]} cta={t.viewGallery} onOpen={() => setOpenProject(1)} className="md:col-span-5 md:pt-32" width={1280} height={1600} />
+          <Project image={terrace} alt="Aegean terrace with blue shutters" title={t.projectNames[2]} meta={t.projectTypes[2]} cta={t.viewGallery} onOpen={() => setOpenProject(2)} className="md:col-span-9 md:col-start-3 md:pt-24" width={1600} height={1200} landscape />
         </div>
       </section>
 
@@ -267,7 +267,7 @@ function Index() {
       </section>
 
       <section id="contact" className="relative min-h-[80svh] overflow-hidden">
-        <img src={terrace.url} alt="Terrace overlooking the Leros coastline" width={1600} height={1200} loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+        <img src={terrace} alt="Terrace overlooking the Leros coastline" width={1600} height={1200} loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
         <div className="absolute inset-0 bg-hero-shade" />
         <div className="relative z-10 mx-auto flex min-h-[80svh] max-w-[1600px] flex-col justify-between px-5 py-16 text-hero-foreground md:px-10 md:py-20">
           <p className="text-xs uppercase text-hero-foreground/70">{t.nav[4]}</p>

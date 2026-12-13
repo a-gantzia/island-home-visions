@@ -6,10 +6,17 @@
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
+// GitHub Pages build (see .github/workflows/deploy-pages.yml): a Node build served from
+// /<repo>/, whose home page is then saved as static HTML by scripts/render-static.mjs.
+const pagesBase = process.env["PAGES_BASE_PATH"];
+
 export default defineConfig({
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
     server: { entry: "server" },
   },
+  ...(pagesBase
+    ? { nitro: { preset: "node-server" }, vite: { base: pagesBase.endsWith("/") ? pagesBase : `${pagesBase}/` } }
+    : {}),
 });
