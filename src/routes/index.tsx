@@ -38,6 +38,9 @@ const collageTiles = [
 ];
 
 const EMAIL = "office@katoikia.com.gr";
+const PHONE_DISPLAY = "+30 22470 25570";
+const PHONE_TEL = "+302247025570";
+const MAP_URL = "https://maps.app.goo.gl/mLjfRJeqDZSeVwCL9";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -92,6 +95,10 @@ const copy = {
     closing: "Your house on Leros begins with a conversation.",
     contact: "Start a project",
     location: "Leros · Dodecanese · Greece",
+    emailLabel: "Email",
+    phoneLabel: "Phone",
+    findUsLabel: "Find the office",
+    openMap: "Open in Google Maps",
   },
   el: {
     nav: ["Έργα", "Γραφείο", "Οικογένεια", "Υπηρεσίες", "Επικοινωνία"],
@@ -129,6 +136,10 @@ const copy = {
     closing: "Το σπίτι σας στη Λέρο ξεκινά με μια συζήτηση.",
     contact: "Ξεκινήστε ένα έργο",
     location: "Λέρος · Δωδεκάνησα · Ελλάδα",
+    emailLabel: "Email",
+    phoneLabel: "Τηλέφωνο",
+    findUsLabel: "Το γραφείο",
+    openMap: "Άνοιγμα στους Χάρτες Google",
   },
 } as const;
 
@@ -290,6 +301,20 @@ function Index() {
           <div>
             <h2 data-reveal className="reveal-text max-w-5xl font-display text-5xl font-light leading-[0.95] md:text-8xl">{t.closing}</h2>
             <a href={`mailto:${EMAIL}`} className="mt-10 inline-flex items-center gap-3 border-b border-hero-foreground pb-2 text-sm uppercase">{t.contact} <ArrowUpRight size={17} /></a>
+            <dl className="mt-12 grid max-w-4xl gap-8 text-sm sm:grid-cols-3">
+              <div>
+                <dt className="text-xs uppercase text-hero-foreground/60">{t.phoneLabel}</dt>
+                <dd className="mt-2"><a href={`tel:${PHONE_TEL}`} className="border-b border-hero-foreground/40 pb-1 hover:border-hero-foreground">{PHONE_DISPLAY}</a></dd>
+              </div>
+              <div>
+                <dt className="text-xs uppercase text-hero-foreground/60">{t.emailLabel}</dt>
+                <dd className="mt-2"><a href={`mailto:${EMAIL}`} className="border-b border-hero-foreground/40 pb-1 hover:border-hero-foreground">{EMAIL}</a></dd>
+              </div>
+              <div>
+                <dt className="text-xs uppercase text-hero-foreground/60">{t.findUsLabel}</dt>
+                <dd className="mt-2"><a href={MAP_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 border-b border-hero-foreground/40 pb-1 hover:border-hero-foreground">{t.openMap} <ArrowUpRight size={14} /></a></dd>
+              </div>
+            </dl>
           </div>
           <div className="flex flex-col justify-between gap-3 border-t border-hero-foreground/30 pt-5 text-xs text-hero-foreground/70 md:flex-row"><span>{t.location}</span><span>{EMAIL}</span><span>© 2026 Katoikia</span></div>
         </div>
