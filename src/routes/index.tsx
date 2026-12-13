@@ -2,7 +2,12 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ArrowDown, ArrowUpRight, Menu, Plus, X } from "lucide-react";
 import { useState } from "react";
 
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { HouseMark, LogoLockup, Wordmark } from "@/components/brand/Logo";
 
@@ -48,10 +53,21 @@ const MAP_URL = "https://maps.app.goo.gl/mLjfRJeqDZSeVwCL9";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Katoikia — Civil Engineering & Traditional Houses on Leros" },
-      { name: "description", content: "Katoikia is a family civil engineering office on Leros, Greece: restoration of traditional Leros houses, new residences, structural studies and building permits." },
-      { property: "og:title", content: "Katoikia — Civil Engineering & Traditional Houses on Leros" },
-      { property: "og:description", content: "Family civil engineering office on the island of Leros, restoring traditional Aegean houses for more than thirty years." },
+      { title: "Katoikia | Civil Engineering on Leros, Greece" },
+      {
+        name: "description",
+        content:
+          "Katoikia is a family civil engineering office on Leros, Greece. We handle building permits and structural studies, and we restore the island's traditional houses.",
+      },
+      {
+        property: "og:title",
+        content: "Katoikia | Civil Engineering on Leros, Greece",
+      },
+      {
+        property: "og:description",
+        content:
+          "Family civil engineering office on Leros, Greece, working on the island for more than 30 years.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -64,24 +80,28 @@ type Language = "el" | "en";
 const copy = {
   en: {
     nav: ["Projects", "Office", "Family", "Services", "Contact"],
-    eyebrow: "Civil engineering · Leros, Greece",
-    hero: "Houses shaped by island light.",
-    scroll: "Discover",
-    intro: "We study, restore and build houses that belong to Leros — grounded in local craft, sound engineering, and open to the Aegean.",
-    projects: "Selected houses",
+    eyebrow: "Katoikia · Leros, Greece",
+    hero: "Civil engineers on Leros.",
+    scroll: "About us",
+    intro:
+      "We're a family engineering office on Leros. We do the studies and permits for buildings all over the island, and we restore its traditional houses.",
+    projects: "Recent projects",
     projectNames: ["House above Pandeli", "The White Courtyard", "Alinda Terrace"],
     projectTypes: ["Restoration · 2025", "Renovation · 2024", "New residence · 2026"],
     viewGallery: "View photos",
-    galleryHint: "All photographs of this house — click any photo to enlarge",
+    galleryHint: "Tap a photo to see it larger.",
     meaningLabel: "The word",
     meaningTitle: "What is a katoikia?",
-    meaningBody: "A katoikia (κατοικιά) is the small traditional dwelling of Leros: thick whitewashed walls, a single vaulted room grown over generations, a courtyard for shade and water, and openings placed for the wind rather than the view. Modest in size and precise in logic, it is the house our work takes its name and its measure from.",
+    meaningBody:
+      "Katoikia (κατοικιά) is what people on Leros call the small traditional house. It has thick whitewashed walls and usually one vaulted room, which grew a little with each generation. Next to it is a courtyard for shade and water. The openings go where they catch the wind, not the view. The office is named after it.",
     officeLabel: "The office",
-    officeTitle: "Engineering with a feeling for the place.",
-    officeBody: "Katoikia is a civil engineering office on Leros. We prepare the studies, the permits and the site work behind the careful restoration of traditional houses and the construction of new residences with an old soul. We work with lime, stone, timber, concrete where it belongs, and the wind — the materials and forces that have always been here.",
+    officeTitle: "We work on the island we live on.",
+    officeBody:
+      "We prepare the studies and permits and supervise the work on site, for restorations of old houses and for new homes. Old stone walls get repaired with lime mortar, the way they were built. Concrete goes where a building actually needs it.",
     familyLabel: "The family",
-    familyTitle: "A family office, more than thirty years on Leros.",
-    familyBody: "Three decades of building on the island, passed from one generation to the next. The same hands, the same care, the same respect for how a house should sit in the landscape.",
+    familyTitle: "A family office, on Leros for more than 30 years.",
+    familyBody:
+      "The office has passed from one generation of the family to the next. These are the people who work here now.",
     familyYears: "30+ years of experience",
     team: [
       { name: "Dionysis Gantzias", role: "Civil Engineer" },
@@ -91,22 +111,78 @@ const copy = {
       { name: "Christos Gkamplias", role: "" },
     ],
     servicesLabel: "What we do",
-    servicesTitle: "Studies, permits and certificates for any building on Leros.",
-    servicesIntro: "Houses are where our name comes from, but most of our days go to the paperwork and engineering that every building, plot and sale on the island needs.",
+    servicesTitle: "Studies and permits for any building on Leros.",
+    servicesIntro:
+      "Our name comes from the old houses, but most days we're working on permits and studies. If you own a building or a plot on Leros, it will probably need one of these at some point.",
     services: [
-      { title: "Building permits", items: ["Permits for new buildings, additions and changes of use", "Small-scale works approvals", "Archaeological, planning and municipal approvals", "Revisions and renewals of existing permits"] },
-      { title: "Structural studies", items: ["Structural design and static studies", "Seismic assessment of older buildings", "Strengthening of stone, masonry and concrete structures", "Studies for adding a floor or extension"] },
-      { title: "Legalisation & certificates", items: ["Legalisation of unauthorised constructions (τακτοποίηση αυθαιρέτων)", "Electronic building ID (ηλεκτρονική ταυτότητα κτιρίου)", "Energy performance certificates (ΠΕΑ)", "Engineer's certificates for sales and transfers"] },
-      { title: "Surveys", items: ["Topographic surveys and plot boundaries", "Measured drawings of existing buildings", "Surveys for Land Registry (Κτηματολόγιο) corrections"] },
-      { title: "Restoration & renovation", items: ["Condition assessment of traditional houses", "Repair of stone and vaulted walls with lime mortars", "Renovations and additions to existing homes", "Damp, drainage and roof repair"] },
-      { title: "New buildings & supervision", items: ["Siting and volume studies for island plots", "Construction supervision", "Contractor selection and coordination", "Programme and budget control"] },
-      { title: "Technical reports & valuations", items: ["Technical reports for sales, inheritance and disputes", "Property valuations for banks and buyers", "Condition checks before you buy"] },
+      {
+        title: "Building permits",
+        items: [
+          "Permits for new buildings, additions and changes of use",
+          "Small-scale works approvals",
+          "Archaeological, planning and municipal approvals",
+          "Revisions and renewals of existing permits",
+        ],
+      },
+      {
+        title: "Structural studies",
+        items: [
+          "Structural design and static studies",
+          "Seismic assessment of older buildings",
+          "Strengthening of stone, masonry and concrete structures",
+          "Studies for adding a floor or extension",
+        ],
+      },
+      {
+        title: "Legalisation & certificates",
+        items: [
+          "Legalisation of unauthorised constructions (τακτοποίηση αυθαιρέτων)",
+          "Electronic building ID (ηλεκτρονική ταυτότητα κτιρίου)",
+          "Energy performance certificates (ΠΕΑ)",
+          "Engineer's certificates for sales and transfers",
+        ],
+      },
+      {
+        title: "Surveys",
+        items: [
+          "Topographic surveys and plot boundaries",
+          "Measured drawings of existing buildings",
+          "Surveys for Land Registry (Κτηματολόγιο) corrections",
+        ],
+      },
+      {
+        title: "Restoration & renovation",
+        items: [
+          "Condition assessment of traditional houses",
+          "Repair of stone and vaulted walls with lime mortars",
+          "Renovations and additions to existing homes",
+          "Damp, drainage and roof repair",
+        ],
+      },
+      {
+        title: "New buildings & supervision",
+        items: [
+          "Siting and volume studies for island plots",
+          "Construction supervision",
+          "Contractor selection and coordination",
+          "Programme and budget control",
+        ],
+      },
+      {
+        title: "Technical reports & valuations",
+        items: [
+          "Technical reports for sales, inheritance and disputes",
+          "Property valuations for banks and buyers",
+          "Condition checks before you buy",
+        ],
+      },
     ],
     partnersTitle: "One point of contact",
-    partnersBody: "We work with a trusted network of local lawyers, builders and craftsmen on Leros. We coordinate them for you, so the whole job, from the first study to handing over the keys, runs through one office.",
-    closing: "Your house on Leros begins with a conversation.",
-    contact: "Start a project",
-    location: "Leros · Dodecanese · Greece",
+    partnersBody:
+      "We work with local lawyers on the legal side, and with builders and craftsmen on site. You only need to deal with us. We coordinate everyone else, from the first study until you get the keys.",
+    closing: "Tell us what you need.",
+    contact: "Send us an email",
+    location: "Leros, Dodecanese, Greece",
     emailLabel: "Email",
     phoneLabel: "Phone",
     phoneKinds: { office: "Office", mobile: "Mobile" },
@@ -115,24 +191,28 @@ const copy = {
   },
   el: {
     nav: ["Έργα", "Γραφείο", "Οικογένεια", "Υπηρεσίες", "Επικοινωνία"],
-    eyebrow: "Πολιτικοί μηχανικοί · Λέρος",
-    hero: "Κατοικίες πλασμένες από το φως του νησιού.",
-    scroll: "Ανακαλύψτε",
-    intro: "Μελετάμε, αποκαθιστούμε και χτίζουμε κατοικίες που ανήκουν στη Λέρο — με τοπική τέχνη, σωστή μηχανική και ανοιχτές στο Αιγαίο.",
-    projects: "Επιλεγμένες κατοικίες",
+    eyebrow: "Katoikia · Λέρος",
+    hero: "Πολιτικοί μηχανικοί στη Λέρο.",
+    scroll: "Σχετικά με εμάς",
+    intro:
+      "Είμαστε οικογενειακό γραφείο μηχανικών στη Λέρο. Κάνουμε μελέτες και άδειες για κτίρια σε όλο το νησί, και αποκαθιστούμε τα παραδοσιακά του σπίτια.",
+    projects: "Πρόσφατα έργα",
     projectNames: ["Κατοικία στο Παντέλι", "Η Λευκή Αυλή", "Βεράντα στην Άλιντα"],
     projectTypes: ["Αποκατάσταση · 2025", "Ανακαίνιση · 2024", "Νέα κατοικία · 2026"],
     viewGallery: "Δείτε φωτογραφίες",
-    galleryHint: "Όλες οι φωτογραφίες του έργου — πατήστε μία για μεγέθυνση",
+    galleryHint: "Πατήστε μια φωτογραφία για να τη δείτε μεγαλύτερη.",
     meaningLabel: "Η λέξη",
     meaningTitle: "Τι είναι η κατοικιά;",
-    meaningBody: "Η κατοικιά είναι το μικρό παραδοσιακό σπίτι της Λέρου: χοντροί ασβεστωμένοι τοίχοι, ένας καμαρωτός χώρος που μεγάλωσε από γενιά σε γενιά, αυλή για σκιά και νερό, ανοίγματα βαλμένα για τον αέρα και όχι για τη θέα. Μικρή σε μέγεθος και ακριβής στη λογική της — από αυτήν παίρνει το όνομα και το μέτρο της η δουλειά μας.",
+    meaningBody:
+      "Κατοικιά λένε στη Λέρο το μικρό παραδοσιακό σπίτι. Έχει χοντρούς ασβεστωμένους τοίχους και συνήθως ένα καμαρωτό δωμάτιο, που μεγάλωνε λίγο με κάθε γενιά. Δίπλα έχει αυλή για σκιά και νερό. Τα ανοίγματα μπαίνουν εκεί που πιάνουν τον αέρα, όχι τη θέα. Από αυτό το σπίτι πήρε το όνομά του το γραφείο.",
     officeLabel: "Το γραφείο",
-    officeTitle: "Μηχανική με αίσθηση του τόπου.",
-    officeBody: "Το Katoikia είναι γραφείο πολιτικών μηχανικών στη Λέρο. Αναλαμβάνουμε τις μελέτες, τις άδειες και την επίβλεψη πίσω από την προσεκτική αποκατάσταση παραδοσιακών σπιτιών και την κατασκευή νέων κατοικιών με παλιά ψυχή. Δουλεύουμε με ασβέστη, πέτρα, ξύλο, σκυρόδεμα εκεί που πρέπει, και τον άνεμο — υλικά και δυνάμεις που ανήκαν πάντα εδώ.",
+    officeTitle: "Δουλεύουμε στο νησί όπου ζούμε.",
+    officeBody:
+      "Ετοιμάζουμε τις μελέτες και τις άδειες και επιβλέπουμε τη δουλειά στο εργοτάξιο, σε αποκαταστάσεις παλιών σπιτιών και σε καινούργια σπίτια. Τους παλιούς πέτρινους τοίχους τους επισκευάζουμε με ασβεστοκονίαμα, όπως χτίστηκαν. Σκυρόδεμα βάζουμε εκεί που το χρειάζεται πραγματικά το κτίριο.",
     familyLabel: "Η οικογένεια",
-    familyTitle: "Οικογενειακό γραφείο, πάνω από τριάντα χρόνια στη Λέρο.",
-    familyBody: "Τρεις δεκαετίες δουλειάς στο νησί, από τη μια γενιά στην επόμενη. Τα ίδια χέρια, η ίδια φροντίδα, ο ίδιος σεβασμός στο πώς κάθεται ένα σπίτι στο τοπίο.",
+    familyTitle: "Οικογενειακό γραφείο, στη Λέρο εδώ και πάνω από 30 χρόνια.",
+    familyBody:
+      "Το γραφείο πέρασε από τη μια γενιά της οικογένειας στην επόμενη. Αυτοί είναι οι άνθρωποι που δουλεύουν εδώ σήμερα.",
     familyYears: "30+ χρόνια εμπειρίας",
     team: [
       { name: "Διονύσης Γαντζίας", role: "Πολιτικός Μηχανικός" },
@@ -142,26 +222,82 @@ const copy = {
       { name: "Χρήστος Γκαμπλιάς", role: "" },
     ],
     servicesLabel: "Υπηρεσίες",
-    servicesTitle: "Μελέτες, άδειες και πιστοποιητικά για κάθε κτίριο στη Λέρο.",
-    servicesIntro: "Το όνομά μας το πήραμε από τα σπίτια, αλλά οι περισσότερες μέρες μας πάνε στις μελέτες και στα χαρτιά που χρειάζεται κάθε κτίριο, οικόπεδο και μεταβίβαση στο νησί.",
+    servicesTitle: "Μελέτες και άδειες για κάθε κτίριο στη Λέρο.",
+    servicesIntro:
+      "Το όνομά μας βγαίνει από τα παλιά σπίτια, αλλά τις περισσότερες μέρες δουλεύουμε σε άδειες και μελέτες. Αν έχετε κτίριο ή οικόπεδο στη Λέρο, κάποια στιγμή μάλλον θα χρειαστείτε κάτι από τα παρακάτω.",
     services: [
-      { title: "Οικοδομικές άδειες", items: ["Άδειες για νέα κτίρια, προσθήκες και αλλαγές χρήσης", "Εγκρίσεις εργασιών μικρής κλίμακας", "Εγκρίσεις αρχαιολογίας, πολεοδομίας και δήμου", "Αναθεωρήσεις και ενημερώσεις υφιστάμενων αδειών"] },
-      { title: "Στατικές μελέτες", items: ["Στατική μελέτη και σχεδιασμός φέροντος οργανισμού", "Σεισμική αποτίμηση παλαιών κτιρίων", "Ενισχύσεις πέτρινων, λιθόκτιστων και κτιρίων από σκυρόδεμα", "Μελέτες για προσθήκη ορόφου ή επέκταση"] },
-      { title: "Τακτοποιήσεις & πιστοποιητικά", items: ["Τακτοποίηση αυθαιρέτων", "Ηλεκτρονική ταυτότητα κτιρίου", "Πιστοποιητικά ενεργειακής απόδοσης (ΠΕΑ)", "Βεβαιώσεις μηχανικού για μεταβιβάσεις"] },
-      { title: "Τοπογραφικά", items: ["Τοπογραφικά διαγράμματα και όρια οικοπέδων", "Αποτυπώσεις υφιστάμενων κτιρίων", "Τοπογραφικά για διορθώσεις στο Κτηματολόγιο"] },
-      { title: "Αποκατάσταση & ανακαίνιση", items: ["Αποτύπωση και έλεγχος παραδοσιακών κατοικιών", "Επισκευή πέτρινων και καμαρωτών τοίχων με ασβεστοκονιάματα", "Ανακαινίσεις και προσθήκες σε υφιστάμενα σπίτια", "Υγρασία, αποστράγγιση, επισκευή στέγης"] },
-      { title: "Νέα κτίρια & επίβλεψη", items: ["Μελέτη τοποθέτησης και όγκων στο οικόπεδο", "Επίβλεψη κατασκευής", "Επιλογή και συντονισμός συνεργείων", "Έλεγχος χρονοδιαγράμματος και κόστους"] },
-      { title: "Τεχνικές εκθέσεις & εκτιμήσεις", items: ["Τεχνικές εκθέσεις για πωλήσεις, κληρονομιές και διαφορές", "Εκτιμήσεις αξίας ακινήτων για τράπεζες και αγοραστές", "Έλεγχος κατάστασης πριν την αγορά"] },
+      {
+        title: "Οικοδομικές άδειες",
+        items: [
+          "Άδειες για νέα κτίρια, προσθήκες και αλλαγές χρήσης",
+          "Εγκρίσεις εργασιών μικρής κλίμακας",
+          "Εγκρίσεις αρχαιολογίας, πολεοδομίας και δήμου",
+          "Αναθεωρήσεις και ενημερώσεις υφιστάμενων αδειών",
+        ],
+      },
+      {
+        title: "Στατικές μελέτες",
+        items: [
+          "Στατική μελέτη και σχεδιασμός φέροντος οργανισμού",
+          "Σεισμική αποτίμηση παλαιών κτιρίων",
+          "Ενισχύσεις πέτρινων, λιθόκτιστων και κτιρίων από σκυρόδεμα",
+          "Μελέτες για προσθήκη ορόφου ή επέκταση",
+        ],
+      },
+      {
+        title: "Τακτοποιήσεις & πιστοποιητικά",
+        items: [
+          "Τακτοποίηση αυθαιρέτων",
+          "Ηλεκτρονική ταυτότητα κτιρίου",
+          "Πιστοποιητικά ενεργειακής απόδοσης (ΠΕΑ)",
+          "Βεβαιώσεις μηχανικού για μεταβιβάσεις",
+        ],
+      },
+      {
+        title: "Τοπογραφικά",
+        items: [
+          "Τοπογραφικά διαγράμματα και όρια οικοπέδων",
+          "Αποτυπώσεις υφιστάμενων κτιρίων",
+          "Τοπογραφικά για διορθώσεις στο Κτηματολόγιο",
+        ],
+      },
+      {
+        title: "Αποκατάσταση & ανακαίνιση",
+        items: [
+          "Αποτύπωση και έλεγχος παραδοσιακών κατοικιών",
+          "Επισκευή πέτρινων και καμαρωτών τοίχων με ασβεστοκονιάματα",
+          "Ανακαινίσεις και προσθήκες σε υφιστάμενα σπίτια",
+          "Υγρασία, αποστράγγιση, επισκευή στέγης",
+        ],
+      },
+      {
+        title: "Νέα κτίρια & επίβλεψη",
+        items: [
+          "Μελέτη τοποθέτησης και όγκων στο οικόπεδο",
+          "Επίβλεψη κατασκευής",
+          "Επιλογή και συντονισμός συνεργείων",
+          "Έλεγχος χρονοδιαγράμματος και κόστους",
+        ],
+      },
+      {
+        title: "Τεχνικές εκθέσεις & εκτιμήσεις",
+        items: [
+          "Τεχνικές εκθέσεις για πωλήσεις, κληρονομιές και διαφορές",
+          "Εκτιμήσεις αξίας ακινήτων για τράπεζες και αγοραστές",
+          "Έλεγχος κατάστασης πριν την αγορά",
+        ],
+      },
     ],
     partnersTitle: "Ένας συνομιλητής για όλο το έργο",
-    partnersBody: "Συνεργαζόμαστε με ένα δίκτυο έμπιστων τοπικών δικηγόρων, εργολάβων και τεχνιτών στη Λέρο. Τους συντονίζουμε εμείς, ώστε όλη η δουλειά, από την πρώτη μελέτη μέχρι την παράδοση των κλειδιών, να περνά από ένα γραφείο.",
-    closing: "Το σπίτι σας στη Λέρο ξεκινά με μια συζήτηση.",
-    contact: "Ξεκινήστε ένα έργο",
-    location: "Λέρος · Δωδεκάνησα · Ελλάδα",
+    partnersBody:
+      "Για τα νομικά συνεργαζόμαστε με τοπικούς δικηγόρους και στο εργοτάξιο με εργολάβους και τεχνίτες. Εσείς μιλάτε μόνο με εμάς. Εμείς συντονίζουμε όλους τους άλλους, από την πρώτη μελέτη μέχρι να πάρετε τα κλειδιά.",
+    closing: "Πείτε μας τι χρειάζεστε.",
+    contact: "Στείλτε μας email",
+    location: "Λέρος, Δωδεκάνησα",
     emailLabel: "Email",
     phoneLabel: "Τηλέφωνο",
     phoneKinds: { office: "Γραφείο", mobile: "Κινητό" },
-    findUsLabel: "Το γραφείο",
+    findUsLabel: "Πού θα μας βρείτε",
     openMap: "Άνοιγμα στους Χάρτες Google",
   },
 } as const;
@@ -183,42 +319,107 @@ function Index() {
     <main className="overflow-clip bg-background text-foreground">
       <header className="fixed inset-x-0 top-0 z-50 border-b border-hero-foreground/20 bg-hero-overlay backdrop-blur-md">
         <div className="mx-auto flex h-20 max-w-[1600px] items-center justify-between px-5 md:px-10">
-          <a href="#top" aria-label="Katoikia" className="flex items-center gap-3 text-hero-foreground">
+          <a
+            href="#top"
+            aria-label="Katoikia"
+            className="flex items-center gap-3 text-hero-foreground"
+          >
             <HouseMark className="h-6 w-auto md:h-7" strokeWidth={20} />
             <Wordmark className="h-[18px] w-auto md:h-5" strokeWidth={8} />
           </a>
           <nav className="hidden items-center gap-6 md:flex lg:gap-8">
             {["projects", "office", "family", "services", "contact"].map((id, index) => (
-              <a key={id} href={`#${id}`} className="text-xs font-medium uppercase tracking-[0.1em] text-hero-foreground/80 transition-colors hover:text-hero-foreground">{t.nav[index]}</a>
+              <a
+                key={id}
+                href={`#${id}`}
+                className="text-xs font-medium uppercase tracking-[0.1em] text-hero-foreground/80 transition-colors hover:text-hero-foreground"
+              >
+                {t.nav[index]}
+              </a>
             ))}
           </nav>
           <div className="flex items-center gap-4">
             <div className="flex items-center text-[11px] font-semibold text-hero-foreground">
-              <button aria-pressed={language === "el"} onClick={() => setLang("el")} className={`px-2 py-1 ${language === "el" ? "opacity-100" : "opacity-50"}`}>ΕΛ</button>
+              <button
+                aria-pressed={language === "el"}
+                onClick={() => setLang("el")}
+                className={`px-2 py-1 ${language === "el" ? "opacity-100" : "opacity-50"}`}
+              >
+                ΕΛ
+              </button>
               <span className="opacity-40">/</span>
-              <button aria-pressed={language === "en"} onClick={() => setLang("en")} className={`px-2 py-1 ${language === "en" ? "opacity-100" : "opacity-50"}`}>EN</button>
+              <button
+                aria-pressed={language === "en"}
+                onClick={() => setLang("en")}
+                className={`px-2 py-1 ${language === "en" ? "opacity-100" : "opacity-50"}`}
+              >
+                EN
+              </button>
             </div>
-            <button aria-label={menuOpen ? "Close menu" : "Open menu"} onClick={() => setMenuOpen(!menuOpen)} className="text-hero-foreground md:hidden">{menuOpen ? <X /> : <Menu />}</button>
+            <button
+              aria-label={menuOpen ? "Close menu" : "Open menu"}
+              onClick={() => setMenuOpen(!menuOpen)}
+              className="text-hero-foreground md:hidden"
+            >
+              {menuOpen ? <X /> : <Menu />}
+            </button>
           </div>
         </div>
-        {menuOpen && <nav className="border-t border-hero-foreground/20 bg-primary px-5 py-6 md:hidden">{["projects", "office", "family", "services", "contact"].map((id, index) => <a key={id} href={`#${id}`} onClick={() => setMenuOpen(false)} className="block py-3 text-sm uppercase text-primary-foreground">{t.nav[index]}</a>)}</nav>}
+        {menuOpen && (
+          <nav className="border-t border-hero-foreground/20 bg-primary px-5 py-6 md:hidden">
+            {["projects", "office", "family", "services", "contact"].map((id, index) => (
+              <a
+                key={id}
+                href={`#${id}`}
+                onClick={() => setMenuOpen(false)}
+                className="block py-3 text-sm uppercase text-primary-foreground"
+              >
+                {t.nav[index]}
+              </a>
+            ))}
+          </nav>
+        )}
       </header>
 
-      <section id="top" className="hero-scene relative flex min-h-[96svh] items-end overflow-hidden">
-        <img src={hero} alt="Whitewashed traditional Leros house overlooking the Aegean Sea" width={1920} height={1280} className="hero-image absolute inset-0 h-full w-full object-cover" />
+      <section
+        id="top"
+        className="hero-scene relative flex min-h-[96svh] items-end overflow-hidden"
+      >
+        <img
+          src={hero}
+          alt="Whitewashed traditional Leros house overlooking the Aegean Sea"
+          width={1920}
+          height={1280}
+          className="hero-image absolute inset-0 h-full w-full object-cover"
+        />
         <div className="absolute inset-0 bg-hero-shade" />
         <div className="relative z-10 mx-auto w-full max-w-[1600px] px-5 pb-10 pt-32 md:px-10 md:pb-12">
-          <h1 className="hero-title max-w-[16ch] font-display leading-[1.02] text-hero-foreground">{t.hero}</h1>
+          <h1 className="hero-title max-w-[16ch] font-display leading-[1.02] text-hero-foreground">
+            {t.hero}
+          </h1>
           <div className="mt-12 flex items-end justify-between gap-6 border-t border-hero-foreground/40 pt-5">
             <p className="text-xs font-medium uppercase text-hero-foreground/85">{t.eyebrow}</p>
-            <a href="#introduction" className="flex shrink-0 items-center gap-2 text-xs uppercase text-hero-foreground"><ArrowDown size={16} /> {t.scroll}</a>
+            <a
+              href="#introduction"
+              className="flex shrink-0 items-center gap-2 text-xs uppercase text-hero-foreground"
+            >
+              <ArrowDown size={16} /> {t.scroll}
+            </a>
           </div>
         </div>
       </section>
 
-      <section id="introduction" className="relative mx-auto max-w-[1600px] overflow-hidden px-5 py-24 md:px-10 md:py-40">
-        <HouseMark className="pointer-events-none absolute -right-24 bottom-6 h-auto w-[min(70rem,110vw)] text-primary opacity-[0.05] md:-right-10 md:bottom-10" strokeWidth={10} />
-        <p className="relative max-w-4xl font-display text-3xl leading-[1.18] md:text-5xl lg:text-6xl">{t.intro}</p>
+      <section
+        id="introduction"
+        className="relative mx-auto max-w-[1600px] overflow-hidden px-5 py-24 md:px-10 md:py-40"
+      >
+        <HouseMark
+          className="pointer-events-none absolute -right-24 bottom-6 h-auto w-[min(70rem,110vw)] text-primary opacity-[0.05] md:-right-10 md:bottom-10"
+          strokeWidth={10}
+        />
+        <p className="relative max-w-4xl font-display text-3xl leading-[1.18] md:text-5xl lg:text-6xl">
+          {t.intro}
+        </p>
       </section>
 
       <section id="meaning" className="border-y border-border bg-muted/40">
@@ -226,7 +427,9 @@ function Index() {
           <p className="text-xs uppercase text-muted-foreground md:col-span-3">{t.meaningLabel}</p>
           <div className="md:col-span-8 md:col-start-5">
             <h2 className="font-display text-3xl leading-tight md:text-5xl">{t.meaningTitle}</h2>
-            <p className="mt-6 max-w-2xl text-base leading-8 text-muted-foreground md:text-lg">{t.meaningBody}</p>
+            <p className="mt-6 max-w-2xl text-base leading-8 text-muted-foreground md:text-lg">
+              {t.meaningBody}
+            </p>
           </div>
         </div>
       </section>
@@ -236,18 +439,55 @@ function Index() {
           <h2 className="font-display text-4xl md:text-6xl">{t.projects}</h2>
         </div>
         <div className="project-grid mx-auto grid max-w-[1600px] gap-6 px-5 md:grid-cols-12 md:px-10">
-          <Project image={courtyard} alt="Restored white Leros courtyard" title={t.projectNames[0]} meta={t.projectTypes[0]} cta={t.viewGallery} onOpen={() => setOpenProject(0)} className="md:col-span-7" width={1280} height={1600} />
-          <Project image={door} alt="Blue arched door in a traditional house" title={t.projectNames[1]} meta={t.projectTypes[1]} cta={t.viewGallery} onOpen={() => setOpenProject(1)} className="md:col-span-5 md:pt-32" width={1280} height={1600} />
-          <Project image={terrace} alt="Aegean terrace with blue shutters" title={t.projectNames[2]} meta={t.projectTypes[2]} cta={t.viewGallery} onOpen={() => setOpenProject(2)} className="md:col-span-9 md:col-start-3 md:pt-24" width={1600} height={1200} landscape />
+          <Project
+            image={courtyard}
+            alt="Restored white Leros courtyard"
+            title={t.projectNames[0]}
+            meta={t.projectTypes[0]}
+            cta={t.viewGallery}
+            onOpen={() => setOpenProject(0)}
+            className="md:col-span-7"
+            width={1280}
+            height={1600}
+          />
+          <Project
+            image={door}
+            alt="Blue arched door in a traditional house"
+            title={t.projectNames[1]}
+            meta={t.projectTypes[1]}
+            cta={t.viewGallery}
+            onOpen={() => setOpenProject(1)}
+            className="md:col-span-5 md:pt-32"
+            width={1280}
+            height={1600}
+          />
+          <Project
+            image={terrace}
+            alt="Aegean terrace with blue shutters"
+            title={t.projectNames[2]}
+            meta={t.projectTypes[2]}
+            cta={t.viewGallery}
+            onOpen={() => setOpenProject(2)}
+            className="md:col-span-9 md:col-start-3 md:pt-24"
+            width={1600}
+            height={1200}
+            landscape
+          />
         </div>
       </section>
 
       <section id="office" className="bg-primary py-24 text-primary-foreground md:py-40">
         <div className="mx-auto grid max-w-[1600px] gap-12 px-5 md:grid-cols-12 md:px-10">
-          <p className="text-xs uppercase text-primary-foreground/60 md:col-span-3">{t.officeLabel}</p>
+          <p className="text-xs uppercase text-primary-foreground/60 md:col-span-3">
+            {t.officeLabel}
+          </p>
           <div className="md:col-span-8 md:col-start-5">
-            <h2 className="max-w-[18ch] font-display text-4xl leading-[1.08] md:text-6xl">{t.officeTitle}</h2>
-            <p className="mt-10 max-w-2xl text-base leading-8 text-primary-foreground/70 md:text-lg">{t.officeBody}</p>
+            <h2 className="max-w-[18ch] font-display text-4xl leading-[1.08] md:text-6xl">
+              {t.officeTitle}
+            </h2>
+            <p className="mt-10 max-w-2xl text-base leading-8 text-primary-foreground/70 md:text-lg">
+              {t.officeBody}
+            </p>
           </div>
         </div>
       </section>
@@ -259,13 +499,22 @@ function Index() {
             <p className="mt-6 font-display text-2xl text-primary md:text-3xl">{t.familyYears}</p>
           </div>
           <div className="md:col-span-8 md:col-start-5">
-            <h2 className="max-w-[20ch] font-display text-4xl leading-[1.08] md:text-5xl">{t.familyTitle}</h2>
-            <p className="mt-8 max-w-2xl text-base leading-8 text-muted-foreground md:text-lg">{t.familyBody}</p>
+            <h2 className="max-w-[20ch] font-display text-4xl leading-[1.08] md:text-5xl">
+              {t.familyTitle}
+            </h2>
+            <p className="mt-8 max-w-2xl text-base leading-8 text-muted-foreground md:text-lg">
+              {t.familyBody}
+            </p>
             <ul className="mt-14 border-t border-border">
               {t.team.map((member) => (
-                <li key={member.name} className="flex flex-col gap-2 border-b border-border py-6 sm:flex-row sm:items-baseline sm:justify-between sm:gap-8">
+                <li
+                  key={member.name}
+                  className="flex flex-col gap-2 border-b border-border py-6 sm:flex-row sm:items-baseline sm:justify-between sm:gap-8"
+                >
                   <h3 className="font-display text-2xl md:text-3xl">{member.name}</h3>
-                  {member.role && <p className="text-xs uppercase text-muted-foreground">{member.role}</p>}
+                  {member.role && (
+                    <p className="text-xs uppercase text-muted-foreground">{member.role}</p>
+                  )}
                 </li>
               ))}
             </ul>
@@ -277,18 +526,29 @@ function Index() {
         <div className="grid gap-12 md:grid-cols-12">
           <p className="text-xs uppercase text-muted-foreground md:col-span-4">{t.servicesLabel}</p>
           <div className="md:col-span-8">
-            <h2 className="max-w-[20ch] font-display text-4xl leading-[1.08] md:text-5xl">{t.servicesTitle}</h2>
-            <p className="mt-6 max-w-[58ch] text-base leading-relaxed text-muted-foreground md:text-lg">{t.servicesIntro}</p>
+            <h2 className="max-w-[20ch] font-display text-4xl leading-[1.08] md:text-5xl">
+              {t.servicesTitle}
+            </h2>
+            <p className="mt-6 max-w-[58ch] text-base leading-relaxed text-muted-foreground md:text-lg">
+              {t.servicesIntro}
+            </p>
             <Accordion type="single" collapsible className="mt-12 border-y border-border md:mt-16">
               {t.services.map((service) => (
-                <AccordionItem key={service.title} value={service.title} className="border-b border-border last:border-b-0">
+                <AccordionItem
+                  key={service.title}
+                  value={service.title}
+                  className="border-b border-border last:border-b-0"
+                >
                   <AccordionTrigger className="py-7 text-left hover:no-underline md:py-9">
                     <span className="font-display text-2xl md:text-4xl">{service.title}</span>
                   </AccordionTrigger>
                   <AccordionContent>
                     <ul className="mb-6 space-y-3 text-sm leading-relaxed text-muted-foreground md:text-base">
                       {service.items.map((item) => (
-                        <li key={item} className="flex gap-3"><span className="mt-2 h-px w-4 shrink-0 bg-primary" />{item}</li>
+                        <li key={item} className="flex gap-3">
+                          <span className="mt-2 h-px w-4 shrink-0 bg-primary" />
+                          {item}
+                        </li>
                       ))}
                     </ul>
                   </AccordionContent>
@@ -297,48 +557,99 @@ function Index() {
             </Accordion>
             <div className="mt-12 border-l-2 border-primary pl-6 md:mt-16">
               <h3 className="font-display text-2xl md:text-3xl">{t.partnersTitle}</h3>
-              <p className="mt-3 max-w-[58ch] text-base leading-relaxed text-muted-foreground md:text-lg">{t.partnersBody}</p>
+              <p className="mt-3 max-w-[58ch] text-base leading-relaxed text-muted-foreground md:text-lg">
+                {t.partnersBody}
+              </p>
             </div>
           </div>
         </div>
       </section>
 
       <section id="contact" className="relative min-h-[80svh] overflow-hidden">
-        <img src={terrace} alt="Terrace overlooking the Leros coastline" width={1600} height={1200} loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+        <img
+          src={terrace}
+          alt="Terrace overlooking the Leros coastline"
+          width={1600}
+          height={1200}
+          loading="lazy"
+          className="absolute inset-0 h-full w-full object-cover"
+        />
         <div className="absolute inset-0 bg-hero-shade" />
         <div className="relative z-10 mx-auto flex min-h-[80svh] max-w-[1600px] flex-col justify-between px-5 py-16 text-hero-foreground md:px-10 md:py-20">
           <p className="text-xs uppercase text-hero-foreground/70">{t.nav[4]}</p>
           <div>
-            <h2 className="max-w-[16ch] font-display text-4xl leading-[1.02] md:text-7xl">{t.closing}</h2>
-            <a href={`mailto:${EMAIL}`} className="mt-10 inline-flex items-center gap-3 border-b border-hero-foreground pb-2 text-sm uppercase">{t.contact} <ArrowUpRight size={17} /></a>
+            <h2 className="max-w-[16ch] font-display text-4xl leading-[1.02] md:text-7xl">
+              {t.closing}
+            </h2>
+            <a
+              href={`mailto:${EMAIL}`}
+              className="mt-10 inline-flex items-center gap-3 border-b border-hero-foreground pb-2 text-sm uppercase"
+            >
+              {t.contact} <ArrowUpRight size={17} />
+            </a>
             <dl className="mt-12 grid max-w-4xl gap-8 text-sm sm:grid-cols-3">
               <div>
                 <dt className="text-xs uppercase text-hero-foreground/60">{t.phoneLabel}</dt>
                 {PHONES.map((phone, index) => (
                   <dd key={phone.key} className={index === 0 ? "mt-2" : "mt-3"}>
-                    <a href={`tel:${phone.tel}`} className="border-b border-hero-foreground/40 pb-1 hover:border-hero-foreground">{phone.display}</a>
-                    <span className="ml-2 text-xs text-hero-foreground/60">{t.phoneKinds[phone.key]}</span>
+                    <a
+                      href={`tel:${phone.tel}`}
+                      className="border-b border-hero-foreground/40 pb-1 hover:border-hero-foreground"
+                    >
+                      {phone.display}
+                    </a>
+                    <span className="ml-2 text-xs text-hero-foreground/60">
+                      {t.phoneKinds[phone.key]}
+                    </span>
                   </dd>
                 ))}
               </div>
               <div>
                 <dt className="text-xs uppercase text-hero-foreground/60">{t.emailLabel}</dt>
-                <dd className="mt-2"><a href={`mailto:${EMAIL}`} className="border-b border-hero-foreground/40 pb-1 hover:border-hero-foreground">{EMAIL}</a></dd>
+                <dd className="mt-2">
+                  <a
+                    href={`mailto:${EMAIL}`}
+                    className="border-b border-hero-foreground/40 pb-1 hover:border-hero-foreground"
+                  >
+                    {EMAIL}
+                  </a>
+                </dd>
               </div>
               <div>
                 <dt className="text-xs uppercase text-hero-foreground/60">{t.findUsLabel}</dt>
-                <dd className="mt-2"><a href={MAP_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 border-b border-hero-foreground/40 pb-1 hover:border-hero-foreground">{t.openMap} <ArrowUpRight size={14} /></a></dd>
+                <dd className="mt-2">
+                  <a
+                    href={MAP_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 border-b border-hero-foreground/40 pb-1 hover:border-hero-foreground"
+                  >
+                    {t.openMap} <ArrowUpRight size={14} />
+                  </a>
+                </dd>
               </div>
             </dl>
           </div>
           <div className="mt-16 border-t border-hero-foreground/30 pt-10">
             <LogoLockup className="text-[13px] text-hero-foreground md:text-[15px]" />
-            <div className="mt-8 flex flex-col justify-between gap-3 text-xs text-hero-foreground/70 md:flex-row"><span>{t.location}</span><span>{EMAIL}</span><span>© 2026 Katoikia</span></div>
+            <div className="mt-8 flex flex-col justify-between gap-3 text-xs text-hero-foreground/70 md:flex-row">
+              <span>{t.location}</span>
+              <span>{EMAIL}</span>
+              <span>© 2026 Katoikia</span>
+            </div>
           </div>
         </div>
       </section>
 
-      <Dialog open={openProject !== null} onOpenChange={(open) => { if (!open) { setOpenProject(null); setZoomed(null); } }}>
+      <Dialog
+        open={openProject !== null}
+        onOpenChange={(open) => {
+          if (!open) {
+            setOpenProject(null);
+            setZoomed(null);
+          }
+        }}
+      >
         <DialogContent className="max-h-[92vh] max-w-[95vw] overflow-y-auto border-border bg-background p-6 md:max-w-6xl md:p-10">
           <DialogTitle className="font-display text-2xl md:text-3xl">
             {openProject !== null ? t.projectNames[openProject] : ""}
@@ -357,13 +668,16 @@ function Index() {
                 >
                   <img
                     src={src}
-                    alt={`${t.projectNames[openProject]} — ${index + 1}`}
+                    alt={`${t.projectNames[openProject]} (${index + 1})`}
                     width={1600}
                     height={1200}
                     loading="lazy"
                     className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.05]"
                   />
-                  <span className="absolute bottom-2 right-2 flex h-7 w-7 items-center justify-center bg-background/80 text-foreground opacity-0 transition-opacity group-hover:opacity-100" aria-hidden="true">
+                  <span
+                    className="absolute bottom-2 right-2 flex h-7 w-7 items-center justify-center bg-background/80 text-foreground opacity-0 transition-opacity group-hover:opacity-100"
+                    aria-hidden="true"
+                  >
                     <Plus size={14} />
                   </span>
                 </button>
@@ -375,26 +689,67 @@ function Index() {
 
       <Dialog open={zoomed !== null} onOpenChange={(open) => !open && setZoomed(null)}>
         <DialogContent className="max-w-[96vw] border-none bg-background/95 p-2 md:max-w-6xl md:p-4">
-          <DialogTitle className="sr-only">{openProject !== null ? t.projectNames[openProject] : ""}</DialogTitle>
+          <DialogTitle className="sr-only">
+            {openProject !== null ? t.projectNames[openProject] : ""}
+          </DialogTitle>
           <DialogDescription className="sr-only">{t.galleryHint}</DialogDescription>
-          {zoomed && <img src={zoomed} alt={openProject !== null ? t.projectNames[openProject] : ""} className="max-h-[86vh] w-full object-contain" />}
+          {zoomed && (
+            <img
+              src={zoomed}
+              alt={openProject !== null ? t.projectNames[openProject] : ""}
+              className="max-h-[86vh] w-full object-contain"
+            />
+          )}
         </DialogContent>
       </Dialog>
     </main>
   );
 }
 
-function Project({ image, alt, title, meta, cta, onOpen, className, width, height, landscape = false }: { image: string; alt: string; title: string; meta: string; cta: string; onOpen: () => void; className: string; width: number; height: number; landscape?: boolean }) {
+function Project({
+  image,
+  alt,
+  title,
+  meta,
+  cta,
+  onOpen,
+  className,
+  width,
+  height,
+  landscape = false,
+}: {
+  image: string;
+  alt: string;
+  title: string;
+  meta: string;
+  cta: string;
+  onOpen: () => void;
+  className: string;
+  width: number;
+  height: number;
+  landscape?: boolean;
+}) {
   return (
     <article className={className}>
       <button type="button" onClick={onOpen} className="group block w-full text-left">
-        <div className={`overflow-hidden ${landscape ? "aspect-[4/3] md:aspect-[16/9]" : "aspect-[4/5]"}`}>
-          <img src={image} alt={alt} width={width} height={height} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
+        <div
+          className={`overflow-hidden ${landscape ? "aspect-[4/3] md:aspect-[16/9]" : "aspect-[4/5]"}`}
+        >
+          <img
+            src={image}
+            alt={alt}
+            width={width}
+            height={height}
+            loading="lazy"
+            className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+          />
         </div>
         <div className="mt-4 flex items-start justify-between gap-4">
           <div>
             <h3 className="font-display text-2xl md:text-3xl">{title}</h3>
-            <span className="mt-2 inline-flex items-center gap-2 text-[11px] uppercase text-primary opacity-70 transition-opacity group-hover:opacity-100">{cta} <ArrowUpRight size={14} /></span>
+            <span className="mt-2 inline-flex items-center gap-2 text-[11px] uppercase text-primary opacity-70 transition-opacity group-hover:opacity-100">
+              {cta} <ArrowUpRight size={14} />
+            </span>
           </div>
           <p className="pt-2 text-right text-[10px] uppercase text-muted-foreground">{meta}</p>
         </div>

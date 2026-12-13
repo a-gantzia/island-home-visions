@@ -1,26 +1,80 @@
-# Aegean Architect's Dreams
+# Katoikia website
 
-Build a website for an architect on a greek island, for traditional greek houses. It must have greek and english language settings. and I need to upload some sample photos
+The website of Katoikia, a family civil engineering office on Leros, Greece. It is in Greek and English, and you can switch between them from the header.
 
-This project was built with [Lovable](https://lovable.dev).
+**Live site:** https://a-gantzia.github.io/island-home-visions/
 
-**Live app**: https://island-home-visions.lovable.app
+<p>
+  <img src="docs/screenshot-desktop.jpg" alt="The English home page on a desktop screen" width="72%" />
+  <img src="docs/screenshot-mobile-el.jpg" alt="The Greek home page on a phone" width="25%" />
+</p>
 
-## Build with Lovable
+## About this project
 
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/2cc01ef5-d033-4e44-8248-a517b38e3b4a).
+I built this for my family's engineering office. It was unpaid work and I treat it as a personal project. The text and contact details came from the family. The photos on the site are placeholders until real photos of the office's work are taken.
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+## What's on the site
 
-## Development
+- One page with the office, the people who work there, past projects and the services it offers.
+- Greek and English copy. The language button in the header switches all of the visible text.
+- A photo gallery for each project, which opens in a dialog.
+- Contact details with tap-to-call phone numbers and a link to the office on Google Maps.
+- A logo and wordmark drawn as SVG from the office's business card.
+- The home page is rendered to static HTML at build time, so it loads without waiting for JavaScript.
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+## Tech stack
 
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
+| Part      | Tool                                       |
+| --------- | ------------------------------------------ |
+| Framework | TanStack Start (React 19, TanStack Router) |
+| Build     | Vite                                       |
+| Styling   | Tailwind CSS 4                             |
+| UI        | Radix UI (accordion, dialog), lucide-react |
+| Language  | TypeScript                                 |
+| Hosting   | GitHub Pages, deployed with GitHub Actions |
+
+## Running it locally
+
+You need Node.js 22 or newer.
+
+```bash
+npm ci
 npm run dev
+```
+
+The dev server prints a local address to open in the browser.
+
+| Script                 | What it does                                           |
+| ---------------------- | ------------------------------------------------------ |
+| `npm run dev`          | Starts the dev server with hot reload                  |
+| `npm run build:pages`  | Builds the site and saves the home page as static HTML |
+| `npm run lint`         | Runs ESLint                                            |
+| `npm run typecheck`    | Runs the TypeScript compiler without writing files     |
+| `npm run format`       | Formats the code with Prettier                         |
+| `npm run format:check` | Checks the formatting without changing files           |
+
+## Deployment
+
+Every push to `main` runs `.github/workflows/deploy-pages.yml`. The workflow installs the packages, runs the linter and the type check, builds the site and publishes `.output/public` to GitHub Pages.
+
+The site lives under `/island-home-visions/` on GitHub Pages. The workflow passes that path to the build in `PAGES_BASE_PATH`. Once the office's own domain points here, the path becomes `/`.
+
+## Project structure
+
+```
+src/
+  routes/
+    __root.tsx      Page shell, fonts, icons and the error page
+    index.tsx       The home page and all of its Greek and English text
+  router.tsx        Router setup, including the GitHub Pages sub-path
+  components/
+    brand/Logo.tsx  House mark and wordmark
+    ui/             Accordion and dialog
+  lib/utils.ts      Class name helper
+  assets/           Photos
+  styles.css        Colours, fonts and Tailwind setup
+public/             Favicons and robots.txt
+scripts/
+  render-static.mjs Saves the rendered home page as index.html and 404.html
+docs/               Screenshots for this README
 ```
