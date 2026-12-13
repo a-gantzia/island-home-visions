@@ -96,6 +96,8 @@ const copy = {
       { title: "New buildings & supervision", items: ["Siting and volume studies for island plots", "Construction supervision", "Contractor selection and coordination", "Programme and budget control"] },
       { title: "Technical reports & valuations", items: ["Technical reports for sales, inheritance and disputes", "Property valuations for banks and buyers", "Condition checks before you buy"] },
     ],
+    partnersTitle: "One point of contact",
+    partnersBody: "We work with a trusted network of local lawyers, builders and craftsmen on Leros. We coordinate them for you, so the whole job, from the first study to handing over the keys, runs through one office.",
     closing: "Your house on Leros begins with a conversation.",
     contact: "Start a project",
     location: "Leros · Dodecanese · Greece",
@@ -141,6 +143,8 @@ const copy = {
       { title: "Νέα κτίρια & επίβλεψη", items: ["Μελέτη τοποθέτησης και όγκων στο οικόπεδο", "Επίβλεψη κατασκευής", "Επιλογή και συντονισμός συνεργείων", "Έλεγχος χρονοδιαγράμματος και κόστους"] },
       { title: "Τεχνικές εκθέσεις & εκτιμήσεις", items: ["Τεχνικές εκθέσεις για πωλήσεις, κληρονομιές και διαφορές", "Εκτιμήσεις αξίας ακινήτων για τράπεζες και αγοραστές", "Έλεγχος κατάστασης πριν την αγορά"] },
     ],
+    partnersTitle: "Ένας συνομιλητής για όλο το έργο",
+    partnersBody: "Συνεργαζόμαστε με ένα δίκτυο έμπιστων τοπικών δικηγόρων, εργολάβων και τεχνιτών στη Λέρο. Τους συντονίζουμε εμείς, ώστε όλη η δουλειά, από την πρώτη μελέτη μέχρι την παράδοση των κλειδιών, να περνά από ένα γραφείο.",
     closing: "Το σπίτι σας στη Λέρο ξεκινά με μια συζήτηση.",
     contact: "Ξεκινήστε ένα έργο",
     location: "Λέρος · Δωδεκάνησα · Ελλάδα",
@@ -276,6 +280,10 @@ function Index() {
                 </AccordionItem>
               ))}
             </Accordion>
+            <div className="mt-12 border-l-2 border-primary pl-6 md:mt-16">
+              <h3 className="font-display text-2xl md:text-3xl">{t.partnersTitle}</h3>
+              <p className="mt-3 max-w-[58ch] text-base leading-relaxed text-muted-foreground md:text-lg">{t.partnersBody}</p>
+            </div>
           </div>
         </div>
       </section>
