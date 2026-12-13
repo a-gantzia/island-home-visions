@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ArrowDown, ArrowUpRight, Menu, Plus, UserRound, X } from "lucide-react";
-import { useEffect, useState } from "react";
+import { ArrowDown, ArrowUpRight, Menu, Plus, X } from "lucide-react";
+import { useState } from "react";
 
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
@@ -84,7 +84,6 @@ const copy = {
       { name: "Dionysis Gantzias", role: "Civil Engineer" },
       { name: "Spyros Gantzias", role: "Civil Engineer · studying Architecture" },
     ],
-    teamSoon: "Joining soon",
     servicesLabel: "What we do",
     services: [
       { title: "Restoration", items: ["Survey and condition assessment of traditional houses", "Structural strengthening of stone and vaulted walls", "Lime mortars, renders and traditional finishes", "Damp, drainage and roof repair"] },
@@ -125,7 +124,6 @@ const copy = {
       { name: "Διονύσης Γαντζίας", role: "Πολιτικός Μηχανικός" },
       { name: "Σπύρος Γαντζίας", role: "Πολιτικός Μηχανικός · σπουδές Αρχιτεκτονικής" },
     ],
-    teamSoon: "Σύντομα",
     servicesLabel: "Υπηρεσίες",
     services: [
       { title: "Αποκατάσταση", items: ["Αποτύπωση και έλεγχος παραδοσιακών κατοικιών", "Στατική ενίσχυση πέτρινων και καμαρωτών τοίχων", "Ασβεστοκονιάματα και παραδοσιακά επιχρίσματα", "Υγρασία, αποστράγγιση, επισκευή στέγης"] },
@@ -151,15 +149,6 @@ function Index() {
 
   const t = copy[language];
 
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => entries.forEach((entry) => entry.isIntersecting && entry.target.classList.add("is-visible")),
-      { threshold: 0.14 },
-    );
-    document.querySelectorAll("[data-reveal]").forEach((element) => observer.observe(element));
-    return () => observer.disconnect();
-  }, []);
-
   const setLang = (next: Language) => {
     setLanguage(next);
     document.documentElement.lang = next;
@@ -169,10 +158,10 @@ function Index() {
     <main className="overflow-clip bg-background text-foreground">
       <header className="fixed inset-x-0 top-0 z-50 border-b border-hero-foreground/20 bg-hero-overlay backdrop-blur-md">
         <div className="mx-auto flex h-20 max-w-[1600px] items-center justify-between px-5 md:px-10">
-          <a href="#top" className="font-display text-xl font-semibold tracking-[0.2em] text-hero-foreground">KATOIKIA</a>
-          <nav className="hidden items-center gap-8 md:flex">
+          <a href="#top" className="text-sm font-semibold tracking-[0.32em] text-hero-foreground">KATOIKIA</a>
+          <nav className="hidden items-center gap-6 md:flex lg:gap-8">
             {["projects", "office", "family", "services", "contact"].map((id, index) => (
-              <a key={id} href={`#${id}`} className="text-xs font-medium uppercase text-hero-foreground/80 transition-colors hover:text-hero-foreground">{t.nav[index]}</a>
+              <a key={id} href={`#${id}`} className="text-xs font-medium uppercase tracking-[0.1em] text-hero-foreground/80 transition-colors hover:text-hero-foreground">{t.nav[index]}</a>
             ))}
           </nav>
           <div className="flex items-center gap-4">
@@ -190,25 +179,24 @@ function Index() {
       <section id="top" className="hero-scene relative flex min-h-[96svh] items-end overflow-hidden">
         <img src={hero.url} alt="Whitewashed traditional Leros house overlooking the Aegean Sea" width={1920} height={1280} className="hero-image absolute inset-0 h-full w-full object-cover" />
         <div className="absolute inset-0 bg-hero-shade" />
-        <div aria-hidden="true" className="hero-outline-word absolute inset-x-0 top-[24%] z-10 text-center font-display font-light">KATOIKIA</div>
         <div className="relative z-10 mx-auto w-full max-w-[1600px] px-5 pb-10 pt-32 md:px-10 md:pb-12">
-          <p className="mb-6 text-xs font-medium uppercase text-hero-foreground/80">{t.eyebrow}</p>
-          <h1 className="hero-title max-w-[13ch] font-display font-light leading-[0.85] text-hero-foreground">{t.hero}</h1>
-          <div className="mt-12 flex items-end justify-end border-t border-hero-foreground/40 pt-5">
-            <a href="#introduction" className="flex items-center gap-2 text-xs uppercase text-hero-foreground"><ArrowDown size={16} /> {t.scroll}</a>
+          <h1 className="hero-title max-w-[14ch] font-display leading-[0.95] text-hero-foreground">{t.hero}</h1>
+          <div className="mt-12 flex items-end justify-between gap-6 border-t border-hero-foreground/40 pt-5">
+            <p className="text-xs font-medium uppercase text-hero-foreground/85">{t.eyebrow}</p>
+            <a href="#introduction" className="flex shrink-0 items-center gap-2 text-xs uppercase text-hero-foreground"><ArrowDown size={16} /> {t.scroll}</a>
           </div>
         </div>
       </section>
 
       <section id="introduction" className="mx-auto max-w-[1600px] px-5 py-24 md:px-10 md:py-40">
-        <p data-reveal className="reveal-text max-w-5xl font-display text-4xl font-light leading-tight md:text-7xl">{t.intro}</p>
+        <p className="max-w-4xl font-display text-3xl leading-[1.18] md:text-5xl lg:text-6xl">{t.intro}</p>
       </section>
 
       <section id="meaning" className="border-y border-border bg-muted/40">
         <div className="mx-auto grid max-w-[1600px] gap-10 px-5 py-20 md:grid-cols-12 md:px-10 md:py-28">
           <p className="text-xs uppercase text-muted-foreground md:col-span-3">{t.meaningLabel}</p>
           <div className="md:col-span-8 md:col-start-5">
-            <h2 className="font-display text-3xl font-light leading-tight md:text-5xl">{t.meaningTitle}</h2>
+            <h2 className="font-display text-3xl leading-tight md:text-5xl">{t.meaningTitle}</h2>
             <p className="mt-6 max-w-2xl text-base leading-8 text-muted-foreground md:text-lg">{t.meaningBody}</p>
           </div>
         </div>
@@ -216,7 +204,7 @@ function Index() {
 
       <section id="projects" className="py-28 md:py-44">
         <div className="mx-auto mb-12 flex max-w-[1600px] items-end justify-between px-5 md:px-10">
-          <h2 className="font-display text-4xl font-light md:text-6xl">{t.projects}</h2><span className="text-xs text-muted-foreground">01—03</span>
+          <h2 className="font-display text-4xl md:text-6xl">{t.projects}</h2>
         </div>
         <div className="project-grid mx-auto grid max-w-[1600px] gap-6 px-5 md:grid-cols-12 md:px-10">
           <Project image={courtyard.url} alt="Restored white Leros courtyard" title={t.projectNames[0]} meta={t.projectTypes[0]} cta={t.viewGallery} onOpen={() => setOpenProject(0)} className="md:col-span-7" width={1280} height={1600} />
@@ -227,9 +215,9 @@ function Index() {
 
       <section id="office" className="bg-primary py-24 text-primary-foreground md:py-40">
         <div className="mx-auto grid max-w-[1600px] gap-12 px-5 md:grid-cols-12 md:px-10">
-          <p className="text-xs uppercase text-primary-foreground/60 md:col-span-3">02 / {t.officeLabel}</p>
+          <p className="text-xs uppercase text-primary-foreground/60 md:col-span-3">{t.officeLabel}</p>
           <div className="md:col-span-8 md:col-start-5">
-            <h2 data-reveal className="reveal-text font-display text-4xl font-light leading-tight md:text-7xl">{t.officeTitle}</h2>
+            <h2 className="max-w-[18ch] font-display text-4xl leading-[1.08] md:text-6xl">{t.officeTitle}</h2>
             <p className="mt-10 max-w-2xl text-base leading-8 text-primary-foreground/70 md:text-lg">{t.officeBody}</p>
           </div>
         </div>
@@ -238,47 +226,32 @@ function Index() {
       <section id="family" className="mx-auto max-w-[1600px] px-5 py-24 md:px-10 md:py-40">
         <div className="grid gap-12 md:grid-cols-12">
           <div className="md:col-span-3">
-            <p className="text-xs uppercase text-muted-foreground">03 / {t.familyLabel}</p>
-            <p className="mt-6 font-display text-2xl font-light text-primary md:text-3xl">{t.familyYears}</p>
+            <p className="text-xs uppercase text-muted-foreground">{t.familyLabel}</p>
+            <p className="mt-6 font-display text-2xl italic text-primary md:text-3xl">{t.familyYears}</p>
           </div>
           <div className="md:col-span-8 md:col-start-5">
-            <h2 data-reveal className="reveal-text font-display text-4xl font-light leading-tight md:text-6xl">{t.familyTitle}</h2>
+            <h2 className="max-w-[20ch] font-display text-4xl leading-[1.08] md:text-5xl">{t.familyTitle}</h2>
             <p className="mt-8 max-w-2xl text-base leading-8 text-muted-foreground md:text-lg">{t.familyBody}</p>
-            <ol className="mt-12 grid gap-6 sm:grid-cols-2 md:grid-cols-3">
+            <ul className="mt-14 border-t border-border">
               {t.team.map((member) => (
-                <li key={member.name} className="border border-border p-6">
-                  <div className="flex aspect-[4/5] items-center justify-center bg-muted text-muted-foreground" aria-hidden="true">
-                    <UserRound size={44} strokeWidth={1} />
-                  </div>
-                  <h3 className="mt-5 font-display text-xl font-light md:text-2xl">{member.name}</h3>
-                  <p className="mt-2 text-xs uppercase text-muted-foreground">{member.role}</p>
+                <li key={member.name} className="flex flex-col gap-2 border-b border-border py-6 sm:flex-row sm:items-baseline sm:justify-between sm:gap-8">
+                  <h3 className="font-display text-2xl md:text-3xl">{member.name}</h3>
+                  <p className="text-xs uppercase text-muted-foreground">{member.role}</p>
                 </li>
               ))}
-              {[0, 1, 2, 3].map((slot) => (
-                <li key={`slot-${slot}`} className="border border-dashed border-border p-6">
-                  <div className="flex aspect-[4/5] items-center justify-center bg-muted/50 text-muted-foreground/60" aria-hidden="true">
-                    <UserRound size={44} strokeWidth={1} />
-                  </div>
-                  <h3 className="mt-5 font-display text-xl font-light text-muted-foreground/70 md:text-2xl">—</h3>
-                  <p className="mt-2 text-xs uppercase text-muted-foreground/60">{t.teamSoon}</p>
-                </li>
-              ))}
-            </ol>
+            </ul>
           </div>
         </div>
       </section>
 
       <section id="services" className="mx-auto max-w-[1600px] px-5 py-24 md:px-10 md:py-40">
         <div className="grid gap-12 md:grid-cols-12">
-          <p className="text-xs uppercase text-muted-foreground md:col-span-4">04 / {t.servicesLabel}</p>
+          <p className="text-xs uppercase text-muted-foreground md:col-span-4">{t.servicesLabel}</p>
           <Accordion type="single" collapsible className="border-y border-border md:col-span-8">
-            {t.services.map((service, index) => (
+            {t.services.map((service) => (
               <AccordionItem key={service.title} value={service.title} className="border-b border-border last:border-b-0">
                 <AccordionTrigger className="py-7 text-left hover:no-underline md:py-9">
-                  <span className="flex w-full items-baseline justify-between gap-6 pr-3">
-                    <span className="font-display text-2xl font-light md:text-4xl">{service.title}</span>
-                    <span className="text-xs text-primary">0{index + 1}</span>
-                  </span>
+                  <span className="font-display text-2xl md:text-4xl">{service.title}</span>
                 </AccordionTrigger>
                 <AccordionContent>
                   <ul className="mb-6 space-y-3 text-sm leading-relaxed text-muted-foreground md:text-base">
@@ -297,9 +270,9 @@ function Index() {
         <img src={terrace.url} alt="Terrace overlooking the Leros coastline" width={1600} height={1200} loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
         <div className="absolute inset-0 bg-hero-shade" />
         <div className="relative z-10 mx-auto flex min-h-[80svh] max-w-[1600px] flex-col justify-between px-5 py-16 text-hero-foreground md:px-10 md:py-20">
-          <p className="text-xs uppercase text-hero-foreground/70">05 / {t.nav[4]}</p>
+          <p className="text-xs uppercase text-hero-foreground/70">{t.nav[4]}</p>
           <div>
-            <h2 data-reveal className="reveal-text max-w-5xl font-display text-5xl font-light leading-[0.95] md:text-8xl">{t.closing}</h2>
+            <h2 className="max-w-[16ch] font-display text-4xl leading-[1.02] md:text-7xl">{t.closing}</h2>
             <a href={`mailto:${EMAIL}`} className="mt-10 inline-flex items-center gap-3 border-b border-hero-foreground pb-2 text-sm uppercase">{t.contact} <ArrowUpRight size={17} /></a>
             <dl className="mt-12 grid max-w-4xl gap-8 text-sm sm:grid-cols-3">
               <div>
@@ -322,7 +295,7 @@ function Index() {
 
       <Dialog open={openProject !== null} onOpenChange={(open) => { if (!open) { setOpenProject(null); setZoomed(null); } }}>
         <DialogContent className="max-h-[92vh] max-w-[95vw] overflow-y-auto border-border bg-background p-6 md:max-w-6xl md:p-10">
-          <DialogTitle className="font-display text-2xl font-light md:text-3xl">
+          <DialogTitle className="font-display text-2xl md:text-3xl">
             {openProject !== null ? t.projectNames[openProject] : ""}
           </DialogTitle>
           <DialogDescription className="text-xs uppercase text-muted-foreground">
@@ -368,14 +341,14 @@ function Index() {
 
 function Project({ image, alt, title, meta, cta, onOpen, className, width, height, landscape = false }: { image: string; alt: string; title: string; meta: string; cta: string; onOpen: () => void; className: string; width: number; height: number; landscape?: boolean }) {
   return (
-    <article data-reveal className={`project-card ${className}`}>
+    <article className={className}>
       <button type="button" onClick={onOpen} className="group block w-full text-left">
-        <div className={`image-reveal overflow-hidden ${landscape ? "aspect-[4/3] md:aspect-[16/9]" : "aspect-[4/5]"}`}>
+        <div className={`overflow-hidden ${landscape ? "aspect-[4/3] md:aspect-[16/9]" : "aspect-[4/5]"}`}>
           <img src={image} alt={alt} width={width} height={height} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
         </div>
         <div className="mt-4 flex items-start justify-between gap-4">
           <div>
-            <h3 className="font-display text-2xl font-light md:text-3xl">{title}</h3>
+            <h3 className="font-display text-2xl md:text-3xl">{title}</h3>
             <span className="mt-2 inline-flex items-center gap-2 text-[11px] uppercase text-primary opacity-70 transition-opacity group-hover:opacity-100">{cta} <ArrowUpRight size={14} /></span>
           </div>
           <p className="pt-2 text-right text-[10px] uppercase text-muted-foreground">{meta}</p>
