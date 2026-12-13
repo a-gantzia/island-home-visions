@@ -83,6 +83,9 @@ const copy = {
     team: [
       { name: "Dionysis Gantzias", role: "Civil Engineer" },
       { name: "Spyros Gantzias", role: "Civil Engineer · studying Architecture" },
+      { name: "Giorgos Nikiforos", role: "" },
+      { name: "Giannis Ilias", role: "" },
+      { name: "Christos Gkamplias", role: "" },
     ],
     servicesLabel: "What we do",
     servicesTitle: "Studies, permits and certificates for any building on Leros.",
@@ -130,6 +133,9 @@ const copy = {
     team: [
       { name: "Διονύσης Γαντζίας", role: "Πολιτικός Μηχανικός" },
       { name: "Σπύρος Γαντζίας", role: "Πολιτικός Μηχανικός · σπουδές Αρχιτεκτονικής" },
+      { name: "Γιώργος Νικηφόρος", role: "" },
+      { name: "Γιάννης Ηλίας", role: "" },
+      { name: "Χρήστος Γκαμπλιάς", role: "" },
     ],
     servicesLabel: "Υπηρεσίες",
     servicesTitle: "Μελέτες, άδειες και πιστοποιητικά για κάθε κτίριο στη Λέρο.",
@@ -250,7 +256,7 @@ function Index() {
               {t.team.map((member) => (
                 <li key={member.name} className="flex flex-col gap-2 border-b border-border py-6 sm:flex-row sm:items-baseline sm:justify-between sm:gap-8">
                   <h3 className="font-display text-2xl md:text-3xl">{member.name}</h3>
-                  <p className="text-xs uppercase text-muted-foreground">{member.role}</p>
+                  {member.role && <p className="text-xs uppercase text-muted-foreground">{member.role}</p>}
                 </li>
               ))}
             </ul>
