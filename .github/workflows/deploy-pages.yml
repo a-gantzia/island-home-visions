@@ -14,7 +14,8 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
-      PAGES_BASE_PATH: /${{ github.event.repository.name }}/
+      # Served from the office domain (katoikia.com.gr), so the site lives at the root.
+      PAGES_BASE_PATH: /
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
