@@ -4,6 +4,7 @@ import { useState } from "react";
 
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
+import { HouseMark, LogoLockup, Wordmark } from "@/components/brand/Logo";
 
 import courtyard from "../assets/katoikia-courtyard.jpg";
 import courtyard1 from "../assets/courtyard-1.jpg";
@@ -38,8 +39,10 @@ const collageTiles = [
 ];
 
 const EMAIL = "office@katoikia.com.gr";
-const PHONE_DISPLAY = "+30 22470 25570";
-const PHONE_TEL = "+302247025570";
+const PHONES = [
+  { key: "office", display: "+30 22470 28118", tel: "+302247028118" },
+  { key: "mobile", display: "+30 698 413 0417", tel: "+306984130417" },
+] as const;
 const MAP_URL = "https://maps.app.goo.gl/mLjfRJeqDZSeVwCL9";
 
 export const Route = createFileRoute("/")({
@@ -106,6 +109,7 @@ const copy = {
     location: "Leros · Dodecanese · Greece",
     emailLabel: "Email",
     phoneLabel: "Phone",
+    phoneKinds: { office: "Office", mobile: "Mobile" },
     findUsLabel: "Find the office",
     openMap: "Open in Google Maps",
   },
@@ -156,6 +160,7 @@ const copy = {
     location: "Λέρος · Δωδεκάνησα · Ελλάδα",
     emailLabel: "Email",
     phoneLabel: "Τηλέφωνο",
+    phoneKinds: { office: "Γραφείο", mobile: "Κινητό" },
     findUsLabel: "Το γραφείο",
     openMap: "Άνοιγμα στους Χάρτες Google",
   },
@@ -178,7 +183,10 @@ function Index() {
     <main className="overflow-clip bg-background text-foreground">
       <header className="fixed inset-x-0 top-0 z-50 border-b border-hero-foreground/20 bg-hero-overlay backdrop-blur-md">
         <div className="mx-auto flex h-20 max-w-[1600px] items-center justify-between px-5 md:px-10">
-          <a href="#top" className="text-sm font-semibold tracking-[0.32em] text-hero-foreground">KATOIKIA</a>
+          <a href="#top" aria-label="Katoikia" className="flex items-center gap-3 text-hero-foreground">
+            <HouseMark className="h-6 w-auto md:h-7" strokeWidth={20} />
+            <Wordmark className="h-[18px] w-auto md:h-5" strokeWidth={8} />
+          </a>
           <nav className="hidden items-center gap-6 md:flex lg:gap-8">
             {["projects", "office", "family", "services", "contact"].map((id, index) => (
               <a key={id} href={`#${id}`} className="text-xs font-medium uppercase tracking-[0.1em] text-hero-foreground/80 transition-colors hover:text-hero-foreground">{t.nav[index]}</a>
@@ -200,7 +208,7 @@ function Index() {
         <img src={hero} alt="Whitewashed traditional Leros house overlooking the Aegean Sea" width={1920} height={1280} className="hero-image absolute inset-0 h-full w-full object-cover" />
         <div className="absolute inset-0 bg-hero-shade" />
         <div className="relative z-10 mx-auto w-full max-w-[1600px] px-5 pb-10 pt-32 md:px-10 md:pb-12">
-          <h1 className="hero-title max-w-[14ch] font-display leading-[0.95] text-hero-foreground">{t.hero}</h1>
+          <h1 className="hero-title max-w-[16ch] font-display leading-[1.02] text-hero-foreground">{t.hero}</h1>
           <div className="mt-12 flex items-end justify-between gap-6 border-t border-hero-foreground/40 pt-5">
             <p className="text-xs font-medium uppercase text-hero-foreground/85">{t.eyebrow}</p>
             <a href="#introduction" className="flex shrink-0 items-center gap-2 text-xs uppercase text-hero-foreground"><ArrowDown size={16} /> {t.scroll}</a>
@@ -208,8 +216,9 @@ function Index() {
         </div>
       </section>
 
-      <section id="introduction" className="mx-auto max-w-[1600px] px-5 py-24 md:px-10 md:py-40">
-        <p className="max-w-4xl font-display text-3xl leading-[1.18] md:text-5xl lg:text-6xl">{t.intro}</p>
+      <section id="introduction" className="relative mx-auto max-w-[1600px] overflow-hidden px-5 py-24 md:px-10 md:py-40">
+        <HouseMark className="pointer-events-none absolute -right-24 bottom-6 h-auto w-[min(70rem,110vw)] text-primary opacity-[0.07] md:-right-10 md:bottom-10" strokeWidth={10} />
+        <p className="relative max-w-4xl font-display text-3xl leading-[1.18] md:text-5xl lg:text-6xl">{t.intro}</p>
       </section>
 
       <section id="meaning" className="border-y border-border bg-muted/40">
@@ -247,7 +256,7 @@ function Index() {
         <div className="grid gap-12 md:grid-cols-12">
           <div className="md:col-span-3">
             <p className="text-xs uppercase text-muted-foreground">{t.familyLabel}</p>
-            <p className="mt-6 font-display text-2xl italic text-primary md:text-3xl">{t.familyYears}</p>
+            <p className="mt-6 font-display text-2xl text-primary md:text-3xl">{t.familyYears}</p>
           </div>
           <div className="md:col-span-8 md:col-start-5">
             <h2 className="max-w-[20ch] font-display text-4xl leading-[1.08] md:text-5xl">{t.familyTitle}</h2>
@@ -305,7 +314,12 @@ function Index() {
             <dl className="mt-12 grid max-w-4xl gap-8 text-sm sm:grid-cols-3">
               <div>
                 <dt className="text-xs uppercase text-hero-foreground/60">{t.phoneLabel}</dt>
-                <dd className="mt-2"><a href={`tel:${PHONE_TEL}`} className="border-b border-hero-foreground/40 pb-1 hover:border-hero-foreground">{PHONE_DISPLAY}</a></dd>
+                {PHONES.map((phone, index) => (
+                  <dd key={phone.key} className={index === 0 ? "mt-2" : "mt-3"}>
+                    <a href={`tel:${phone.tel}`} className="border-b border-hero-foreground/40 pb-1 hover:border-hero-foreground">{phone.display}</a>
+                    <span className="ml-2 text-xs text-hero-foreground/60">{t.phoneKinds[phone.key]}</span>
+                  </dd>
+                ))}
               </div>
               <div>
                 <dt className="text-xs uppercase text-hero-foreground/60">{t.emailLabel}</dt>
@@ -317,7 +331,10 @@ function Index() {
               </div>
             </dl>
           </div>
-          <div className="flex flex-col justify-between gap-3 border-t border-hero-foreground/30 pt-5 text-xs text-hero-foreground/70 md:flex-row"><span>{t.location}</span><span>{EMAIL}</span><span>© 2026 Katoikia</span></div>
+          <div className="border-t border-hero-foreground/30 pt-8">
+            <LogoLockup className="items-start text-[15px] text-hero-foreground md:text-base" />
+            <div className="mt-8 flex flex-col justify-between gap-3 text-xs text-hero-foreground/70 md:flex-row"><span>{t.location}</span><span>{EMAIL}</span><span>© 2026 Katoikia</span></div>
+          </div>
         </div>
       </section>
 
