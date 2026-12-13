@@ -85,11 +85,16 @@ const copy = {
       { name: "Spyros Gantzias", role: "Civil Engineer · studying Architecture" },
     ],
     servicesLabel: "What we do",
+    servicesTitle: "Studies, permits and certificates for any building on Leros.",
+    servicesIntro: "Houses are where our name comes from, but most of our days go to the paperwork and engineering that every building, plot and sale on the island needs.",
     services: [
-      { title: "Restoration", items: ["Survey and condition assessment of traditional houses", "Structural strengthening of stone and vaulted walls", "Lime mortars, renders and traditional finishes", "Damp, drainage and roof repair"] },
-      { title: "New residences", items: ["Siting and volume studies for island plots", "Structural design and static studies", "Construction supervision", "Energy and thermal detailing"] },
-      { title: "Studies & permits", items: ["Building permits and legalisations", "Topographic and land surveys", "Archaeological and municipal approvals", "Cost estimates and tender documents"] },
-      { title: "Site management", items: ["Contractor selection and coordination", "Programme and budget control", "Quality checks at every stage", "Handover documentation"] },
+      { title: "Building permits", items: ["Permits for new buildings, additions and changes of use", "Small-scale works approvals", "Archaeological, planning and municipal approvals", "Revisions and renewals of existing permits"] },
+      { title: "Structural studies", items: ["Structural design and static studies", "Seismic assessment of older buildings", "Strengthening of stone, masonry and concrete structures", "Studies for adding a floor or extension"] },
+      { title: "Legalisation & certificates", items: ["Legalisation of unauthorised constructions (τακτοποίηση αυθαιρέτων)", "Electronic building ID (ηλεκτρονική ταυτότητα κτιρίου)", "Energy performance certificates (ΠΕΑ)", "Engineer's certificates for sales and transfers"] },
+      { title: "Surveys", items: ["Topographic surveys and plot boundaries", "Measured drawings of existing buildings", "Surveys for Land Registry (Κτηματολόγιο) corrections"] },
+      { title: "Restoration & renovation", items: ["Condition assessment of traditional houses", "Repair of stone and vaulted walls with lime mortars", "Renovations and additions to existing homes", "Damp, drainage and roof repair"] },
+      { title: "New buildings & supervision", items: ["Siting and volume studies for island plots", "Construction supervision", "Contractor selection and coordination", "Programme and budget control"] },
+      { title: "Technical reports & valuations", items: ["Technical reports for sales, inheritance and disputes", "Property valuations for banks and buyers", "Condition checks before you buy"] },
     ],
     closing: "Your house on Leros begins with a conversation.",
     contact: "Start a project",
@@ -125,11 +130,16 @@ const copy = {
       { name: "Σπύρος Γαντζίας", role: "Πολιτικός Μηχανικός · σπουδές Αρχιτεκτονικής" },
     ],
     servicesLabel: "Υπηρεσίες",
+    servicesTitle: "Μελέτες, άδειες και πιστοποιητικά για κάθε κτίριο στη Λέρο.",
+    servicesIntro: "Το όνομά μας το πήραμε από τα σπίτια, αλλά οι περισσότερες μέρες μας πάνε στις μελέτες και στα χαρτιά που χρειάζεται κάθε κτίριο, οικόπεδο και μεταβίβαση στο νησί.",
     services: [
-      { title: "Αποκατάσταση", items: ["Αποτύπωση και έλεγχος παραδοσιακών κατοικιών", "Στατική ενίσχυση πέτρινων και καμαρωτών τοίχων", "Ασβεστοκονιάματα και παραδοσιακά επιχρίσματα", "Υγρασία, αποστράγγιση, επισκευή στέγης"] },
-      { title: "Νέες κατοικίες", items: ["Μελέτη τοποθέτησης και όγκων στο οικόπεδο", "Στατική μελέτη και σχεδιασμός φέροντος", "Επίβλεψη κατασκευής", "Ενεργειακή μελέτη και θερμομόνωση"] },
-      { title: "Μελέτες & άδειες", items: ["Οικοδομικές άδειες και τακτοποιήσεις", "Τοπογραφικά και αποτυπώσεις", "Εγκρίσεις αρχαιολογίας και δήμου", "Προϋπολογισμοί και τεύχη δημοπράτησης"] },
-      { title: "Διαχείριση έργου", items: ["Επιλογή και συντονισμός συνεργείων", "Έλεγχος χρονοδιαγράμματος και κόστους", "Ποιοτικός έλεγχος σε κάθε στάδιο", "Φάκελος παράδοσης έργου"] },
+      { title: "Οικοδομικές άδειες", items: ["Άδειες για νέα κτίρια, προσθήκες και αλλαγές χρήσης", "Εγκρίσεις εργασιών μικρής κλίμακας", "Εγκρίσεις αρχαιολογίας, πολεοδομίας και δήμου", "Αναθεωρήσεις και ενημερώσεις υφιστάμενων αδειών"] },
+      { title: "Στατικές μελέτες", items: ["Στατική μελέτη και σχεδιασμός φέροντος οργανισμού", "Σεισμική αποτίμηση παλαιών κτιρίων", "Ενισχύσεις πέτρινων, λιθόκτιστων και κτιρίων από σκυρόδεμα", "Μελέτες για προσθήκη ορόφου ή επέκταση"] },
+      { title: "Τακτοποιήσεις & πιστοποιητικά", items: ["Τακτοποίηση αυθαιρέτων", "Ηλεκτρονική ταυτότητα κτιρίου", "Πιστοποιητικά ενεργειακής απόδοσης (ΠΕΑ)", "Βεβαιώσεις μηχανικού για μεταβιβάσεις"] },
+      { title: "Τοπογραφικά", items: ["Τοπογραφικά διαγράμματα και όρια οικοπέδων", "Αποτυπώσεις υφιστάμενων κτιρίων", "Τοπογραφικά για διορθώσεις στο Κτηματολόγιο"] },
+      { title: "Αποκατάσταση & ανακαίνιση", items: ["Αποτύπωση και έλεγχος παραδοσιακών κατοικιών", "Επισκευή πέτρινων και καμαρωτών τοίχων με ασβεστοκονιάματα", "Ανακαινίσεις και προσθήκες σε υφιστάμενα σπίτια", "Υγρασία, αποστράγγιση, επισκευή στέγης"] },
+      { title: "Νέα κτίρια & επίβλεψη", items: ["Μελέτη τοποθέτησης και όγκων στο οικόπεδο", "Επίβλεψη κατασκευής", "Επιλογή και συντονισμός συνεργείων", "Έλεγχος χρονοδιαγράμματος και κόστους"] },
+      { title: "Τεχνικές εκθέσεις & εκτιμήσεις", items: ["Τεχνικές εκθέσεις για πωλήσεις, κληρονομιές και διαφορές", "Εκτιμήσεις αξίας ακινήτων για τράπεζες και αγοραστές", "Έλεγχος κατάστασης πριν την αγορά"] },
     ],
     closing: "Το σπίτι σας στη Λέρο ξεκινά με μια συζήτηση.",
     contact: "Ξεκινήστε ένα έργο",
@@ -247,22 +257,26 @@ function Index() {
       <section id="services" className="mx-auto max-w-[1600px] px-5 py-24 md:px-10 md:py-40">
         <div className="grid gap-12 md:grid-cols-12">
           <p className="text-xs uppercase text-muted-foreground md:col-span-4">{t.servicesLabel}</p>
-          <Accordion type="single" collapsible className="border-y border-border md:col-span-8">
-            {t.services.map((service) => (
-              <AccordionItem key={service.title} value={service.title} className="border-b border-border last:border-b-0">
-                <AccordionTrigger className="py-7 text-left hover:no-underline md:py-9">
-                  <span className="font-display text-2xl md:text-4xl">{service.title}</span>
-                </AccordionTrigger>
-                <AccordionContent>
-                  <ul className="mb-6 space-y-3 text-sm leading-relaxed text-muted-foreground md:text-base">
-                    {service.items.map((item) => (
-                      <li key={item} className="flex gap-3"><span className="mt-2 h-px w-4 shrink-0 bg-primary" />{item}</li>
-                    ))}
-                  </ul>
-                </AccordionContent>
-              </AccordionItem>
-            ))}
-          </Accordion>
+          <div className="md:col-span-8">
+            <h2 className="max-w-[20ch] font-display text-4xl leading-[1.08] md:text-5xl">{t.servicesTitle}</h2>
+            <p className="mt-6 max-w-[58ch] text-base leading-relaxed text-muted-foreground md:text-lg">{t.servicesIntro}</p>
+            <Accordion type="single" collapsible className="mt-12 border-y border-border md:mt-16">
+              {t.services.map((service) => (
+                <AccordionItem key={service.title} value={service.title} className="border-b border-border last:border-b-0">
+                  <AccordionTrigger className="py-7 text-left hover:no-underline md:py-9">
+                    <span className="font-display text-2xl md:text-4xl">{service.title}</span>
+                  </AccordionTrigger>
+                  <AccordionContent>
+                    <ul className="mb-6 space-y-3 text-sm leading-relaxed text-muted-foreground md:text-base">
+                      {service.items.map((item) => (
+                        <li key={item} className="flex gap-3"><span className="mt-2 h-px w-4 shrink-0 bg-primary" />{item}</li>
+                      ))}
+                    </ul>
+                  </AccordionContent>
+                </AccordionItem>
+              ))}
+            </Accordion>
+          </div>
         </div>
       </section>
 
