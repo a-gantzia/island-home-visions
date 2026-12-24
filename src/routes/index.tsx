@@ -2,31 +2,35 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ArrowDown, ArrowUpRight, Menu, Plus, X } from "lucide-react";
 import { useState } from "react";
 
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
+import { IslandHouse } from "@/components/brand/IslandHouse";
 import { HouseMark, LogoLockup, Wordmark } from "@/components/brand/Logo";
 
-import courtyard from "../assets/katoikia-courtyard.jpg";
-import courtyard1 from "../assets/courtyard-1.jpg";
-import courtyard2 from "../assets/courtyard-2.jpg";
-import courtyard3 from "../assets/courtyard-3.jpg";
-import courtyard4 from "../assets/courtyard-4.jpg";
-import door from "../assets/katoikia-door.jpg";
-import hero from "../assets/katoikia-hero.jpg";
-import pandeli1 from "../assets/pandeli-1.jpg";
-import pandeli2 from "../assets/pandeli-2.jpg";
-import pandeli3 from "../assets/pandeli-3.jpg";
-import pandeli4 from "../assets/pandeli-4.jpg";
-import terrace from "../assets/katoikia-terrace.jpg";
-import terrace1 from "../assets/terrace-1.jpg";
-import terrace2 from "../assets/terrace-2.jpg";
-import terrace3 from "../assets/terrace-3.jpg";
-import terrace4 from "../assets/terrace-4.jpg";
+import courtyard1 from "../assets/courtyard-1.webp";
+import courtyard2 from "../assets/courtyard-2.webp";
+import courtyard3 from "../assets/courtyard-3.webp";
+import courtyard4 from "../assets/courtyard-4.webp";
+import courtyardSmall from "../assets/katoikia-courtyard-640.webp";
+import courtyard from "../assets/katoikia-courtyard.webp";
+import doorSmall from "../assets/katoikia-door-640.webp";
+import door from "../assets/katoikia-door.webp";
+import heroSmall from "../assets/katoikia-hero-828.webp";
+import hero from "../assets/katoikia-hero.webp";
+import terraceSmall from "../assets/katoikia-terrace-640.webp";
+import terraceMedium from "../assets/katoikia-terrace-828.webp";
+import terrace from "../assets/katoikia-terrace.webp";
+import castleSmall from "../assets/leros-castle-640.webp";
+import castle from "../assets/leros-castle.webp";
+import panteliSmall from "../assets/leros-panteli-800.webp";
+import panteli from "../assets/leros-panteli.webp";
+import pandeli1 from "../assets/pandeli-1.webp";
+import pandeli2 from "../assets/pandeli-2.webp";
+import pandeli3 from "../assets/pandeli-3.webp";
+import pandeli4 from "../assets/pandeli-4.webp";
+import terrace1 from "../assets/terrace-1.webp";
+import terrace2 from "../assets/terrace-2.webp";
+import terrace3 from "../assets/terrace-3.webp";
+import terrace4 from "../assets/terrace-4.webp";
 
 const galleries = [
   [courtyard, pandeli1, pandeli2, pandeli3, pandeli4],
@@ -92,10 +96,16 @@ const copy = {
     meaningTitle: "What is a katoikia?",
     meaningBody:
       "Katoikia (κατοικιά) is what people on Leros call the small traditional house. It has thick whitewashed walls and usually one vaulted room, which grew a little with each generation. Next to it is a courtyard for shade and water. The openings go where they catch the wind, not the view. The office is named after it.",
+    figures: [
+      { value: "1995", label: "on Leros since" },
+      { value: "7", label: "areas of work" },
+      { value: "3", label: "islands: Leros, Lipsi and Patmos" },
+    ],
     officeLabel: "The office",
     officeTitle: "Our office in Lakki.",
     officeBody:
-      "The office is in Lakki and belongs to Dionysis Gantzias, a civil engineer who graduated from the Aristotle University of Thessaloniki. He has worked on Leros since 1995, mostly on building projects. He is also a public works contractor, an energy inspector and a property valuer. Being reliable and doing good work is what has kept us going all these years.",
+      "The office is in Lakki and belongs to Dionysis Gantzias, a civil engineer who graduated from the Aristotle University of Thessaloniki. He has worked on Leros since 1995, mostly on building projects. He is also a public works contractor, an energy inspector and a property valuer.",
+    officeQuote: "Being reliable and doing good work is what has kept us going all these years.",
     familyLabel: "The family",
     familyTitle: "A family office, on Leros for more than 30 years.",
     familyBody:
@@ -186,6 +196,14 @@ const copy = {
         ],
       },
     ],
+    servicesMore: "What's included",
+    lerosLabel: "Leros",
+    lerosTitle: "Our island.",
+    lerosBody:
+      "We have lived and worked on Leros since 1995. We love its quiet, and the sea you can see from almost anywhere on it. Every job we do stays here, next to our own homes, so we build it the way we would build our own.",
+    lerosCastleAlt: "The castle above Platanos on Leros at dusk",
+    lerosPanteliAlt: "Panteli bay with the windmills and the castle",
+    photoCredits: "Photos of Leros:",
     partnersTitle: "One point of contact",
     partnersBody:
       "We work with local lawyers and notaries on the legal side, and with the best crews on the island on site. We buy materials mainly from local suppliers, to support the island's economy, unless you want them from elsewhere. You only need to deal with us.",
@@ -213,10 +231,17 @@ const copy = {
     meaningTitle: "Τι είναι η κατοικιά;",
     meaningBody:
       "Κατοικιά λένε στη Λέρο το μικρό παραδοσιακό σπίτι. Έχει χοντρούς ασβεστωμένους τοίχους και συνήθως ένα καμαρωτό δωμάτιο, που μεγάλωνε λίγο με κάθε γενιά. Δίπλα έχει αυλή για σκιά και νερό. Τα ανοίγματα μπαίνουν εκεί που πιάνουν τον αέρα, όχι τη θέα. Από αυτό το σπίτι πήρε το όνομά του το γραφείο.",
+    figures: [
+      { value: "1995", label: "στη Λέρο από το" },
+      { value: "7", label: "τομείς εργασιών" },
+      { value: "3", label: "νησιά: Λέρος, Λειψοί και Πάτμος" },
+    ],
     officeLabel: "Το γραφείο",
     officeTitle: "Το γραφείο μας στο Λακκί.",
     officeBody:
-      "Το γραφείο μας βρίσκεται στο Λακκί και ανήκει στον Διονύση Γαντζία, διπλωματούχο πολιτικό μηχανικό του Α.Π.Θ. Δραστηριοποιείται στη Λέρο από το 1995, με κύρια ενασχόληση τα οικοδομικά έργα. Είναι επίσης εργολήπτης δημοσίων έργων, ενεργειακός επιθεωρητής και εκτιμητής ακινήτων. Η συνέπεια και η ποιότητα της δουλειάς μας είναι αυτά που μας έχουν αναδείξει όλα αυτά τα χρόνια.",
+      "Το γραφείο μας βρίσκεται στο Λακκί και ανήκει στον Διονύση Γαντζία, διπλωματούχο πολιτικό μηχανικό του Α.Π.Θ. Δραστηριοποιείται στη Λέρο από το 1995, με κύρια ενασχόληση τα οικοδομικά έργα. Είναι επίσης εργολήπτης δημοσίων έργων, ενεργειακός επιθεωρητής και εκτιμητής ακινήτων.",
+    officeQuote:
+      "Η συνέπεια και η ποιότητα της δουλειάς μας είναι αυτά που μας έχουν αναδείξει όλα αυτά τα χρόνια.",
     familyLabel: "Η οικογένεια",
     familyTitle: "Οικογενειακό γραφείο, στη Λέρο εδώ και πάνω από 30 χρόνια.",
     familyBody:
@@ -307,6 +332,14 @@ const copy = {
         ],
       },
     ],
+    servicesMore: "Τι περιλαμβάνει",
+    lerosLabel: "Η Λέρος",
+    lerosTitle: "Το νησί μας.",
+    lerosBody:
+      "Ζούμε και δουλεύουμε στη Λέρο από το 1995. Αγαπάμε την ησυχία της και τη θάλασσα που τη βλέπεις σχεδόν από παντού. Κάθε έργο που κάνουμε μένει εδώ, δίπλα στα δικά μας σπίτια, γι' αυτό το φτιάχνουμε όπως θα φτιάχναμε το δικό μας.",
+    lerosCastleAlt: "Το κάστρο πάνω από τον Πλάτανο της Λέρου το σούρουπο",
+    lerosPanteliAlt: "Ο κόλπος του Παντελιού με τους ανεμόμυλους και το κάστρο",
+    photoCredits: "Φωτογραφίες της Λέρου:",
     partnersTitle: "Ένας συνομιλητής για όλο το έργο",
     partnersBody:
       "Για τα νομικά συνεργαζόμαστε με τοπικούς δικηγόρους και συμβολαιογράφους, και στο εργοτάξιο με τα καλύτερα συνεργεία του νησιού μας. Τα υλικά τα προμηθευόμαστε κυρίως από την τοπική αγορά, για να στηρίζουμε την οικονομία της Λέρου, εκτός αν προτιμάτε κάτι από αλλού. Εσείς μιλάτε μόνο με εμάς.",
@@ -406,6 +439,9 @@ function Index() {
       >
         <img
           src={hero}
+          srcSet={`${heroSmall} 828w, ${hero} 1920w`}
+          sizes="100vw"
+          fetchPriority="high"
           alt="Whitewashed traditional Leros house overlooking the Aegean Sea"
           width={1920}
           height={1280}
@@ -436,9 +472,24 @@ function Index() {
           className="pointer-events-none absolute -right-24 bottom-6 h-auto w-[min(70rem,110vw)] text-primary opacity-[0.05] md:-right-10 md:bottom-10"
           strokeWidth={10}
         />
-        <p className="relative max-w-4xl font-display text-3xl leading-[1.18] md:text-5xl lg:text-6xl">
-          {t.intro}
-        </p>
+        <div className="relative grid items-center gap-12 md:grid-cols-12">
+          <div className="md:col-span-7">
+            <p className="max-w-4xl font-display text-3xl leading-[1.18] md:text-5xl lg:text-6xl">
+              {t.intro}
+            </p>
+            <dl className="mt-12 grid grid-cols-3 gap-4 border-t border-border pt-8 md:mt-16 md:gap-8">
+              {t.figures.map((figure) => (
+                <div key={figure.label}>
+                  <dt className="font-display text-4xl text-primary md:text-6xl">{figure.value}</dt>
+                  <dd className="mt-2 text-xs leading-snug text-muted-foreground md:text-sm">
+                    {figure.label}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+          <IslandHouse className="mx-auto w-full max-w-md md:col-span-5 md:max-w-none" />
+        </div>
       </section>
 
       <section id="meaning" className="border-y border-border bg-muted/40">
@@ -460,28 +511,31 @@ function Index() {
         <div className="project-grid mx-auto grid max-w-[1600px] gap-6 px-5 md:grid-cols-12 md:px-10">
           <Project
             image={courtyard}
+            small={courtyardSmall}
             alt="Restored white Leros courtyard"
             title={t.projectNames[0]}
             meta={t.projectTypes[0]}
             cta={t.viewGallery}
             onOpen={() => setOpenProject(0)}
             className="md:col-span-7"
-            width={1280}
-            height={1600}
+            width={1024}
+            height={1280}
           />
           <Project
             image={door}
+            small={doorSmall}
             alt="Blue arched door in a traditional house"
             title={t.projectNames[1]}
             meta={t.projectTypes[1]}
             cta={t.viewGallery}
             onOpen={() => setOpenProject(1)}
             className="md:col-span-5 md:pt-32"
-            width={1280}
-            height={1600}
+            width={1024}
+            height={1280}
           />
           <Project
             image={terrace}
+            small={terraceSmall}
             alt="Aegean terrace with blue shutters"
             title={t.projectNames[2]}
             meta={t.projectTypes[2]}
@@ -504,6 +558,9 @@ function Index() {
             <h2 className="max-w-[18ch] font-display text-4xl leading-[1.08] md:text-6xl">
               {t.officeTitle}
             </h2>
+            <blockquote className="mt-10 max-w-3xl border-l-2 border-primary-foreground/40 pl-6 font-display text-2xl leading-snug md:mt-14 md:text-4xl">
+              {t.officeQuote}
+            </blockquote>
             <p className="mt-10 max-w-2xl text-base leading-8 text-primary-foreground/70 md:text-lg">
               {t.officeBody}
             </p>
@@ -551,21 +608,24 @@ function Index() {
             <p className="mt-6 max-w-[58ch] text-base leading-relaxed text-muted-foreground md:text-lg">
               {t.servicesIntro}
             </p>
-            <Accordion type="single" collapsible className="mt-12 border-y border-border md:mt-16">
-              {t.services.map((service) => (
-                <AccordionItem
-                  key={service.title}
-                  value={service.title}
-                  className="border-b border-border last:border-b-0"
-                >
-                  <AccordionTrigger className="py-7 text-left hover:no-underline md:py-9">
-                    <span className="font-display text-2xl md:text-4xl">{service.title}</span>
-                  </AccordionTrigger>
-                  <AccordionContent>
-                    <p className="mb-5 max-w-3xl text-sm leading-relaxed md:text-base">
-                      {service.body}
-                    </p>
-                    <ul className="mb-6 space-y-3 text-sm leading-relaxed text-muted-foreground md:text-base">
+            <ol className="mt-12 grid gap-px overflow-hidden border border-border bg-border sm:grid-cols-2 md:mt-16">
+              {t.services.map((service, index) => (
+                <li key={service.title} className="flex flex-col bg-background p-6 md:p-8">
+                  <span className="font-display text-sm text-primary">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <h3 className="mt-3 font-display text-2xl leading-tight md:text-3xl">
+                    {service.title}
+                  </h3>
+                  <p className="mt-4 text-sm leading-relaxed text-muted-foreground md:text-base">
+                    {service.body}
+                  </p>
+                  <details className="group mt-auto pt-6">
+                    <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 text-xs uppercase text-primary">
+                      <Plus size={14} className="transition-transform group-open:rotate-45" />
+                      {t.servicesMore}
+                    </summary>
+                    <ul className="mt-3 space-y-2 text-sm leading-relaxed text-muted-foreground">
                       {service.items.map((item) => (
                         <li key={item} className="flex gap-3">
                           <span className="mt-2 h-px w-4 shrink-0 bg-primary" />
@@ -573,10 +633,10 @@ function Index() {
                         </li>
                       ))}
                     </ul>
-                  </AccordionContent>
-                </AccordionItem>
+                  </details>
+                </li>
               ))}
-            </Accordion>
+            </ol>
             <div className="mt-12 border-l-2 border-primary pl-6 md:mt-16">
               <h3 className="font-display text-2xl md:text-3xl">{t.partnersTitle}</h3>
               <p className="mt-3 max-w-[58ch] text-base leading-relaxed text-muted-foreground md:text-lg">
@@ -587,9 +647,45 @@ function Index() {
         </div>
       </section>
 
+      <section id="leros" className="bg-muted/40">
+        <div className="mx-auto grid max-w-[1600px] items-center gap-10 px-5 py-24 md:grid-cols-12 md:px-10 md:py-36">
+          <div className="md:col-span-5">
+            <p className="text-xs uppercase text-muted-foreground">{t.lerosLabel}</p>
+            <h2 className="mt-6 font-display text-4xl leading-[1.08] md:text-6xl">
+              {t.lerosTitle}
+            </h2>
+            <p className="mt-6 max-w-[48ch] text-base leading-8 text-muted-foreground md:text-lg">
+              {t.lerosBody}
+            </p>
+          </div>
+          <img
+            src={castle}
+            srcSet={`${castleSmall} 640w, ${castle} 1015w`}
+            sizes="(min-width: 768px) 55vw, 100vw"
+            alt={t.lerosCastleAlt}
+            width={1015}
+            height={675}
+            loading="lazy"
+            className="aspect-[3/2] w-full object-cover md:col-span-7"
+          />
+        </div>
+        <img
+          src={panteli}
+          srcSet={`${panteliSmall} 800w, ${panteli} 1527w`}
+          sizes="100vw"
+          alt={t.lerosPanteliAlt}
+          width={1527}
+          height={241}
+          loading="lazy"
+          className="h-40 w-full object-cover md:h-auto"
+        />
+      </section>
+
       <section id="contact" className="relative min-h-[80svh] overflow-hidden">
         <img
           src={terrace}
+          srcSet={`${terraceMedium} 828w, ${terrace} 1600w`}
+          sizes="100vw"
           alt="Terrace overlooking the Leros coastline"
           width={1600}
           height={1200}
@@ -659,6 +755,27 @@ function Index() {
               <span>{EMAIL}</span>
               <span>© 2026 Katoikia</span>
             </div>
+            <p className="mt-4 text-[11px] text-hero-foreground/50">
+              {t.photoCredits}{" "}
+              <a
+                href="https://commons.wikimedia.org/wiki/File:KastroPanteliouPlatanos-1.Leros.jpg"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline"
+              >
+                Vassilis Terzopoulos
+              </a>
+              ,{" "}
+              <a
+                href="https://commons.wikimedia.org/wiki/File:Panteli_evening_panorama.jpg"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline"
+              >
+                Kognos
+              </a>{" "}
+              (Wikimedia Commons, CC BY-SA 4.0)
+            </p>
           </div>
         </div>
       </section>
@@ -730,6 +847,7 @@ function Index() {
 
 function Project({
   image,
+  small,
   alt,
   title,
   meta,
@@ -741,6 +859,7 @@ function Project({
   landscape = false,
 }: {
   image: string;
+  small: string;
   alt: string;
   title: string;
   meta: string;
@@ -759,6 +878,8 @@ function Project({
         >
           <img
             src={image}
+            srcSet={`${small} 640w, ${image} ${width}w`}
+            sizes="(min-width: 768px) 60vw, 100vw"
             alt={alt}
             width={width}
             height={height}
