@@ -57,7 +57,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Katoikia is a family civil engineering office on Leros, Greece. We handle building permits and structural studies, and we restore the island's traditional houses.",
+          "Civil engineering office in Lakki, Leros, run by Dionysis Gantzias since 1995. Design, supervision and construction, renovations, legalisations, energy certificates and property valuations.",
       },
       {
         property: "og:title",
@@ -65,8 +65,7 @@ export const Route = createFileRoute("/")({
       },
       {
         property: "og:description",
-        content:
-          "Family civil engineering office on Leros, Greece, working on the island for more than 30 years.",
+        content: "Family civil engineering office in Lakki, Leros, Greece, since 1995.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -83,8 +82,7 @@ const copy = {
     eyebrow: "Katoikia · Leros, Greece",
     hero: "Civil engineers on Leros.",
     scroll: "About us",
-    intro:
-      "We're a family engineering office on Leros. We do the studies and permits for buildings all over the island, and we restore its traditional houses.",
+    intro: "A family civil engineering office in Lakki, Leros, since 1995.",
     projects: "Recent projects",
     projectNames: ["House above Pandeli", "The White Courtyard", "Alinda Terrace"],
     projectTypes: ["Restoration · 2025", "Renovation · 2024", "New residence · 2026"],
@@ -95,94 +93,105 @@ const copy = {
     meaningBody:
       "Katoikia (κατοικιά) is what people on Leros call the small traditional house. It has thick whitewashed walls and usually one vaulted room, which grew a little with each generation. Next to it is a courtyard for shade and water. The openings go where they catch the wind, not the view. The office is named after it.",
     officeLabel: "The office",
-    officeTitle: "We work on the island we live on.",
+    officeTitle: "Our office in Lakki.",
     officeBody:
-      "We prepare the studies and permits and supervise the work on site, for restorations of old houses and for new homes. Old stone walls get repaired with lime mortar, the way they were built. Concrete goes where a building actually needs it.",
+      "The office is in Lakki and belongs to Dionysis Gantzias, a civil engineer who graduated from the Aristotle University of Thessaloniki. He has worked on Leros since 1995, mostly on building projects. He is also a public works contractor, an energy inspector and a property valuer. Being reliable and doing good work is what has kept us going all these years.",
     familyLabel: "The family",
     familyTitle: "A family office, on Leros for more than 30 years.",
     familyBody:
       "The office has passed from one generation of the family to the next. These are the people who work here now.",
     familyYears: "30+ years of experience",
     team: [
-      { name: "Dionysis Gantzias", role: "Civil Engineer" },
+      { name: "Dionysis Gantzias", role: "Civil Engineer, AUTh" },
       { name: "Spyros Gantzias", role: "Civil Engineer · studying Architecture" },
       { name: "Giorgos Nikiforos", role: "" },
       { name: "Giannis Ilias", role: "" },
       { name: "Christos Gkamplias", role: "" },
     ],
     servicesLabel: "What we do",
-    servicesTitle: "Studies and permits for any building on Leros.",
+    servicesTitle: "What the office takes on.",
     servicesIntro:
-      "Our name comes from the old houses, but most days we're working on permits and studies. If you own a building or a plot on Leros, it will probably need one of these at some point.",
+      "Every building has to fit its plot, and most plots on the island slope. A wrong design can end up ugly or far more expensive than it should be.",
     services: [
       {
-        title: "Building permits",
+        title: "Design, supervision & construction",
+        body: "We design, supervise and build houses, shops and larger building groups. Before work starts, we show you the building in a 3D photorealistic image.",
         items: [
-          "Permits for new buildings, additions and changes of use",
-          "Small-scale works approvals",
-          "Archaeological, planning and municipal approvals",
-          "Revisions and renewals of existing permits",
+          "Architectural design and interior layout",
+          "Energy design: orientation, the position of openings and the choice of materials",
+          "Structural design under the Greek seismic code",
+          "The permit file, handled until the building permit is issued",
+          "Supervision of all the work on site",
+          "Construction by contract, for the whole building or in stages, with a written agreement on size, materials and budget",
+          "Operating licences for shops, cafés and restaurants, with the fire safety certificate",
         ],
       },
       {
-        title: "Structural studies",
+        title: "Renovations, restorations & outdoor spaces",
+        body: "Restoration of old buildings, renovations and extensions of existing homes, and the work around the house: retaining walls, paths, parking and courtyards.",
         items: [
-          "Structural design and static studies",
-          "Seismic assessment of older buildings",
-          "Strengthening of stone, masonry and concrete structures",
-          "Studies for adding a floor or extension",
+          "Restoration of old and traditional stone houses",
+          "Renovations and extensions of existing homes",
+          "New interior layouts",
+          "Revisions of building permits",
+          "Earthworks and retaining walls in stone or concrete",
+          "Paths, parking, pergolas, kiosks and garden courtyards",
         ],
       },
       {
-        title: "Legalisation & certificates",
+        title: "Legalisations & engineer's certificates",
+        body: "An engineer's certificate is needed for every property transfer. We issue them, and have already legalised a large number of buildings with unauthorised parts on Leros.",
         items: [
-          "Legalisation of unauthorised constructions (τακτοποίηση αυθαιρέτων)",
-          "Electronic building ID (ηλεκτρονική ταυτότητα κτιρίου)",
-          "Energy performance certificates (ΠΕΑ)",
           "Engineer's certificates for sales and transfers",
+          "Legalisation files for unauthorised constructions (τακτοποίηση αυθαιρέτων)",
+          "Electronic building ID (ηλεκτρονική ταυτότητα κτιρίου)",
         ],
       },
       {
-        title: "Surveys",
+        title: "Energy certificates",
+        body: "We issue the energy performance certificates needed to sell or rent, with recommendations for upgrading the building and the cost of each job. We have inspected buildings on Leros, Lipsi and Patmos.",
         items: [
+          "Energy inspection and certificate for a sale or rental",
+          "Advice on improvements: roof insulation, new windows, wall insulation, solar water heaters, heat pumps and photovoltaics",
+          "Usual documents: floor plans, topographic plan, building permit or legalisation, boiler service sheet",
+        ],
+      },
+      {
+        title: "Structural checks & surveys",
+        body: "We check whether existing buildings are structurally sound and carry out topographic surveys.",
+        items: [
+          "Structural adequacy checks of existing buildings",
+          "Studies for adding a floor or an extension",
           "Topographic surveys and plot boundaries",
           "Measured drawings of existing buildings",
           "Surveys for Land Registry (Κτηματολόγιο) corrections",
         ],
       },
       {
-        title: "Restoration & renovation",
+        title: "Valuations & costings",
+        body: "Valuations of houses, plots, business premises and hotels at current market prices. With a detailed budget and measurements, you know the final cost of a project from the start.",
         items: [
-          "Condition assessment of traditional houses",
-          "Repair of stone and vaulted walls with lime mortars",
-          "Renovations and additions to existing homes",
-          "Damp, drainage and roof repair",
+          "Valuations for information, court cases and investment decisions",
+          "Detailed budgets and quantity measurements, before or after construction",
+          "Technical advice on special cases and expert reports",
         ],
       },
       {
-        title: "New buildings & supervision",
+        title: "Property sales",
+        body: "The office also works in property sales, houses and plots on Leros. We check the title deeds and, if you want, get a buildability certificate from the Leros building office.",
         items: [
-          "Siting and volume studies for island plots",
-          "Construction supervision",
-          "Contractor selection and coordination",
-          "Programme and budget control",
-        ],
-      },
-      {
-        title: "Technical reports & valuations",
-        items: [
-          "Technical reports for sales, inheritance and disputes",
-          "Property valuations for banks and buyers",
-          "Condition checks before you buy",
+          "Houses by the sea or elsewhere on the island",
+          "Plots by the sea or elsewhere on the island",
+          "Title deed checks and buildability certificates",
         ],
       },
     ],
     partnersTitle: "One point of contact",
     partnersBody:
-      "We work with local lawyers on the legal side, and with builders and craftsmen on site. You only need to deal with us. We coordinate everyone else, from the first study until you get the keys.",
-    closing: "Tell us what you need.",
+      "We work with local lawyers and notaries on the legal side, and with the best crews on the island on site. We buy materials mainly from local suppliers, to support the island's economy, unless you want them from elsewhere. You only need to deal with us.",
+    closing: "Whatever your case, ask us.",
     contact: "Send us an email",
-    location: "Leros, Dodecanese, Greece",
+    location: "Lakki, Leros, Dodecanese, Greece",
     emailLabel: "Email",
     phoneLabel: "Phone",
     phoneKinds: { office: "Office", mobile: "Mobile" },
@@ -194,8 +203,7 @@ const copy = {
     eyebrow: "Katoikia · Λέρος",
     hero: "Πολιτικοί μηχανικοί στη Λέρο.",
     scroll: "Σχετικά με εμάς",
-    intro:
-      "Είμαστε οικογενειακό γραφείο μηχανικών στη Λέρο. Κάνουμε μελέτες και άδειες για κτίρια σε όλο το νησί, και αποκαθιστούμε τα παραδοσιακά του σπίτια.",
+    intro: "Οικογενειακό γραφείο πολιτικού μηχανικού στο Λακκί της Λέρου, από το 1995.",
     projects: "Πρόσφατα έργα",
     projectNames: ["Κατοικία στο Παντέλι", "Η Λευκή Αυλή", "Βεράντα στην Άλιντα"],
     projectTypes: ["Αποκατάσταση · 2025", "Ανακαίνιση · 2024", "Νέα κατοικία · 2026"],
@@ -206,94 +214,105 @@ const copy = {
     meaningBody:
       "Κατοικιά λένε στη Λέρο το μικρό παραδοσιακό σπίτι. Έχει χοντρούς ασβεστωμένους τοίχους και συνήθως ένα καμαρωτό δωμάτιο, που μεγάλωνε λίγο με κάθε γενιά. Δίπλα έχει αυλή για σκιά και νερό. Τα ανοίγματα μπαίνουν εκεί που πιάνουν τον αέρα, όχι τη θέα. Από αυτό το σπίτι πήρε το όνομά του το γραφείο.",
     officeLabel: "Το γραφείο",
-    officeTitle: "Δουλεύουμε στο νησί όπου ζούμε.",
+    officeTitle: "Το γραφείο μας στο Λακκί.",
     officeBody:
-      "Ετοιμάζουμε τις μελέτες και τις άδειες και επιβλέπουμε τη δουλειά στο εργοτάξιο, σε αποκαταστάσεις παλιών σπιτιών και σε καινούργια σπίτια. Τους παλιούς πέτρινους τοίχους τους επισκευάζουμε με ασβεστοκονίαμα, όπως χτίστηκαν. Σκυρόδεμα βάζουμε εκεί που το χρειάζεται πραγματικά το κτίριο.",
+      "Το γραφείο μας βρίσκεται στο Λακκί και ανήκει στον Διονύση Γαντζία, διπλωματούχο πολιτικό μηχανικό του Α.Π.Θ. Δραστηριοποιείται στη Λέρο από το 1995, με κύρια ενασχόληση τα οικοδομικά έργα. Είναι επίσης εργολήπτης δημοσίων έργων, ενεργειακός επιθεωρητής και εκτιμητής ακινήτων. Η συνέπεια και η ποιότητα της δουλειάς μας είναι αυτά που μας έχουν αναδείξει όλα αυτά τα χρόνια.",
     familyLabel: "Η οικογένεια",
     familyTitle: "Οικογενειακό γραφείο, στη Λέρο εδώ και πάνω από 30 χρόνια.",
     familyBody:
       "Το γραφείο πέρασε από τη μια γενιά της οικογένειας στην επόμενη. Αυτοί είναι οι άνθρωποι που δουλεύουν εδώ σήμερα.",
     familyYears: "30+ χρόνια εμπειρίας",
     team: [
-      { name: "Διονύσης Γαντζίας", role: "Πολιτικός Μηχανικός" },
+      { name: "Διονύσης Γαντζίας", role: "Πολιτικός Μηχανικός Α.Π.Θ." },
       { name: "Σπύρος Γαντζίας", role: "Πολιτικός Μηχανικός · σπουδές Αρχιτεκτονικής" },
       { name: "Γιώργος Νικηφόρος", role: "" },
       { name: "Γιάννης Ηλίας", role: "" },
       { name: "Χρήστος Γκαμπλιάς", role: "" },
     ],
     servicesLabel: "Υπηρεσίες",
-    servicesTitle: "Μελέτες και άδειες για κάθε κτίριο στη Λέρο.",
+    servicesTitle: "Το γραφείο μας αναλαμβάνει.",
     servicesIntro:
-      "Το όνομά μας βγαίνει από τα παλιά σπίτια, αλλά τις περισσότερες μέρες δουλεύουμε σε άδειες και μελέτες. Αν έχετε κτίριο ή οικόπεδο στη Λέρο, κάποια στιγμή μάλλον θα χρειαστείτε κάτι από τα παρακάτω.",
+      "Θυμηθείτε ότι κάθε οικοδομή πρέπει να προσαρμόζεται στο οικόπεδό της, και τα περισσότερα οικόπεδα στο νησί μας είναι επικλινή. Ένας λάθος σχεδιασμός μπορεί να οδηγήσει σε αντιαισθητικές ή ασύμφορες λύσεις.",
     services: [
       {
-        title: "Οικοδομικές άδειες",
+        title: "Μελέτη, επίβλεψη & κατασκευή",
+        body: "Αναλαμβάνουμε τη μελέτη, την επίβλεψη και την κατασκευή κατοικιών, καταστημάτων και κτιριακών συγκροτημάτων. Πριν ξεκινήσει η κατασκευή, σας παρουσιάζουμε την οικοδομή σε τρισδιάστατη φωτορεαλιστική απεικόνιση.",
         items: [
-          "Άδειες για νέα κτίρια, προσθήκες και αλλαγές χρήσης",
-          "Εγκρίσεις εργασιών μικρής κλίμακας",
-          "Εγκρίσεις αρχαιολογίας, πολεοδομίας και δήμου",
-          "Αναθεωρήσεις και ενημερώσεις υφιστάμενων αδειών",
+          "Αρχιτεκτονική μορφή και διαρρύθμιση των εσωτερικών χώρων",
+          "Ενεργειακός σχεδιασμός: προσανατολισμός, θέση των ανοιγμάτων, επιλογή υλικών",
+          "Στατική μελέτη σύμφωνα με τον Αντισεισμικό Κανονισμό",
+          "Σύνταξη φακέλου και διεκπεραίωση μέχρι την έκδοση της άδειας δόμησης",
+          "Επίβλεψη όλων των εργασιών",
+          "Κατασκευή εργολαβικά, ολόκληρη ή τμηματικά, με ιδιωτικό συμφωνητικό για επιφάνεια, υλικά και προϋπολογισμό",
+          "Άδειες λειτουργίας καταστημάτων και χώρων συνάθροισης κοινού, με πιστοποιητικό πυρασφάλειας",
         ],
       },
       {
-        title: "Στατικές μελέτες",
+        title: "Ανακαινίσεις, αναπαλαιώσεις & εξωτερικοί χώροι",
+        body: "Αναπαλαιώσεις παλιών κτιρίων, ανακαινίσεις και επεκτάσεις υπαρχόντων κατοικιών, και οι εργασίες γύρω από το σπίτι: τοίχοι αντιστήριξης, διάδρομοι, πάρκινγκ, αυλές.",
         items: [
-          "Στατική μελέτη και σχεδιασμός φέροντος οργανισμού",
-          "Σεισμική αποτίμηση παλαιών κτιρίων",
-          "Ενισχύσεις πέτρινων, λιθόκτιστων και κτιρίων από σκυρόδεμα",
-          "Μελέτες για προσθήκη ορόφου ή επέκταση",
+          "Αναπαλαιώσεις παλιών και παραδοσιακών πέτρινων σπιτιών",
+          "Ανακαινίσεις και επεκτάσεις κατοικιών",
+          "Διαρρυθμίσεις εσωτερικών χώρων",
+          "Αναθεωρήσεις οικοδομικών αδειών",
+          "Χωματουργικά και τοίχοι αντιστήριξης, πέτρινοι ή από μπετόν",
+          "Διάδρομοι, πάρκινγκ, πέργκολες, κιόσκια και διαμόρφωση αυλών",
         ],
       },
       {
-        title: "Τακτοποιήσεις & πιστοποιητικά",
+        title: "Τακτοποιήσεις αυθαιρέτων & βεβαιώσεις μηχανικού",
+        body: "Η βεβαίωση μηχανικού είναι απαραίτητη σε κάθε μεταβίβαση ακινήτου. Τις εκδίδουμε, και έχουμε ήδη τακτοποιήσει μεγάλο αριθμό οικοδομών με αυθαίρετα τμήματα στη Λέρο.",
         items: [
-          "Τακτοποίηση αυθαιρέτων",
-          "Ηλεκτρονική ταυτότητα κτιρίου",
-          "Πιστοποιητικά ενεργειακής απόδοσης (ΠΕΑ)",
           "Βεβαιώσεις μηχανικού για μεταβιβάσεις",
+          "Φάκελοι τακτοποίησης αυθαιρέτων",
+          "Ηλεκτρονική ταυτότητα κτιρίου",
         ],
       },
       {
-        title: "Τοπογραφικά",
+        title: "Ενεργειακά πιστοποιητικά",
+        body: "Εκδίδουμε τα πιστοποιητικά ενεργειακής απόδοσης που χρειάζονται για πώληση ή ενοικίαση, με συστάσεις για την αναβάθμιση του κτιρίου και το κόστος κάθε εργασίας. Έχουμε επιθεωρήσει κτίρια σε Λέρο, Λειψούς και Πάτμο.",
         items: [
+          "Ενεργειακή επιθεώρηση και ΠΕΑ για πώληση ή ενοικίαση",
+          "Συστάσεις αναβάθμισης: μόνωση δώματος, νέα κουφώματα, θερμομόνωση τοίχων, ηλιακοί θερμοσίφωνες, αντλίες θερμότητας, φωτοβολταϊκά",
+          "Συνήθη δικαιολογητικά: κατόψεις, τοπογραφικό, οικοδομική άδεια ή τακτοποίηση, φύλλο συντήρησης λέβητα",
+        ],
+      },
+      {
+        title: "Στατικός έλεγχος & τοπογραφικά",
+        body: "Ελέγχουμε τη στατική επάρκεια υπαρχόντων κτισμάτων και κάνουμε τοπογραφικές μετρήσεις.",
+        items: [
+          "Έλεγχος στατικής επάρκειας κτισμάτων",
+          "Μελέτες για προσθήκη ορόφου ή επέκταση",
           "Τοπογραφικά διαγράμματα και όρια οικοπέδων",
           "Αποτυπώσεις υφιστάμενων κτιρίων",
           "Τοπογραφικά για διορθώσεις στο Κτηματολόγιο",
         ],
       },
       {
-        title: "Αποκατάσταση & ανακαίνιση",
+        title: "Εκτιμήσεις & κοστολογήσεις",
+        body: "Εκτιμήσεις κατοικιών, οικοπέδων, επαγγελματικών χώρων και ξενοδοχείων, με βάση τις τρέχουσες αγοραίες αξίες. Με την επιμέτρηση και τον αναλυτικό προϋπολογισμό ξέρετε από την αρχή το τελικό κόστος του έργου.",
         items: [
-          "Αποτύπωση και έλεγχος παραδοσιακών κατοικιών",
-          "Επισκευή πέτρινων και καμαρωτών τοίχων με ασβεστοκονιάματα",
-          "Ανακαινίσεις και προσθήκες σε υφιστάμενα σπίτια",
-          "Υγρασία, αποστράγγιση, επισκευή στέγης",
+          "Εκτιμήσεις για ενημέρωση, δικαστικές διαφορές και επενδύσεις",
+          "Προϋπολογισμοί και επιμετρήσεις, πριν ή μετά την κατασκευή",
+          "Τεχνικός σύμβουλος σε ειδικά θέματα και πραγματογνωμοσύνες",
         ],
       },
       {
-        title: "Νέα κτίρια & επίβλεψη",
+        title: "Αγοραπωλησίες ακινήτων",
+        body: "Το γραφείο μας δραστηριοποιείται και στις αγοραπωλησίες κατοικιών και οικοπέδων στη Λέρο. Ελέγχουμε τους τίτλους ιδιοκτησίας και, αν θέλετε, βγάζουμε βεβαίωση οικοδομησιμότητας από το γραφείο δόμησης.",
         items: [
-          "Μελέτη τοποθέτησης και όγκων στο οικόπεδο",
-          "Επίβλεψη κατασκευής",
-          "Επιλογή και συντονισμός συνεργείων",
-          "Έλεγχος χρονοδιαγράμματος και κόστους",
-        ],
-      },
-      {
-        title: "Τεχνικές εκθέσεις & εκτιμήσεις",
-        items: [
-          "Τεχνικές εκθέσεις για πωλήσεις, κληρονομιές και διαφορές",
-          "Εκτιμήσεις αξίας ακινήτων για τράπεζες και αγοραστές",
-          "Έλεγχος κατάστασης πριν την αγορά",
+          "Κατοικίες παραθαλάσσιες ή σε άλλες περιοχές του νησιού",
+          "Οικόπεδα παραθαλάσσια ή σε άλλες περιοχές του νησιού",
+          "Έλεγχος τίτλων ιδιοκτησίας και βεβαιώσεις οικοδομησιμότητας",
         ],
       },
     ],
     partnersTitle: "Ένας συνομιλητής για όλο το έργο",
     partnersBody:
-      "Για τα νομικά συνεργαζόμαστε με τοπικούς δικηγόρους και στο εργοτάξιο με εργολάβους και τεχνίτες. Εσείς μιλάτε μόνο με εμάς. Εμείς συντονίζουμε όλους τους άλλους, από την πρώτη μελέτη μέχρι να πάρετε τα κλειδιά.",
-    closing: "Πείτε μας τι χρειάζεστε.",
+      "Για τα νομικά συνεργαζόμαστε με τοπικούς δικηγόρους και συμβολαιογράφους, και στο εργοτάξιο με τα καλύτερα συνεργεία του νησιού μας. Τα υλικά τα προμηθευόμαστε κυρίως από την τοπική αγορά, για να στηρίζουμε την οικονομία της Λέρου, εκτός αν προτιμάτε κάτι από αλλού. Εσείς μιλάτε μόνο με εμάς.",
+    closing: "Για κάθε περίπτωση, συμβουλευτείτε μας.",
     contact: "Στείλτε μας email",
-    location: "Λέρος, Δωδεκάνησα",
+    location: "Λακκί, Λέρος, Δωδεκάνησα",
     emailLabel: "Email",
     phoneLabel: "Τηλέφωνο",
     phoneKinds: { office: "Γραφείο", mobile: "Κινητό" },
@@ -543,6 +562,9 @@ function Index() {
                     <span className="font-display text-2xl md:text-4xl">{service.title}</span>
                   </AccordionTrigger>
                   <AccordionContent>
+                    <p className="mb-5 max-w-3xl text-sm leading-relaxed md:text-base">
+                      {service.body}
+                    </p>
                     <ul className="mb-6 space-y-3 text-sm leading-relaxed text-muted-foreground md:text-base">
                       {service.items.map((item) => (
                         <li key={item} className="flex gap-3">
