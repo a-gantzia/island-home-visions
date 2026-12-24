@@ -77,7 +77,7 @@ export const Route = createRootRoute({
       {
         name: "description",
         content:
-          "Katoikia is a family civil engineering office on Leros, Greece. We handle building permits and structural studies, and we restore the island's traditional houses.",
+          "Civil engineering office in Lakki, Leros, run by Dionysis Gantzias since 1995. Design, supervision and construction, renovations, legalisations, energy certificates and property valuations.",
       },
       { name: "author", content: "Katoikia" },
       { property: "og:type", content: "website" },
