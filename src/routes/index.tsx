@@ -97,7 +97,7 @@ const copy = {
     meaningBody:
       "Katoikia (κατοικιά) is what people on Leros call the small traditional house. It has thick whitewashed walls and usually one vaulted room, which grew a little with each generation. Next to it is a courtyard for shade and water. The openings go where they catch the wind, not the view. The office is named after it.",
     figures: [
-      { value: "1995", label: "on Leros since" },
+      { value: "30+", label: "years on Leros" },
       { value: "7", label: "areas of work" },
       { value: "3", label: "islands: Leros, Lipsi and Patmos" },
     ],
@@ -232,7 +232,7 @@ const copy = {
     meaningBody:
       "Κατοικιά λένε στη Λέρο το μικρό παραδοσιακό σπίτι. Έχει χοντρούς ασβεστωμένους τοίχους και συνήθως ένα καμαρωτό δωμάτιο, που μεγάλωνε λίγο με κάθε γενιά. Δίπλα έχει αυλή για σκιά και νερό. Τα ανοίγματα μπαίνουν εκεί που πιάνουν τον αέρα, όχι τη θέα. Από αυτό το σπίτι πήρε το όνομά του το γραφείο.",
     figures: [
-      { value: "1995", label: "στη Λέρο από το" },
+      { value: "30+", label: "χρόνια στη Λέρο" },
       { value: "7", label: "τομείς εργασιών" },
       { value: "3", label: "νησιά: Λέρος, Λειψοί και Πάτμος" },
     ],
@@ -468,10 +468,6 @@ function Index() {
         id="introduction"
         className="relative mx-auto max-w-[1600px] overflow-hidden px-5 py-24 md:px-10 md:py-40"
       >
-        <HouseMark
-          className="pointer-events-none absolute -right-24 bottom-6 h-auto w-[min(70rem,110vw)] text-primary opacity-[0.05] md:-right-10 md:bottom-10"
-          strokeWidth={10}
-        />
         <div className="relative grid items-center gap-12 md:grid-cols-12">
           <div className="md:col-span-7">
             <p className="max-w-4xl font-display text-3xl leading-[1.18] md:text-5xl lg:text-6xl">
