@@ -2,7 +2,7 @@
 
 The website of Katoikia, a family civil engineering office on Leros, Greece. It is in Greek and English, and you can switch between them from the header.
 
-**Live site:** https://a-gantzia.github.io/island-home-visions/
+**Live site:** https://katoikia.com.gr
 
 <p>
   <img src="docs/screenshot-desktop.jpg" alt="The English home page on a desktop screen" width="72%" />
@@ -57,7 +57,7 @@ The dev server prints a local address to open in the browser.
 
 Every pull request and every push to `main` runs `.github/workflows/deploy-pages.yml`. It installs the packages, runs the linter, the formatting check, the type check and `npm audit`, and builds the site. On `main` it then publishes `.output/public` to GitHub Pages. Dependabot opens monthly pull requests for package and GitHub Actions updates.
 
-The site lives under `/island-home-visions/` on GitHub Pages. The workflow passes that path to the build in `PAGES_BASE_PATH`. Once the office's own domain points here, the path becomes `/`.
+The site is served from the office's own domain, katoikia.com.gr, which is set as the custom domain in the repo's Pages settings. The workflow passes `/` to the build in `PAGES_BASE_PATH`. To serve it from a sub-path such as `/island-home-visions/` instead, change that value.
 
 ## Project structure
 

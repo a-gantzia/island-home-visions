@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "description": "Bilingual (Greek/English) website for Katoikia, a family civil engineering office on Leros, Greece.",
-  "homepage": "https://a-gantzia.github.io/island-home-visions/",
+  "homepage": "https://katoikia.com.gr",
   "repository": {
     "type": "git",
     "url": "https://github.com/a-gantzia/island-home-visions.git"
