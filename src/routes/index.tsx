@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ArrowDown, ArrowUpRight, Menu, Plus, X } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Building2, MapPin, Menu, Plus, Ruler, X } from "lucide-react";
 import { useState } from "react";
 
 import {
@@ -9,6 +9,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
+import { IslandHouse } from "@/components/brand/IslandHouse";
 import { HouseMark, LogoLockup, Wordmark } from "@/components/brand/Logo";
 
 import courtyard from "../assets/katoikia-courtyard.jpg";
@@ -92,6 +93,11 @@ const copy = {
     meaningTitle: "What is a katoikia?",
     meaningBody:
       "Katoikia (κατοικιά) is what people on Leros call the small traditional house. It has thick whitewashed walls and usually one vaulted room, which grew a little with each generation. Next to it is a courtyard for shade and water. The openings go where they catch the wind, not the view. The office is named after it.",
+    figures: [
+      { label: "Since", value: "1995" },
+      { label: "Islands", value: "3" },
+      { label: "Areas of work", value: "7" },
+    ],
     officeLabel: "The office",
     officeTitle: "Our office in Lakki.",
     officeBody:
@@ -213,6 +219,11 @@ const copy = {
     meaningTitle: "Τι είναι η κατοικιά;",
     meaningBody:
       "Κατοικιά λένε στη Λέρο το μικρό παραδοσιακό σπίτι. Έχει χοντρούς ασβεστωμένους τοίχους και συνήθως ένα καμαρωτό δωμάτιο, που μεγάλωνε λίγο με κάθε γενιά. Δίπλα έχει αυλή για σκιά και νερό. Τα ανοίγματα μπαίνουν εκεί που πιάνουν τον αέρα, όχι τη θέα. Από αυτό το σπίτι πήρε το όνομά του το γραφείο.",
+    figures: [
+      { label: "Από το", value: "1995" },
+      { label: "Νησιά", value: "3" },
+      { label: "Τομείς εργασιών", value: "7" },
+    ],
     officeLabel: "Το γραφείο",
     officeTitle: "Το γραφείο μας στο Λακκί.",
     officeBody:
@@ -432,13 +443,30 @@ function Index() {
         id="introduction"
         className="relative mx-auto max-w-[1600px] overflow-hidden px-5 py-24 md:px-10 md:py-40"
       >
-        <HouseMark
-          className="pointer-events-none absolute -right-24 bottom-6 h-auto w-[min(70rem,110vw)] text-primary opacity-[0.05] md:-right-10 md:bottom-10"
-          strokeWidth={10}
-        />
-        <p className="relative max-w-4xl font-display text-3xl leading-[1.18] md:text-5xl lg:text-6xl">
-          {t.intro}
-        </p>
+        <div className="relative grid items-center gap-12 md:grid-cols-12">
+          <div className="md:col-span-7">
+            <p className="max-w-4xl font-display text-3xl leading-[1.18] md:text-5xl lg:text-6xl">
+              {t.intro}
+            </p>
+            <dl className="mt-12 grid grid-cols-3 divide-x divide-border border-y border-border py-8 md:mt-16">
+              {t.figures.map((figure, index) => {
+                const Icon = [Building2, MapPin, Ruler][index] ?? Building2;
+                return (
+                  <div key={figure.label} className="flex flex-col items-center px-2 text-center">
+                    <Icon size={22} strokeWidth={1.5} className="text-primary" aria-hidden="true" />
+                    <dt className="mt-3 text-[10px] uppercase tracking-wide text-muted-foreground md:text-xs">
+                      {figure.label}
+                    </dt>
+                    <dd className="mt-1 font-display text-3xl text-primary md:text-5xl">
+                      {figure.value}
+                    </dd>
+                  </div>
+                );
+              })}
+            </dl>
+          </div>
+          <IslandHouse className="mx-auto w-full max-w-md md:col-span-5 md:max-w-none" />
+        </div>
       </section>
 
       <section id="meaning" className="border-y border-border bg-muted/40">
