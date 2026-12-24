@@ -240,3 +240,43 @@
     transform: none;
   }
 }
+
+/* Island house drawing in the introduction. The turn is set from the scroll position
+   on larger screens only (see IslandHouse.tsx). */
+.island-house {
+  color: var(--primary);
+  transform: perspective(1200px) rotateY(var(--turn, 0deg));
+  transform-origin: 50% 75%;
+}
+.island-house__front {
+  fill: #ffffff;
+}
+.island-house__side {
+  fill: #d9e3ee;
+}
+.island-house__roof {
+  fill: #eef3f8;
+}
+.island-house__terrace {
+  fill: #e9e4da;
+}
+.island-house__shadow {
+  fill: #00407d;
+  opacity: 0.06;
+}
+.island-house__blue {
+  stroke: #3a7bbf;
+}
+.island-house__wood {
+  stroke: #8a5a2b;
+}
+.island-house__flowers {
+  fill: #c2457a;
+  opacity: 0.85;
+}
+.island-house__pot {
+  stroke: #a8613a;
+}
+.island-house__leaves {
+  stroke: #5f7d3a;
+}
