@@ -12,27 +12,48 @@ import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/compone
 import { IslandHouse } from "@/components/brand/IslandHouse";
 import { HouseMark, LogoLockup, Wordmark } from "@/components/brand/Logo";
 
-import courtyard from "../assets/katoikia-courtyard.jpg";
-import courtyard1 from "../assets/courtyard-1.jpg";
-import courtyard2 from "../assets/courtyard-2.jpg";
-import courtyard3 from "../assets/courtyard-3.jpg";
-import courtyard4 from "../assets/courtyard-4.jpg";
-import door from "../assets/katoikia-door.jpg";
-import hero from "../assets/katoikia-hero.jpg";
-import pandeli1 from "../assets/pandeli-1.jpg";
-import pandeli2 from "../assets/pandeli-2.jpg";
-import pandeli3 from "../assets/pandeli-3.jpg";
-import pandeli4 from "../assets/pandeli-4.jpg";
-import terrace from "../assets/katoikia-terrace.jpg";
-import terrace1 from "../assets/terrace-1.jpg";
-import terrace2 from "../assets/terrace-2.jpg";
-import terrace3 from "../assets/terrace-3.jpg";
-import terrace4 from "../assets/terrace-4.jpg";
+import designDuskSmall from "../assets/design-dusk-800.webp";
+import designDusk from "../assets/design-dusk.webp";
+import designFacadeSmall from "../assets/design-facade-800.webp";
+import designFacade from "../assets/design-facade.webp";
+import designGardenSmall from "../assets/design-garden-800.webp";
+import designGarden from "../assets/design-garden.webp";
+import designHillsideSmall from "../assets/design-hillside-800.webp";
+import designHillside from "../assets/design-hillside.webp";
+import designPoolSmall from "../assets/design-pool-800.webp";
+import designPool from "../assets/design-pool.webp";
+import alindaSmall from "../assets/house-alinda-800.webp";
+import alinda from "../assets/house-alinda.webp";
+import blueShuttersSmall from "../assets/house-blue-shutters-800.webp";
+import blueShutters from "../assets/house-blue-shutters.webp";
+import pergolaSmall from "../assets/house-pergola-800.webp";
+import pergola from "../assets/house-pergola.webp";
+import temeniaSmall from "../assets/house-temenia-800.webp";
+import temenia from "../assets/house-temenia.webp";
+import castleSmall from "../assets/leros-castle-640.webp";
+import castle from "../assets/leros-castle.webp";
+import lane from "../assets/leros-lane.webp";
+import stoneHouseSmall from "../assets/stone-house-tourkopigado-800.webp";
+import stoneHouse from "../assets/stone-house-tourkopigado.webp";
 
-const galleries = [
-  [courtyard, pandeli1, pandeli2, pandeli3, pandeli4],
-  [door, courtyard1, courtyard2, courtyard3, courtyard4],
-  [terrace, terrace1, terrace2, terrace3, terrace4],
+// Each photo comes in a full size and an 800px copy for phones.
+type Photo = { src: string; small: string };
+const temeniaPhoto = { src: temenia, small: temeniaSmall };
+const alindaPhoto = { src: alinda, small: alindaSmall };
+const stoneHousePhoto = { src: stoneHouse, small: stoneHouseSmall };
+const pergolaPhoto = { src: pergola, small: pergolaSmall };
+const blueShuttersPhoto = { src: blueShutters, small: blueShuttersSmall };
+const designs: Photo[] = [
+  { src: designGarden, small: designGardenSmall },
+  { src: designDusk, small: designDuskSmall },
+  { src: designPool, small: designPoolSmall },
+  { src: designHillside, small: designHillsideSmall },
+  { src: designFacade, small: designFacadeSmall },
+];
+const galleries: Photo[][] = [
+  [temeniaPhoto, pergolaPhoto, blueShuttersPhoto, alindaPhoto, stoneHousePhoto],
+  [alindaPhoto, blueShuttersPhoto, pergolaPhoto, temeniaPhoto, stoneHousePhoto],
+  designs,
 ];
 
 // Collage tiles: rectangles of varying size, arranged over a 6-column grid.
@@ -54,19 +75,20 @@ const MAP_URL = "https://maps.app.goo.gl/mLjfRJeqDZSeVwCL9";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Katoikia | Civil Engineering on Leros, Greece" },
+      { title: "Katoikia | Civil Engineering & Architecture on Leros, Greece" },
       {
         name: "description",
         content:
-          "Civil engineering office in Lakki, Leros, run by Dionysis Gantzias since 1995. Design, supervision and construction, renovations, legalisations, energy certificates and property valuations.",
+          "Civil engineering and architecture office in Lakki, Leros, run by Dionysis Gantzias since 1995. Design, supervision and construction, renovations, legalisations, energy certificates and property valuations.",
       },
       {
         property: "og:title",
-        content: "Katoikia | Civil Engineering on Leros, Greece",
+        content: "Katoikia | Civil Engineering & Architecture on Leros, Greece",
       },
       {
         property: "og:description",
-        content: "Family civil engineering office in Lakki, Leros, Greece, since 1995.",
+        content:
+          "Family office for civil engineering and architecture in Lakki, Leros, Greece, since 1995.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -81,13 +103,14 @@ const copy = {
   en: {
     nav: ["Projects", "Office", "Family", "Services", "Contact"],
     eyebrow: "Katoikia · Leros, Greece",
-    hero: "Civil engineers on Leros.",
+    hero: "Engineering and architecture on Leros.",
     scroll: "About us",
-    intro: "A family civil engineering office in Lakki, Leros, since 1995.",
-    projects: "Recent projects",
-    projectNames: ["House above Pandeli", "The White Courtyard", "Alinda Terrace"],
-    projectTypes: ["Restoration · 2025", "Renovation · 2024", "New residence · 2026"],
-    viewGallery: "View photos",
+    intro:
+      "A family office in Lakki, Leros, doing both civil engineering and architecture since 1995.",
+    projects: "Our work",
+    projectNames: ["House in Temenia", "House in Alinda", "3D designs"],
+    projectTypes: ["Two storeys · 144 m²", "Two storeys", "Before construction"],
+    viewGallery: "More photos",
     galleryHint: "Tap a photo to see it larger.",
     meaningLabel: "The word",
     meaningTitle: "What is a katoikia?",
@@ -101,7 +124,7 @@ const copy = {
     officeLabel: "The office",
     officeTitle: "Our office in Lakki.",
     officeBody:
-      "The office is in Lakki and belongs to Dionysis Gantzias, a civil engineer who graduated from the Aristotle University of Thessaloniki. He has worked on Leros since 1995, mostly on building projects. He is also a public works contractor, an energy inspector and a property valuer. Being reliable and doing good work is what has kept us going all these years.",
+      "The office is in Lakki and belongs to Dionysis Gantzias, a civil engineer who graduated from the Aristotle University of Thessaloniki. He has worked on Leros since 1995, mostly on building projects. The office handles both the engineering and the architectural design. He is also a public works contractor, an energy inspector and a property valuer. Being reliable and doing good work is what has kept us going all these years.",
     familyLabel: "The family",
     familyTitle: "A family office, on Leros for more than 30 years.",
     familyBody:
@@ -109,13 +132,13 @@ const copy = {
     familyYears: "30+ years of experience",
     team: [
       { name: "Dionysis Gantzias", role: "Civil Engineer, AUTh" },
-      { name: "Spyros Gantzias", role: "Civil Engineer · studying Architecture" },
+      { name: "Spyros Gantzias", role: "Civil Engineer" },
       { name: "Giorgos Nikiforos", role: "" },
       { name: "Giannis Ilias", role: "" },
       { name: "Christos Gkamplias", role: "" },
     ],
     servicesLabel: "What we do",
-    servicesTitle: "What the office takes on.",
+    servicesTitle: "What we take on.",
     servicesIntro:
       "Every building has to fit its plot, and most plots on the island slope. A wrong design can end up ugly or far more expensive than it should be.",
     services: [
@@ -159,7 +182,7 @@ const copy = {
         items: [
           "Energy inspection and certificate for a sale or rental",
           "Advice on improvements: roof insulation, new windows, wall insulation, solar water heaters, heat pumps and photovoltaics",
-          "Usual documents: floor plans, topographic plan, building permit or legalisation, boiler service sheet",
+          "Documents usually needed: floor plans, topographic plan, building permit or legalisation, boiler service sheet",
         ],
       },
       {
@@ -184,7 +207,7 @@ const copy = {
       },
       {
         title: "Property sales",
-        body: "The office also works in property sales, houses and plots on Leros. We check the title deeds and, if you want, get a buildability certificate from the Leros building office.",
+        body: "The office also handles the sale of houses and plots on Leros. We check the title deeds and, if you want, get a buildability certificate from the Leros building office.",
         items: [
           "Houses by the sea or elsewhere on the island",
           "Plots by the sea or elsewhere on the island",
@@ -194,7 +217,14 @@ const copy = {
     ],
     partnersTitle: "One point of contact",
     partnersBody:
-      "We work with local lawyers and notaries on the legal side, and with the best crews on the island on site. We buy materials mainly from local suppliers, to support the island's economy, unless you want them from elsewhere. You only need to deal with us.",
+      "We work with local lawyers and notaries on the legal side, and on site with the best crews on the island. We buy materials mainly from local suppliers, to support the island's economy, unless you want them from elsewhere. You only need to deal with us.",
+    lerosLabel: "Leros",
+    lerosTitle: "Our island.",
+    lerosBody:
+      "We have lived and worked on Leros since 1995. We love its quiet and the sea, which you can see from almost anywhere on the island. Every job we do stays here, next to our own homes, so we build each one as if it were our own.",
+    lerosCastleAlt: "The castle above Platanos on Leros at dusk",
+    lerosLaneAlt: "A whitewashed lane on Leros with yellow flower pots",
+    photoCredits: "Castle photo:",
     closing: "Whatever your case, ask us.",
     contact: "Send us an email",
     location: "Lakki, Leros, Dodecanese, Greece",
@@ -207,13 +237,14 @@ const copy = {
   el: {
     nav: ["Έργα", "Γραφείο", "Οικογένεια", "Υπηρεσίες", "Επικοινωνία"],
     eyebrow: "Katoikia · Λέρος",
-    hero: "Πολιτικοί μηχανικοί στη Λέρο.",
+    hero: "Μηχανική και αρχιτεκτονική στη Λέρο.",
     scroll: "Σχετικά με εμάς",
-    intro: "Οικογενειακό γραφείο πολιτικού μηχανικού στο Λακκί της Λέρου, από το 1995.",
-    projects: "Πρόσφατα έργα",
-    projectNames: ["Κατοικία στο Παντέλι", "Η Λευκή Αυλή", "Βεράντα στην Άλιντα"],
-    projectTypes: ["Αποκατάσταση · 2025", "Ανακαίνιση · 2024", "Νέα κατοικία · 2026"],
-    viewGallery: "Δείτε φωτογραφίες",
+    intro:
+      "Οικογενειακό γραφείο πολιτικής μηχανικής και αρχιτεκτονικής στο Λακκί της Λέρου, από το 1995.",
+    projects: "Έργα μας",
+    projectNames: ["Κατοικία στα Τεμένια", "Κατοικία στα Άλιντα", "Τρισδιάστατες μελέτες"],
+    projectTypes: ["Διώροφη · 144 τ.μ.", "Διώροφη", "Πριν από την κατασκευή"],
+    viewGallery: "Περισσότερες φωτογραφίες",
     galleryHint: "Πατήστε μια φωτογραφία για να τη δείτε μεγαλύτερη.",
     meaningLabel: "Η λέξη",
     meaningTitle: "Τι είναι η κατοικιά;",
@@ -227,7 +258,7 @@ const copy = {
     officeLabel: "Το γραφείο",
     officeTitle: "Το γραφείο μας στο Λακκί.",
     officeBody:
-      "Το γραφείο μας βρίσκεται στο Λακκί και ανήκει στον Διονύση Γαντζία, διπλωματούχο πολιτικό μηχανικό του Α.Π.Θ. Δραστηριοποιείται στη Λέρο από το 1995, με κύρια ενασχόληση τα οικοδομικά έργα. Είναι επίσης εργολήπτης δημοσίων έργων, ενεργειακός επιθεωρητής και εκτιμητής ακινήτων. Η συνέπεια και η ποιότητα της δουλειάς μας είναι αυτά που μας έχουν αναδείξει όλα αυτά τα χρόνια.",
+      "Το γραφείο μας βρίσκεται στο Λακκί και ανήκει στον Διονύση Γαντζία, διπλωματούχο πολιτικό μηχανικό του Α.Π.Θ. Δραστηριοποιείται στη Λέρο από το 1995, με κύρια ενασχόληση τα οικοδομικά έργα. Το γραφείο αναλαμβάνει τόσο τη στατική όσο και την αρχιτεκτονική μελέτη. Είναι επίσης εργολήπτης δημοσίων έργων, ενεργειακός επιθεωρητής και εκτιμητής ακινήτων. Η συνέπεια και η ποιότητα της δουλειάς μας είναι αυτά που μας ανέδειξαν όλα τα χρόνια.",
     familyLabel: "Η οικογένεια",
     familyTitle: "Οικογενειακό γραφείο, στη Λέρο εδώ και πάνω από 30 χρόνια.",
     familyBody:
@@ -235,13 +266,13 @@ const copy = {
     familyYears: "30+ χρόνια εμπειρίας",
     team: [
       { name: "Διονύσης Γαντζίας", role: "Πολιτικός Μηχανικός Α.Π.Θ." },
-      { name: "Σπύρος Γαντζίας", role: "Πολιτικός Μηχανικός · σπουδές Αρχιτεκτονικής" },
+      { name: "Σπύρος Γαντζίας", role: "Πολιτικός Μηχανικός" },
       { name: "Γιώργος Νικηφόρος", role: "" },
       { name: "Γιάννης Ηλίας", role: "" },
       { name: "Χρήστος Γκαμπλιάς", role: "" },
     ],
     servicesLabel: "Υπηρεσίες",
-    servicesTitle: "Το γραφείο μας αναλαμβάνει.",
+    servicesTitle: "Τι αναλαμβάνουμε.",
     servicesIntro:
       "Θυμηθείτε ότι κάθε οικοδομή πρέπει να προσαρμόζεται στο οικόπεδό της, και τα περισσότερα οικόπεδα στο νησί μας είναι επικλινή. Ένας λάθος σχεδιασμός μπορεί να οδηγήσει σε αντιαισθητικές ή ασύμφορες λύσεις.",
     services: [
@@ -285,7 +316,7 @@ const copy = {
         items: [
           "Ενεργειακή επιθεώρηση και ΠΕΑ για πώληση ή ενοικίαση",
           "Συστάσεις αναβάθμισης: μόνωση δώματος, νέα κουφώματα, θερμομόνωση τοίχων, ηλιακοί θερμοσίφωνες, αντλίες θερμότητας, φωτοβολταϊκά",
-          "Συνήθη δικαιολογητικά: κατόψεις, τοπογραφικό, οικοδομική άδεια ή τακτοποίηση, φύλλο συντήρησης λέβητα",
+          "Δικαιολογητικά που συνήθως χρειάζονται: κατόψεις, τοπογραφικό, οικοδομική άδεια ή τακτοποίηση, φύλλο συντήρησης λέβητα",
         ],
       },
       {
@@ -305,12 +336,12 @@ const copy = {
         items: [
           "Εκτιμήσεις για ενημέρωση, δικαστικές διαφορές και επενδύσεις",
           "Προϋπολογισμοί και επιμετρήσεις, πριν ή μετά την κατασκευή",
-          "Τεχνικός σύμβουλος σε ειδικά θέματα και πραγματογνωμοσύνες",
+          "Τεχνικές συμβουλές σε ειδικά θέματα και πραγματογνωμοσύνες",
         ],
       },
       {
         title: "Αγοραπωλησίες ακινήτων",
-        body: "Το γραφείο μας δραστηριοποιείται και στις αγοραπωλησίες κατοικιών και οικοπέδων στη Λέρο. Ελέγχουμε τους τίτλους ιδιοκτησίας και, αν θέλετε, βγάζουμε βεβαίωση οικοδομησιμότητας από το γραφείο δόμησης.",
+        body: "Το γραφείο μας δραστηριοποιείται και στις αγοραπωλησίες κατοικιών και οικοπέδων στη Λέρο. Ελέγχουμε τους τίτλους ιδιοκτησίας και, αν θέλετε, φροντίζουμε για τη βεβαίωση οικοδομησιμότητας από την Υπηρεσία Δόμησης.",
         items: [
           "Κατοικίες παραθαλάσσιες ή σε άλλες περιοχές του νησιού",
           "Οικόπεδα παραθαλάσσια ή σε άλλες περιοχές του νησιού",
@@ -321,6 +352,13 @@ const copy = {
     partnersTitle: "Ένας συνομιλητής για όλο το έργο",
     partnersBody:
       "Για τα νομικά συνεργαζόμαστε με τοπικούς δικηγόρους και συμβολαιογράφους, και στο εργοτάξιο με τα καλύτερα συνεργεία του νησιού μας. Τα υλικά τα προμηθευόμαστε κυρίως από την τοπική αγορά, για να στηρίζουμε την οικονομία της Λέρου, εκτός αν προτιμάτε κάτι από αλλού. Εσείς μιλάτε μόνο με εμάς.",
+    lerosLabel: "Η Λέρος",
+    lerosTitle: "Το νησί μας.",
+    lerosBody:
+      "Ζούμε και δουλεύουμε στη Λέρο από το 1995. Αγαπάμε την ησυχία της και τη θάλασσα, που τη βλέπεις σχεδόν από παντού. Κάθε έργο που κάνουμε μένει εδώ, δίπλα στα δικά μας σπίτια, γι' αυτό το φτιάχνουμε σαν να ήταν δικό μας.",
+    lerosCastleAlt: "Το κάστρο πάνω από τον Πλάτανο της Λέρου το σούρουπο",
+    lerosLaneAlt: "Ασβεστωμένο σοκάκι στη Λέρο με κίτρινες γλάστρες",
+    photoCredits: "Φωτογραφία του κάστρου:",
     closing: "Για κάθε περίπτωση, συμβουλευτείτε μας.",
     contact: "Στείλτε μας email",
     location: "Λακκί, Λέρος, Δωδεκάνησα",
@@ -416,11 +454,13 @@ function Index() {
         className="hero-scene relative flex min-h-[96svh] items-end overflow-hidden"
       >
         <img
-          src={hero}
-          alt="Whitewashed traditional Leros house overlooking the Aegean Sea"
-          width={1920}
-          height={1280}
-          className="hero-image absolute inset-0 h-full w-full object-cover"
+          src={stoneHouse}
+          srcSet={`${stoneHouseSmall} 800w, ${stoneHouse} 1600w`}
+          sizes="100vw"
+          alt="Stone house with a blue pergola in Tourkopigado, Leros"
+          width={1600}
+          height={1323}
+          className="hero-image absolute inset-0 h-full w-full object-cover object-[60%_50%]"
         />
         <div className="absolute inset-0 bg-hero-shade" />
         <div className="relative z-10 mx-auto w-full max-w-[1600px] px-5 pb-10 pt-32 md:px-10 md:pb-12">
@@ -469,26 +509,15 @@ function Index() {
         </div>
       </section>
 
-      <section id="meaning" className="border-y border-border bg-muted/40">
-        <div className="mx-auto grid max-w-[1600px] gap-10 px-5 py-20 md:grid-cols-12 md:px-10 md:py-28">
-          <p className="text-xs uppercase text-muted-foreground md:col-span-3">{t.meaningLabel}</p>
-          <div className="md:col-span-8 md:col-start-5">
-            <h2 className="font-display text-3xl leading-tight md:text-5xl">{t.meaningTitle}</h2>
-            <p className="mt-6 max-w-2xl text-base leading-8 text-muted-foreground md:text-lg">
-              {t.meaningBody}
-            </p>
-          </div>
-        </div>
-      </section>
-
       <section id="projects" className="py-28 md:py-44">
         <div className="mx-auto mb-12 flex max-w-[1600px] items-end justify-between px-5 md:px-10">
           <h2 className="font-display text-4xl md:text-6xl">{t.projects}</h2>
         </div>
         <div className="project-grid mx-auto grid max-w-[1600px] gap-6 px-5 md:grid-cols-12 md:px-10">
           <Project
-            image={courtyard}
-            alt="Restored white Leros courtyard"
+            image={temenia}
+            small={temeniaSmall}
+            alt="Two-storey whitewashed house with a pergola in Temenia, Leros"
             title={t.projectNames[0]}
             meta={t.projectTypes[0]}
             cta={t.viewGallery}
@@ -498,8 +527,9 @@ function Index() {
             height={1600}
           />
           <Project
-            image={door}
-            alt="Blue arched door in a traditional house"
+            image={alinda}
+            small={alindaSmall}
+            alt="Two-storey house with a stone arch in Alinda, Leros"
             title={t.projectNames[1]}
             meta={t.projectTypes[1]}
             cta={t.viewGallery}
@@ -509,15 +539,16 @@ function Index() {
             height={1600}
           />
           <Project
-            image={terrace}
-            alt="Aegean terrace with blue shutters"
+            image={designGarden}
+            small={designGardenSmall}
+            alt="3D design of a house with a garden, made before construction"
             title={t.projectNames[2]}
             meta={t.projectTypes[2]}
             cta={t.viewGallery}
             onOpen={() => setOpenProject(2)}
             className="md:col-span-9 md:col-start-3 md:pt-24"
             width={1600}
-            height={1200}
+            height={900}
             landscape
           />
         </div>
@@ -615,10 +646,58 @@ function Index() {
         </div>
       </section>
 
+      <section id="leros" className="bg-muted/40">
+        <div className="mx-auto grid max-w-[1600px] items-center gap-10 px-5 py-24 md:grid-cols-12 md:px-10 md:py-36">
+          <div className="md:col-span-5">
+            <p className="text-xs uppercase text-muted-foreground">{t.lerosLabel}</p>
+            <h2 className="mt-6 font-display text-4xl leading-[1.08] md:text-6xl">
+              {t.lerosTitle}
+            </h2>
+            <p className="mt-6 max-w-[48ch] text-base leading-8 text-muted-foreground md:text-lg">
+              {t.lerosBody}
+            </p>
+          </div>
+          <div className="grid grid-cols-5 gap-3 md:col-span-7">
+            <img
+              src={castle}
+              srcSet={`${castleSmall} 640w, ${castle} 1015w`}
+              sizes="(min-width: 768px) 35vw, 60vw"
+              alt={t.lerosCastleAlt}
+              width={1015}
+              height={675}
+              loading="lazy"
+              className="col-span-3 aspect-[3/4] h-full w-full object-cover"
+            />
+            <img
+              src={lane}
+              alt={t.lerosLaneAlt}
+              width={459}
+              height={601}
+              loading="lazy"
+              className="col-span-2 aspect-[3/4] h-full w-full object-cover"
+            />
+          </div>
+        </div>
+      </section>
+
+      <section id="meaning" className="border-b border-border">
+        <div className="mx-auto grid max-w-[1600px] gap-10 px-5 py-20 md:grid-cols-12 md:px-10 md:py-28">
+          <p className="text-xs uppercase text-muted-foreground md:col-span-3">{t.meaningLabel}</p>
+          <div className="md:col-span-8 md:col-start-5">
+            <h2 className="font-display text-3xl leading-tight md:text-5xl">{t.meaningTitle}</h2>
+            <p className="mt-6 max-w-2xl text-base leading-8 text-muted-foreground md:text-lg">
+              {t.meaningBody}
+            </p>
+          </div>
+        </div>
+      </section>
+
       <section id="contact" className="relative min-h-[80svh] overflow-hidden">
         <img
-          src={terrace}
-          alt="Terrace overlooking the Leros coastline"
+          src={pergola}
+          srcSet={`${pergolaSmall} 800w, ${pergola} 1600w`}
+          sizes="100vw"
+          alt="Whitewashed house with a reed pergola on Leros"
           width={1600}
           height={1200}
           loading="lazy"
@@ -687,6 +766,18 @@ function Index() {
               <span>{EMAIL}</span>
               <span>© 2026 Katoikia</span>
             </div>
+            <p className="mt-4 text-[11px] text-hero-foreground/50">
+              {t.photoCredits}{" "}
+              <a
+                href="https://commons.wikimedia.org/wiki/File:KastroPanteliouPlatanos-1.Leros.jpg"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline"
+              >
+                Vassilis Terzopoulos
+              </a>{" "}
+              (Wikimedia Commons, CC BY-SA 4.0)
+            </p>
           </div>
         </div>
       </section>
@@ -709,15 +800,15 @@ function Index() {
           </DialogDescription>
           {openProject !== null && (
             <div className="mt-4 grid auto-rows-[110px] grid-cols-6 gap-3 md:auto-rows-[150px] md:gap-4">
-              {(galleries[openProject] ?? []).map((src, index) => (
+              {(galleries[openProject] ?? []).map((photo, index) => (
                 <button
-                  key={src}
+                  key={photo.src}
                   type="button"
-                  onClick={() => setZoomed(src)}
+                  onClick={() => setZoomed(photo.src)}
                   className={`group relative overflow-hidden bg-muted ${collageTiles[index % collageTiles.length]}`}
                 >
                   <img
-                    src={src}
+                    src={photo.small}
                     alt={`${t.projectNames[openProject]} (${index + 1})`}
                     width={1600}
                     height={1200}
@@ -758,6 +849,7 @@ function Index() {
 
 function Project({
   image,
+  small,
   alt,
   title,
   meta,
@@ -769,6 +861,7 @@ function Project({
   landscape = false,
 }: {
   image: string;
+  small: string;
   alt: string;
   title: string;
   meta: string;
@@ -787,6 +880,8 @@ function Project({
         >
           <img
             src={image}
+            srcSet={`${small} 800w, ${image} 1600w`}
+            sizes={landscape ? "(min-width: 768px) 75vw, 100vw" : "(min-width: 768px) 50vw, 100vw"}
             alt={alt}
             width={width}
             height={height}
