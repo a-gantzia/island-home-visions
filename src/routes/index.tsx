@@ -140,7 +140,7 @@ const copy = {
     hero: "Engineering and architecture on Leros.",
     scroll: "About us",
     intro:
-      "A family civil engineering office in Lakki, Leros, since 1995, now also doing architectural design.",
+      "Two generations of engineers and architects, working on homes, businesses and public buildings since 1995.",
     projects: "Our work",
     projectNames: ["House in Temenia", "House in Alinda", "3D designs"],
     projectTypes: ["Two storeys · 144 m²", "Two storeys", "Before construction"],
@@ -151,7 +151,7 @@ const copy = {
     meaningBody:
       "Katoikia (κατοικιά) is what people on Leros call the small traditional house. It has thick whitewashed walls and usually one vaulted room, which grew a little with each generation. Next to it is a courtyard for shade and water. The openings go where they catch the wind, not the view. The office is named after it.",
     figures: [
-      { label: "Since", value: "1995" },
+      { label: "Years", value: "30+" },
       { label: "Projects", value: "1,000+" },
       { label: "Clients who return", value: "75%" },
       { label: "Islands", value: "3" },
@@ -269,7 +269,7 @@ const copy = {
     hero: "Μηχανική και αρχιτεκτονική στη Λέρο.",
     scroll: "Σχετικά με εμάς",
     intro:
-      "Οικογενειακό γραφείο πολιτικού μηχανικού στο Λακκί της Λέρου από το 1995, που σήμερα αναλαμβάνει και αρχιτεκτονικές μελέτες.",
+      "Δύο γενιές μηχανικών και αρχιτεκτόνων, σε κατοικίες, επαγγελματικούς χώρους και δημόσια κτίρια από το 1995.",
     projects: "Έργα μας",
     projectNames: ["Κατοικία στα Τεμένια", "Κατοικία στα Άλιντα", "Τρισδιάστατες μελέτες"],
     projectTypes: ["Διώροφη · 144 τ.μ.", "Διώροφη", "Πριν από την κατασκευή"],
@@ -284,7 +284,7 @@ const copy = {
     meaningBody:
       "Κατοικιά λένε στη Λέρο το μικρό παραδοσιακό σπίτι. Έχει χοντρούς ασβεστωμένους τοίχους και συνήθως ένα καμαρωτό δωμάτιο, που μεγάλωνε λίγο με κάθε γενιά. Δίπλα έχει αυλή για σκιά και νερό. Τα ανοίγματα μπαίνουν εκεί που πιάνουν τον αέρα, όχι τη θέα. Από αυτό το σπίτι πήρε το όνομά του το γραφείο.",
     figures: [
-      { label: "Από το", value: "1995" },
+      { label: "Χρόνια", value: "30+" },
       { label: "Έργα", value: "1.000+" },
       { label: "Πελάτες που επιστρέφουν", value: "75%" },
       { label: "Νησιά", value: "3" },
