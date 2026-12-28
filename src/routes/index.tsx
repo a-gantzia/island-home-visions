@@ -41,9 +41,9 @@ import pergolaSmall from "../assets/house-pergola-800.webp";
 import pergola from "../assets/house-pergola.webp";
 import temeniaSmall from "../assets/house-temenia-800.webp";
 import temenia from "../assets/house-temenia.webp";
-import castleSmall from "../assets/leros-castle-640.webp";
-import castle from "../assets/leros-castle.webp";
-import lane from "../assets/leros-lane.webp";
+import courtyard from "../assets/leros-courtyard.webp";
+import harbourSmall from "../assets/leros-harbour-600.webp";
+import harbour from "../assets/leros-harbour.webp";
 import stoneHouseSmall from "../assets/stone-house-tourkopigado-800.webp";
 import stoneHouse from "../assets/stone-house-tourkopigado.webp";
 
@@ -234,9 +234,8 @@ const copy = {
     lerosTitle: "Our island.",
     lerosBody:
       "We have lived and worked on Leros since 1995. We love its quiet and the sea, which you can see from almost anywhere on the island. Every job we do stays here, next to our own homes, so we build each one as if it were our own.",
-    lerosCastleAlt: "The castle above Platanos on Leros at dusk",
-    lerosLaneAlt: "A whitewashed lane on Leros with yellow flower pots",
-    photoCredits: "Castle photo:",
+    lerosHarbourAlt: "Fishing boats in a Leros harbour below the white village",
+    lerosCourtyardAlt: "A shaded stone courtyard on Leros with two director chairs and cats",
     closing: "Whatever your case, ask us.",
     contact: "Send us an email",
     location: "Lakki, Leros, Dodecanese, Greece",
@@ -367,9 +366,8 @@ const copy = {
     lerosTitle: "Το νησί μας.",
     lerosBody:
       "Ζούμε και δουλεύουμε στη Λέρο από το 1995. Αγαπάμε την ησυχία της και τη θάλασσα, που τη βλέπεις σχεδόν από παντού. Κάθε έργο που κάνουμε μένει εδώ, δίπλα στα δικά μας σπίτια, γι' αυτό το φτιάχνουμε σαν να ήταν δικό μας.",
-    lerosCastleAlt: "Το κάστρο πάνω από τον Πλάτανο της Λέρου το σούρουπο",
-    lerosLaneAlt: "Ασβεστωμένο σοκάκι στη Λέρο με κίτρινες γλάστρες",
-    photoCredits: "Φωτογραφία του κάστρου:",
+    lerosHarbourAlt: "Ψαρόβαρκες σε λιμανάκι της Λέρου κάτω από το λευκό χωριό",
+    lerosCourtyardAlt: "Σκιερή πέτρινη αυλή στη Λέρο με δύο καρέκλες και γάτες",
     closing: "Για κάθε περίπτωση, συμβουλευτείτε μας.",
     contact: "Στείλτε μας email",
     location: "Λακκί, Λέρος, Δωδεκάνησα",
@@ -655,20 +653,20 @@ function Index() {
           </div>
           <div className="grid grid-cols-5 gap-3 md:col-span-7">
             <img
-              src={castle}
-              srcSet={`${castleSmall} 640w, ${castle} 1015w`}
+              src={harbour}
+              srcSet={`${harbourSmall} 600w, ${harbour} 1200w`}
               sizes="(min-width: 768px) 35vw, 60vw"
-              alt={t.lerosCastleAlt}
-              width={1015}
-              height={675}
+              alt={t.lerosHarbourAlt}
+              width={1200}
+              height={1600}
               loading="lazy"
               className="col-span-3 aspect-[3/4] h-full w-full object-cover"
             />
             <img
-              src={lane}
-              alt={t.lerosLaneAlt}
-              width={459}
-              height={601}
+              src={courtyard}
+              alt={t.lerosCourtyardAlt}
+              width={900}
+              height={1200}
               loading="lazy"
               className="col-span-2 aspect-[3/4] h-full w-full object-cover"
             />
@@ -762,18 +760,6 @@ function Index() {
               <span>{EMAIL}</span>
               <span>© 2026 Katoikia</span>
             </div>
-            <p className="mt-4 text-[11px] text-hero-foreground/50">
-              {t.photoCredits}{" "}
-              <a
-                href="https://commons.wikimedia.org/wiki/File:KastroPanteliouPlatanos-1.Leros.jpg"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="underline"
-              >
-                Vassilis Terzopoulos
-              </a>{" "}
-              (Wikimedia Commons, CC BY-SA 4.0)
-            </p>
           </div>
         </div>
       </section>
