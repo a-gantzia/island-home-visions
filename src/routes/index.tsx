@@ -3,7 +3,7 @@ import {
   ArrowDown,
   ArrowUpRight,
   Building2,
-  Hammer,
+  House,
   MapPin,
   Menu,
   Plus,
@@ -152,8 +152,8 @@ const copy = {
       "Katoikia (κατοικιά) is what people on Leros call the small traditional house. It has thick whitewashed walls and usually one vaulted room, which grew a little with each generation. Next to it is a courtyard for shade and water. The openings go where they catch the wind, not the view. The office is named after it.",
     figures: [
       { label: "Since", value: "1995" },
-      { label: "Projects", value: "X" },
-      { label: "Repeat clients", value: "X" },
+      { label: "Projects", value: "1,000+" },
+      { label: "Clients who return", value: "75%" },
       { label: "Islands", value: "3" },
     ],
     officeTitle: "Our office in Lakki.",
@@ -285,8 +285,8 @@ const copy = {
       "Κατοικιά λένε στη Λέρο το μικρό παραδοσιακό σπίτι. Έχει χοντρούς ασβεστωμένους τοίχους και συνήθως ένα καμαρωτό δωμάτιο, που μεγάλωνε λίγο με κάθε γενιά. Δίπλα έχει αυλή για σκιά και νερό. Τα ανοίγματα μπαίνουν εκεί που πιάνουν τον αέρα, όχι τη θέα. Από αυτό το σπίτι πήρε το όνομά του το γραφείο.",
     figures: [
       { label: "Από το", value: "1995" },
-      { label: "Έργα", value: "X" },
-      { label: "Σταθεροί πελάτες", value: "X" },
+      { label: "Έργα", value: "1.000+" },
+      { label: "Πελάτες που επιστρέφουν", value: "75%" },
       { label: "Νησιά", value: "3" },
     ],
     officeTitle: "Το γραφείο μας στο Λακκί.",
@@ -516,7 +516,7 @@ function Index() {
             </p>
             <dl className="mt-12 grid grid-cols-2 gap-y-10 md:mt-16 md:grid-cols-4">
               {t.figures.map((figure, index) => {
-                const Icon = [Building2, Hammer, Users, MapPin][index] ?? Building2;
+                const Icon = [Building2, House, Users, MapPin][index] ?? Building2;
                 return (
                   <div key={figure.label} className="flex flex-col items-center px-2 text-center">
                     <Icon size={22} strokeWidth={1.5} className="text-primary" aria-hidden="true" />
