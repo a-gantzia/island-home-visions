@@ -125,7 +125,6 @@ const copy = {
     projectTypes: ["Two storeys · 144 m²", "Two storeys", "Before construction"],
     viewGallery: "More photos",
     galleryHint: "Tap a photo to see it larger.",
-    meaningLabel: "The word",
     meaningTitle: "What is a katoikia?",
     meaningBody:
       "Katoikia (κατοικιά) is what people on Leros call the small traditional house. It has thick whitewashed walls and usually one vaulted room, which grew a little with each generation. Next to it is a courtyard for shade and water. The openings go where they catch the wind, not the view. The office is named after it.",
@@ -135,7 +134,6 @@ const copy = {
       { label: "Repeat clients", value: "X" },
       { label: "Islands", value: "3" },
     ],
-    officeLabel: "The office",
     officeTitle: "Our office in Lakki.",
     officeBody:
       "The office is in Lakki and belongs to Dionysis Gantzias, a civil engineer who graduated from the Aristotle University of Thessaloniki. He has worked on Leros since 1995, mostly on building projects. He is also a public works contractor, an energy inspector and a property valuer. In recent years the office has also taken on architectural design. Being reliable and doing good work is what has kept us going all these years.",
@@ -149,7 +147,6 @@ const copy = {
       { name: "Giannis Ilias", role: "Designer" },
       { name: "Christos Gkamplias", role: "Designer" },
     ],
-    servicesLabel: "What we do",
     servicesTitle: "What we take on.",
     servicesIntro:
       "Every building has to fit its plot, and most plots on the island slope. A wrong design can end up ugly or far more expensive than it should be.",
@@ -230,7 +227,6 @@ const copy = {
     partnersTitle: "One point of contact",
     partnersBody:
       "We work with local lawyers and notaries on the legal side, and on site with the best crews on the island. We buy materials mainly from local suppliers, to support the island's economy, unless you want them from elsewhere. You only need to deal with us.",
-    lerosLabel: "Leros",
     lerosTitle: "Our island.",
     lerosBody:
       "We have lived and worked on Leros since 1995. We love its quiet and the sea, which you can see from almost anywhere on the island. Every job we do stays here, next to our own homes, so we build each one as if it were our own.",
@@ -257,7 +253,6 @@ const copy = {
     projectTypes: ["Διώροφη · 144 τ.μ.", "Διώροφη", "Πριν από την κατασκευή"],
     viewGallery: "Περισσότερες φωτογραφίες",
     galleryHint: "Πατήστε μια φωτογραφία για να τη δείτε μεγαλύτερη.",
-    meaningLabel: "Η λέξη",
     meaningTitle: "Τι είναι η κατοικιά;",
     meaningBody:
       "Κατοικιά λένε στη Λέρο το μικρό παραδοσιακό σπίτι. Έχει χοντρούς ασβεστωμένους τοίχους και συνήθως ένα καμαρωτό δωμάτιο, που μεγάλωνε λίγο με κάθε γενιά. Δίπλα έχει αυλή για σκιά και νερό. Τα ανοίγματα μπαίνουν εκεί που πιάνουν τον αέρα, όχι τη θέα. Από αυτό το σπίτι πήρε το όνομά του το γραφείο.",
@@ -267,7 +262,6 @@ const copy = {
       { label: "Σταθεροί πελάτες", value: "X" },
       { label: "Νησιά", value: "3" },
     ],
-    officeLabel: "Το γραφείο",
     officeTitle: "Το γραφείο μας στο Λακκί.",
     officeBody:
       "Το γραφείο μας βρίσκεται στο Λακκί και ανήκει στον Διονύση Γαντζία, διπλωματούχο πολιτικό μηχανικό του Α.Π.Θ. Δραστηριοποιείται στη Λέρο από το 1995, με κύρια ενασχόληση τα οικοδομικά έργα. Είναι επίσης εργολήπτης δημοσίων έργων, ενεργειακός επιθεωρητής και εκτιμητής ακινήτων. Τα τελευταία χρόνια το γραφείο αναλαμβάνει και αρχιτεκτονικές μελέτες. Η συνέπεια και η ποιότητα της δουλειάς μας είναι αυτά που μας ανέδειξαν όλα τα χρόνια.",
@@ -281,7 +275,6 @@ const copy = {
       { name: "Γιάννης Ηλίας", role: "Σχεδιασμός" },
       { name: "Χρήστος Γκαμπλιάς", role: "Σχεδιασμός" },
     ],
-    servicesLabel: "Υπηρεσίες",
     servicesTitle: "Τι αναλαμβάνουμε.",
     servicesIntro:
       "Θυμηθείτε ότι κάθε οικοδομή πρέπει να προσαρμόζεται στο οικόπεδό της, και τα περισσότερα οικόπεδα στο νησί μας είναι επικλινή. Ένας λάθος σχεδιασμός μπορεί να οδηγήσει σε αντιαισθητικές ή ασύμφορες λύσεις.",
@@ -362,7 +355,6 @@ const copy = {
     partnersTitle: "Ένας συνομιλητής για όλο το έργο",
     partnersBody:
       "Για τα νομικά συνεργαζόμαστε με τοπικούς δικηγόρους και συμβολαιογράφους, και στο εργοτάξιο με τα καλύτερα συνεργεία του νησιού μας. Τα υλικά τα προμηθευόμαστε κυρίως από την τοπική αγορά, για να στηρίζουμε την οικονομία της Λέρου, εκτός αν προτιμάτε κάτι από αλλού. Εσείς μιλάτε μόνο με εμάς.",
-    lerosLabel: "Η Λέρος",
     lerosTitle: "Το νησί μας.",
     lerosBody:
       "Ζούμε και δουλεύουμε στη Λέρο από το 1995. Αγαπάμε την ησυχία της και τη θάλασσα, που τη βλέπεις σχεδόν από παντού. Κάθε έργο που κάνουμε μένει εδώ, δίπλα στα δικά μας σπίτια, γι' αυτό το φτιάχνουμε σαν να ήταν δικό μας.",
@@ -409,7 +401,7 @@ function Index() {
               <a
                 key={id}
                 href={`#${id}`}
-                className="text-xs font-medium uppercase tracking-[0.1em] text-hero-foreground/80 transition-colors hover:text-hero-foreground"
+                className="text-xs font-medium uppercase text-hero-foreground/80 transition-colors hover:text-hero-foreground"
               >
                 {t.nav[index]}
               </a>
@@ -488,20 +480,20 @@ function Index() {
 
       <section
         id="introduction"
-        className="relative mx-auto max-w-[1600px] overflow-hidden px-5 py-24 md:px-10 md:py-40"
+        className="relative mx-auto max-w-[1600px] overflow-hidden px-5 py-24 md:px-10 md:py-36"
       >
         <div className="relative grid items-center gap-12 md:grid-cols-12">
           <div className="md:col-span-7">
             <p className="max-w-4xl font-display text-3xl leading-[1.18] md:text-5xl lg:text-6xl">
               {t.intro}
             </p>
-            <dl className="mt-12 grid grid-cols-2 gap-y-8 border-y border-border py-8 md:mt-16 md:grid-cols-4">
+            <dl className="mt-12 grid grid-cols-2 gap-y-10 md:mt-16 md:grid-cols-4">
               {t.figures.map((figure, index) => {
                 const Icon = [Building2, Hammer, Users, MapPin][index] ?? Building2;
                 return (
                   <div key={figure.label} className="flex flex-col items-center px-2 text-center">
                     <Icon size={22} strokeWidth={1.5} className="text-primary" aria-hidden="true" />
-                    <dt className="mt-3 text-[10px] uppercase tracking-wide text-muted-foreground md:text-xs">
+                    <dt className="mt-3 text-[11px] uppercase text-muted-foreground md:text-xs">
                       {figure.label}
                     </dt>
                     <dd className="mt-1 font-display text-3xl text-primary md:text-5xl">
@@ -516,7 +508,7 @@ function Index() {
         </div>
       </section>
 
-      <section id="projects" className="py-28 md:py-44">
+      <section id="projects" className="py-24 md:py-36">
         <div className="mx-auto mb-12 flex max-w-[1600px] items-end justify-between px-5 md:px-10">
           <h2 className="font-display text-4xl md:text-6xl">{t.projects}</h2>
         </div>
@@ -561,11 +553,10 @@ function Index() {
         </div>
       </section>
 
-      <section id="office" className="mx-auto max-w-[1600px] px-5 py-24 md:px-10 md:py-40">
+      <section id="office" className="mx-auto max-w-[1600px] px-5 py-24 md:px-10 md:py-36">
         <div className="grid gap-12 md:grid-cols-12">
           <div className="md:col-span-3">
-            <p className="text-xs uppercase text-muted-foreground">{t.officeLabel}</p>
-            <p className="mt-6 font-display text-2xl text-primary md:text-3xl">{t.familyYears}</p>
+            <p className="font-display text-2xl text-primary md:text-3xl">{t.familyYears}</p>
           </div>
           <div className="md:col-span-8 md:col-start-5">
             <h2 className="max-w-[20ch] font-display text-4xl leading-[1.08] md:text-5xl">
@@ -594,10 +585,9 @@ function Index() {
         </div>
       </section>
 
-      <section id="services" className="mx-auto max-w-[1600px] px-5 py-24 md:px-10 md:py-40">
+      <section id="services" className="mx-auto max-w-[1600px] px-5 py-24 md:px-10 md:py-36">
         <div className="grid gap-12 md:grid-cols-12">
-          <p className="text-xs uppercase text-muted-foreground md:col-span-4">{t.servicesLabel}</p>
-          <div className="md:col-span-8">
+          <div className="md:col-span-8 md:col-start-5">
             <h2 className="max-w-[20ch] font-display text-4xl leading-[1.08] md:text-5xl">
               {t.servicesTitle}
             </h2>
@@ -615,10 +605,8 @@ function Index() {
                     <span className="font-display text-2xl md:text-4xl">{service.title}</span>
                   </AccordionTrigger>
                   <AccordionContent>
-                    <p className="mb-5 max-w-3xl text-sm leading-relaxed md:text-base">
-                      {service.body}
-                    </p>
-                    <ul className="mb-6 space-y-3 text-sm leading-relaxed text-muted-foreground md:text-base">
+                    <p className="mb-5 max-w-3xl text-base leading-relaxed">{service.body}</p>
+                    <ul className="mb-6 space-y-3 text-base leading-relaxed text-muted-foreground">
                       {service.items.map((item) => (
                         <li key={item} className="flex gap-3">
                           <span className="mt-2 h-px w-4 shrink-0 bg-primary" />
@@ -630,7 +618,7 @@ function Index() {
                 </AccordionItem>
               ))}
             </Accordion>
-            <div className="mt-12 border-l-2 border-primary pl-6 md:mt-16">
+            <div className="mt-16 md:mt-20">
               <h3 className="font-display text-2xl md:text-3xl">{t.partnersTitle}</h3>
               <p className="mt-3 max-w-[58ch] text-base leading-relaxed text-muted-foreground md:text-lg">
                 {t.partnersBody}
@@ -643,10 +631,7 @@ function Index() {
       <section id="leros" className="bg-muted/40">
         <div className="mx-auto grid max-w-[1600px] items-center gap-10 px-5 py-24 md:grid-cols-12 md:px-10 md:py-36">
           <div className="md:col-span-5">
-            <p className="text-xs uppercase text-muted-foreground">{t.lerosLabel}</p>
-            <h2 className="mt-6 font-display text-4xl leading-[1.08] md:text-6xl">
-              {t.lerosTitle}
-            </h2>
+            <h2 className="font-display text-4xl leading-[1.08] md:text-6xl">{t.lerosTitle}</h2>
             <p className="mt-6 max-w-[48ch] text-base leading-8 text-muted-foreground md:text-lg">
               {t.lerosBody}
             </p>
@@ -674,9 +659,8 @@ function Index() {
         </div>
       </section>
 
-      <section id="meaning" className="border-b border-border">
-        <div className="mx-auto grid max-w-[1600px] gap-10 px-5 py-20 md:grid-cols-12 md:px-10 md:py-28">
-          <p className="text-xs uppercase text-muted-foreground md:col-span-3">{t.meaningLabel}</p>
+      <section id="meaning">
+        <div className="mx-auto grid max-w-[1600px] gap-10 px-5 py-24 md:grid-cols-12 md:px-10 md:py-36">
           <div className="md:col-span-8 md:col-start-5">
             <h2 className="font-display text-3xl leading-tight md:text-5xl">{t.meaningTitle}</h2>
             <p className="mt-6 max-w-2xl text-base leading-8 text-muted-foreground md:text-lg">
@@ -699,8 +683,7 @@ function Index() {
         />
         <div className="absolute inset-0 bg-hero-shade" />
         <div className="relative z-10 mx-auto flex min-h-[80svh] max-w-[1600px] flex-col justify-between px-5 py-16 text-hero-foreground md:px-10 md:py-20">
-          <p className="text-xs uppercase text-hero-foreground/70">{t.nav[5]}</p>
-          <div>
+          <div className="mt-auto">
             <h2 className="max-w-[16ch] font-display text-4xl leading-[1.02] md:text-7xl">
               {t.closing}
             </h2>
@@ -710,7 +693,7 @@ function Index() {
             >
               {t.contact} <ArrowUpRight size={17} />
             </a>
-            <dl className="mt-12 grid max-w-4xl gap-8 text-sm sm:grid-cols-3">
+            <dl className="mt-12 grid max-w-4xl gap-8 text-base sm:grid-cols-3">
               <div>
                 <dt className="text-xs uppercase text-hero-foreground/60">{t.phoneLabel}</dt>
                 {PHONES.map((phone, index) => (
@@ -878,7 +861,7 @@ function Project({
               {cta} <ArrowUpRight size={14} />
             </span>
           </div>
-          <p className="pt-2 text-right text-[10px] uppercase text-muted-foreground">{meta}</p>
+          <p className="pt-2 text-right text-[11px] uppercase text-muted-foreground">{meta}</p>
         </div>
       </button>
     </article>
