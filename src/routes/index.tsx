@@ -45,8 +45,6 @@ import katoikiaVineSmall from "../assets/katoikia-vine-small.webp";
 import katoikiaVine from "../assets/katoikia-vine.webp";
 import castleViewSmall from "../assets/leros-castle-view-small.webp";
 import castleView from "../assets/leros-castle-view.webp";
-import porchSmall from "../assets/leros-porch-small.webp";
-import porch from "../assets/leros-porch.webp";
 import archesSmall from "../assets/house-arches-800.webp";
 import arches from "../assets/house-arches.webp";
 import bougainvilleaHouseSmall from "../assets/house-bougainvillea-800.webp";
@@ -61,7 +59,6 @@ import pergolaSmall from "../assets/house-pergola-800.webp";
 import pergola from "../assets/house-pergola.webp";
 import temeniaSmall from "../assets/house-temenia-800.webp";
 import temenia from "../assets/house-temenia.webp";
-import courtyard from "../assets/leros-courtyard.webp";
 import harbourSmall from "../assets/leros-harbour-600.webp";
 import harbour from "../assets/leros-harbour.webp";
 import stoneHouseSmall from "../assets/stone-house-tourkopigado-800.webp";
@@ -109,8 +106,6 @@ const galleries: Photo[][] = [
   [
     { src: castleView, small: castleViewSmall },
     { src: harbour, small: harbourSmall },
-    { src: courtyard, small: courtyard },
-    { src: porch, small: porchSmall },
   ],
   [
     { src: katoikiaOldHouse, small: katoikiaOldHouseSmall },
@@ -697,13 +692,13 @@ function Index() {
               {t.lerosBody}
             </p>
           </div>
-          <div className="grid grid-cols-5 gap-3 md:col-span-7">
-            {(galleries[3] ?? []).slice(0, 3).map((photo, index) => (
+          <div className="grid aspect-[16/10] grid-cols-5 gap-3 md:col-span-7">
+            {(galleries[3] ?? []).map((photo, index) => (
               <button
                 key={photo.src}
                 type="button"
                 onClick={() => setOpenProject(3)}
-                className={`group overflow-hidden ${index === 0 ? "col-span-5 aspect-[16/10]" : index === 1 ? "col-span-3 aspect-[3/4]" : "col-span-2 aspect-[3/4]"}`}
+                className={`group h-full overflow-hidden ${index === 0 ? "col-span-3" : "col-span-2"}`}
               >
                 <img
                   src={photo.small}
