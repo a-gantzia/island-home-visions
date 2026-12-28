@@ -33,7 +33,6 @@ import designHillside from "../assets/design-hillside.webp";
 import designPoolSmall from "../assets/design-pool-800.webp";
 import designPool from "../assets/design-pool.webp";
 import hero from "../assets/katoikia-hero.jpg";
-import ateBuilding from "../assets/building-ate-800.webp";
 import designBlueFront from "../assets/design-blue-front-800.webp";
 import designBlueSide from "../assets/design-blue-side-800.webp";
 import designPoolHouse from "../assets/design-pool-house-800.webp";
@@ -54,8 +53,6 @@ import bougainvilleaHouseSmall from "../assets/house-bougainvillea-800.webp";
 import bougainvilleaHouse from "../assets/house-bougainvillea.webp";
 import pairSmall from "../assets/houses-pair-800.webp";
 import pair from "../assets/houses-pair.webp";
-import restaurantSmall from "../assets/restaurant-rock-800.webp";
-import restaurant from "../assets/restaurant-rock.webp";
 import alindaSmall from "../assets/house-alinda-800.webp";
 import alinda from "../assets/house-alinda.webp";
 import blueShuttersSmall from "../assets/house-blue-shutters-800.webp";
@@ -85,26 +82,24 @@ const designs: Photo[] = [
   { src: designFacade, small: designFacadeSmall },
 ];
 const stoneGardenPhoto = { src: stoneGarden, small: stoneGarden };
-const ateBuildingPhoto = { src: ateBuilding, small: ateBuilding };
 const archesPhoto = { src: arches, small: archesSmall };
 const pairPhoto = { src: pair, small: pairSmall };
-const restaurantPhoto = { src: restaurant, small: restaurantSmall };
 const bougainvilleaHousePhoto = { src: bougainvilleaHouse, small: bougainvilleaHouseSmall };
-const extraWork = [archesPhoto, pairPhoto, restaurantPhoto, bougainvilleaHousePhoto];
 const builtWork: Photo[] = [
   temeniaPhoto,
   alindaPhoto,
-  stoneGardenPhoto,
   stoneHousePhoto,
+  archesPhoto,
+  pairPhoto,
+  bougainvilleaHousePhoto,
+  stoneGardenPhoto,
   pergolaPhoto,
   blueShuttersPhoto,
-  ateBuildingPhoto,
-  ...extraWork,
 ];
 const startWith = (first: Photo) => [first, ...builtWork.filter((photo) => photo !== first)];
 const galleries: Photo[][] = [
-  builtWork,
-  [alindaPhoto, ...builtWork.filter((photo) => photo !== alindaPhoto)],
+  startWith(temeniaPhoto),
+  startWith(alindaPhoto),
   [
     ...designs,
     { src: designBlueFront, small: designBlueFront },
@@ -122,7 +117,18 @@ const galleries: Photo[][] = [
     { src: katoikiaVine, small: katoikiaVineSmall },
     { src: katoikiaBougainvillea, small: katoikiaBougainvilleaSmall },
   ],
-  ...extraWork.map(startWith),
+  startWith(stoneHousePhoto),
+  startWith(archesPhoto),
+  startWith(pairPhoto),
+];
+// The six cards under Our work, each with the gallery it opens.
+const workCards = [
+  { photo: temeniaPhoto, gallery: 0 },
+  { photo: alindaPhoto, gallery: 1 },
+  { photo: stoneHousePhoto, gallery: 5 },
+  { photo: archesPhoto, gallery: 6 },
+  { photo: pairPhoto, gallery: 7 },
+  { photo: { src: designGarden, small: designGardenSmall }, gallery: 2 },
 ];
 
 // Collage tiles: rectangles of varying size, arranged over a 6-column grid.
@@ -179,31 +185,19 @@ const copy = {
     intro: "Two generations, working on homes, businesses and public buildings since 1995.",
     projects: "Our work",
     projectNames: [
-      "House in Temenia",
-      "House in Alinda",
+      "Two-storey house",
+      "Family home",
+      "Stone house",
+      "Hillside house",
+      "Two houses",
       "3D designs",
-      "House with arches",
-      "Two neighbouring houses",
-      "Restaurant under the rock",
-      "House with bougainvillea",
     ],
-    projectTypes: [
-      "Two storeys · 144 m²",
-      "Two storeys",
-      "Before construction",
-      "Three levels",
-      "Two storeys each",
-      "Business premises",
-      "Two storeys",
-    ],
-    viewGallery: "More photos",
     galleryTitles: [
       "Houses we have built",
       "Houses we have built",
       "3D designs",
       "Leros",
       "Katoikies on Leros",
-      "Houses we have built",
       "Houses we have built",
       "Houses we have built",
       "Houses we have built",
@@ -332,31 +326,19 @@ const copy = {
       "Δύο γενιές που δουλεύουν σε κατοικίες, επαγγελματικούς χώρους και δημόσια κτίρια από το 1995.",
     projects: "Έργα μας",
     projectNames: [
-      "Κατοικία στα Τεμένια",
-      "Κατοικία στα Άλιντα",
+      "Διώροφη κατοικία",
+      "Οικογενειακή κατοικία",
+      "Πέτρινη κατοικία",
+      "Κατοικία στην πλαγιά",
+      "Δύο κατοικίες",
       "Τρισδιάστατες μελέτες",
-      "Κατοικία με καμάρες",
-      "Δύο γειτονικές κατοικίες",
-      "Εστιατόριο κάτω από τον βράχο",
-      "Κατοικία με βουκαμβίλια",
     ],
-    projectTypes: [
-      "Διώροφη · 144 τ.μ.",
-      "Διώροφη",
-      "Πριν από την κατασκευή",
-      "Τρία επίπεδα",
-      "Διώροφες",
-      "Επαγγελματικός χώρος",
-      "Διώροφη",
-    ],
-    viewGallery: "Περισσότερες φωτογραφίες",
     galleryTitles: [
       "Σπίτια που έχουμε χτίσει",
       "Σπίτια που έχουμε χτίσει",
       "Τρισδιάστατες μελέτες",
       "Λέρος",
       "Κατοικιές της Λέρου",
-      "Σπίτια που έχουμε χτίσει",
       "Σπίτια που έχουμε χτίσει",
       "Σπίτια που έχουμε χτίσει",
       "Σπίτια που έχουμε χτίσει",
@@ -619,62 +601,16 @@ function Index() {
         <div className="mx-auto mb-12 flex max-w-[1600px] items-end justify-between px-5 md:px-10">
           <h2 className="font-display text-4xl md:text-6xl">{t.projects}</h2>
         </div>
-        <div className="project-grid mx-auto grid max-w-[1600px] gap-6 px-5 md:grid-cols-12 md:px-10">
-          <Project
-            image={temenia}
-            small={temeniaSmall}
-            alt="Two-storey whitewashed house with a pergola in Temenia, Leros"
-            title={t.projectNames[0]}
-            meta={t.projectTypes[0]}
-            cta={t.viewGallery}
-            onOpen={() => setOpenProject(0)}
-            className="md:col-span-7"
-            width={1280}
-            height={1600}
-          />
-          <Project
-            image={alinda}
-            small={alindaSmall}
-            alt="Two-storey house with a stone arch in Alinda, Leros"
-            title={t.projectNames[1]}
-            meta={t.projectTypes[1]}
-            cta={t.viewGallery}
-            onOpen={() => setOpenProject(1)}
-            className="md:col-span-5 md:pt-32"
-            width={1280}
-            height={1600}
-          />
-          <Project
-            image={designGarden}
-            small={designGardenSmall}
-            alt="3D design of a house with a garden, made before construction"
-            title={t.projectNames[2]}
-            meta={t.projectTypes[2]}
-            cta={t.viewGallery}
-            onOpen={() => setOpenProject(2)}
-            className="md:col-span-9 md:col-start-3 md:pt-24"
-            width={1600}
-            height={900}
-            landscape
-          />
-          <div className="grid gap-6 sm:grid-cols-2 md:col-span-12 md:pt-24">
-            {extraWork.map((photo, index) => (
-              <Project
-                key={photo.src}
-                image={photo.src}
-                small={photo.small}
-                alt={t.projectNames[index + 3] ?? ""}
-                title={t.projectNames[index + 3] ?? ""}
-                meta={t.projectTypes[index + 3] ?? ""}
-                cta={t.viewGallery}
-                onOpen={() => setOpenProject(index + 5)}
-                className=""
-                width={1600}
-                height={1200}
-                landscape
-              />
-            ))}
-          </div>
+        <div className="mx-auto grid max-w-[1600px] grid-cols-2 gap-x-4 gap-y-10 px-5 md:grid-cols-3 md:gap-x-8 md:gap-y-16 md:px-10">
+          {workCards.map((card, index) => (
+            <Project
+              key={card.photo.src}
+              image={card.photo.src}
+              small={card.photo.small}
+              title={t.projectNames[index] ?? ""}
+              onOpen={() => setOpenProject(card.gallery)}
+            />
+          ))}
         </div>
       </section>
 
@@ -958,54 +894,30 @@ function Index() {
 function Project({
   image,
   small,
-  alt,
   title,
-  meta,
-  cta,
   onOpen,
-  className,
-  width,
-  height,
-  landscape = false,
 }: {
   image: string;
   small: string;
-  alt: string;
   title: string;
-  meta: string;
-  cta: string;
   onOpen: () => void;
-  className: string;
-  width: number;
-  height: number;
-  landscape?: boolean;
 }) {
   return (
-    <article className={className}>
+    <article>
       <button type="button" onClick={onOpen} className="group block w-full text-left">
-        <div
-          className={`overflow-hidden ${landscape ? "aspect-[4/3] md:aspect-[16/9]" : "aspect-[4/5]"}`}
-        >
+        <div className="aspect-[4/3] overflow-hidden bg-muted">
           <img
             src={image}
             srcSet={`${small} 800w, ${image} 1600w`}
-            sizes={landscape ? "(min-width: 768px) 75vw, 100vw" : "(min-width: 768px) 50vw, 100vw"}
-            alt={alt}
-            width={width}
-            height={height}
+            sizes="(min-width: 768px) 33vw, 50vw"
+            alt={title}
+            width={1600}
+            height={1200}
             loading="lazy"
             className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
           />
         </div>
-        <div className="mt-4 flex items-start justify-between gap-4">
-          <div>
-            <h3 className="font-display text-2xl md:text-3xl">{title}</h3>
-            <span className="mt-2 inline-flex items-center gap-2 text-[11px] uppercase text-primary opacity-70 transition-opacity group-hover:opacity-100">
-              {cta} <ArrowUpRight size={14} />
-            </span>
-          </div>
-          <p className="pt-2 text-right text-[11px] uppercase text-muted-foreground">{meta}</p>
-        </div>
+        <h3 className="mt-3 font-display text-base md:mt-4 md:text-xl">{title}</h3>
       </button>
     </article>
   );
