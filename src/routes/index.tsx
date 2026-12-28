@@ -1,5 +1,15 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ArrowDown, ArrowUpRight, Building2, MapPin, Menu, Plus, Ruler, X } from "lucide-react";
+import {
+  ArrowDown,
+  ArrowUpRight,
+  Building2,
+  Hammer,
+  MapPin,
+  Menu,
+  Plus,
+  Users,
+  X,
+} from "lucide-react";
 import { useState } from "react";
 
 import {
@@ -22,6 +32,7 @@ import designHillsideSmall from "../assets/design-hillside-800.webp";
 import designHillside from "../assets/design-hillside.webp";
 import designPoolSmall from "../assets/design-pool-800.webp";
 import designPool from "../assets/design-pool.webp";
+import hero from "../assets/katoikia-hero.jpg";
 import alindaSmall from "../assets/house-alinda-800.webp";
 import alinda from "../assets/house-alinda.webp";
 import blueShuttersSmall from "../assets/house-blue-shutters-800.webp";
@@ -65,6 +76,8 @@ const collageTiles = [
   "col-span-3 md:col-span-4",
 ];
 
+const navIds = ["introduction", "projects", "office", "services", "leros", "contact"];
+
 const EMAIL = "office@katoikia.com.gr";
 const PHONES = [
   { key: "office", display: "+30 22470 28118", tel: "+302247028118" },
@@ -101,12 +114,12 @@ type Language = "el" | "en";
 
 const copy = {
   en: {
-    nav: ["Projects", "Office", "Family", "Services", "Contact"],
+    nav: ["About", "Work", "Office", "Services", "Leros", "Contact"],
     eyebrow: "Katoikia · Leros, Greece",
     hero: "Engineering and architecture on Leros.",
     scroll: "About us",
     intro:
-      "A family office in Lakki, Leros, doing both civil engineering and architecture since 1995.",
+      "A family civil engineering office in Lakki, Leros, since 1995, now also doing architectural design.",
     projects: "Our work",
     projectNames: ["House in Temenia", "House in Alinda", "3D designs"],
     projectTypes: ["Two storeys · 144 m²", "Two storeys", "Before construction"],
@@ -118,24 +131,23 @@ const copy = {
       "Katoikia (κατοικιά) is what people on Leros call the small traditional house. It has thick whitewashed walls and usually one vaulted room, which grew a little with each generation. Next to it is a courtyard for shade and water. The openings go where they catch the wind, not the view. The office is named after it.",
     figures: [
       { label: "Since", value: "1995" },
+      { label: "Projects", value: "X" },
+      { label: "Repeat clients", value: "X" },
       { label: "Islands", value: "3" },
-      { label: "Areas of work", value: "7" },
     ],
     officeLabel: "The office",
     officeTitle: "Our office in Lakki.",
     officeBody:
-      "The office is in Lakki and belongs to Dionysis Gantzias, a civil engineer who graduated from the Aristotle University of Thessaloniki. He has worked on Leros since 1995, mostly on building projects. The office handles both the engineering and the architectural design. He is also a public works contractor, an energy inspector and a property valuer. Being reliable and doing good work is what has kept us going all these years.",
-    familyLabel: "The family",
-    familyTitle: "A family office, on Leros for more than 30 years.",
+      "The office is in Lakki and belongs to Dionysis Gantzias, a civil engineer who graduated from the Aristotle University of Thessaloniki. He has worked on Leros since 1995, mostly on building projects. He is also a public works contractor, an energy inspector and a property valuer. In recent years the office has also taken on architectural design. Being reliable and doing good work is what has kept us going all these years.",
     familyBody:
       "The office has passed from one generation of the family to the next. These are the people who work here now.",
     familyYears: "30+ years of experience",
     team: [
       { name: "Dionysis Gantzias", role: "Civil Engineer, AUTh" },
-      { name: "Spyros Gantzias", role: "Civil Engineer" },
-      { name: "Giorgos Nikiforos", role: "" },
-      { name: "Giannis Ilias", role: "" },
-      { name: "Christos Gkamplias", role: "" },
+      { name: "Spyros Gantzias", role: "Architect & Civil Engineer" },
+      { name: "Giorgos Nikiforos", role: "Urban planner" },
+      { name: "Giannis Ilias", role: "Designer" },
+      { name: "Christos Gkamplias", role: "Designer" },
     ],
     servicesLabel: "What we do",
     servicesTitle: "What we take on.",
@@ -235,12 +247,12 @@ const copy = {
     openMap: "Open in Google Maps",
   },
   el: {
-    nav: ["Έργα", "Γραφείο", "Οικογένεια", "Υπηρεσίες", "Επικοινωνία"],
+    nav: ["Σχετικά", "Έργα", "Γραφείο", "Υπηρεσίες", "Λέρος", "Επικοινωνία"],
     eyebrow: "Katoikia · Λέρος",
     hero: "Μηχανική και αρχιτεκτονική στη Λέρο.",
     scroll: "Σχετικά με εμάς",
     intro:
-      "Οικογενειακό γραφείο πολιτικής μηχανικής και αρχιτεκτονικής στο Λακκί της Λέρου, από το 1995.",
+      "Οικογενειακό γραφείο πολιτικού μηχανικού στο Λακκί της Λέρου από το 1995, που σήμερα αναλαμβάνει και αρχιτεκτονικές μελέτες.",
     projects: "Έργα μας",
     projectNames: ["Κατοικία στα Τεμένια", "Κατοικία στα Άλιντα", "Τρισδιάστατες μελέτες"],
     projectTypes: ["Διώροφη · 144 τ.μ.", "Διώροφη", "Πριν από την κατασκευή"],
@@ -252,24 +264,23 @@ const copy = {
       "Κατοικιά λένε στη Λέρο το μικρό παραδοσιακό σπίτι. Έχει χοντρούς ασβεστωμένους τοίχους και συνήθως ένα καμαρωτό δωμάτιο, που μεγάλωνε λίγο με κάθε γενιά. Δίπλα έχει αυλή για σκιά και νερό. Τα ανοίγματα μπαίνουν εκεί που πιάνουν τον αέρα, όχι τη θέα. Από αυτό το σπίτι πήρε το όνομά του το γραφείο.",
     figures: [
       { label: "Από το", value: "1995" },
+      { label: "Έργα", value: "X" },
+      { label: "Σταθεροί πελάτες", value: "X" },
       { label: "Νησιά", value: "3" },
-      { label: "Τομείς εργασιών", value: "7" },
     ],
     officeLabel: "Το γραφείο",
     officeTitle: "Το γραφείο μας στο Λακκί.",
     officeBody:
-      "Το γραφείο μας βρίσκεται στο Λακκί και ανήκει στον Διονύση Γαντζία, διπλωματούχο πολιτικό μηχανικό του Α.Π.Θ. Δραστηριοποιείται στη Λέρο από το 1995, με κύρια ενασχόληση τα οικοδομικά έργα. Το γραφείο αναλαμβάνει τόσο τη στατική όσο και την αρχιτεκτονική μελέτη. Είναι επίσης εργολήπτης δημοσίων έργων, ενεργειακός επιθεωρητής και εκτιμητής ακινήτων. Η συνέπεια και η ποιότητα της δουλειάς μας είναι αυτά που μας ανέδειξαν όλα τα χρόνια.",
-    familyLabel: "Η οικογένεια",
-    familyTitle: "Οικογενειακό γραφείο, στη Λέρο εδώ και πάνω από 30 χρόνια.",
+      "Το γραφείο μας βρίσκεται στο Λακκί και ανήκει στον Διονύση Γαντζία, διπλωματούχο πολιτικό μηχανικό του Α.Π.Θ. Δραστηριοποιείται στη Λέρο από το 1995, με κύρια ενασχόληση τα οικοδομικά έργα. Είναι επίσης εργολήπτης δημοσίων έργων, ενεργειακός επιθεωρητής και εκτιμητής ακινήτων. Τα τελευταία χρόνια το γραφείο αναλαμβάνει και αρχιτεκτονικές μελέτες. Η συνέπεια και η ποιότητα της δουλειάς μας είναι αυτά που μας ανέδειξαν όλα τα χρόνια.",
     familyBody:
       "Το γραφείο πέρασε από τη μια γενιά της οικογένειας στην επόμενη. Αυτοί είναι οι άνθρωποι που δουλεύουν εδώ σήμερα.",
     familyYears: "30+ χρόνια εμπειρίας",
     team: [
       { name: "Διονύσης Γαντζίας", role: "Πολιτικός Μηχανικός Α.Π.Θ." },
-      { name: "Σπύρος Γαντζίας", role: "Πολιτικός Μηχανικός" },
-      { name: "Γιώργος Νικηφόρος", role: "" },
-      { name: "Γιάννης Ηλίας", role: "" },
-      { name: "Χρήστος Γκαμπλιάς", role: "" },
+      { name: "Σπύρος Γαντζίας", role: "Αρχιτέκτων & Πολιτικός Μηχανικός" },
+      { name: "Γιώργος Νικηφόρος", role: "Πολεοδόμος" },
+      { name: "Γιάννης Ηλίας", role: "Σχεδιασμός" },
+      { name: "Χρήστος Γκαμπλιάς", role: "Σχεδιασμός" },
     ],
     servicesLabel: "Υπηρεσίες",
     servicesTitle: "Τι αναλαμβάνουμε.",
@@ -396,7 +407,7 @@ function Index() {
             <Wordmark className="h-[18px] w-auto md:h-5" strokeWidth={8} />
           </a>
           <nav className="hidden items-center gap-6 md:flex lg:gap-8">
-            {["projects", "office", "family", "services", "contact"].map((id, index) => (
+            {navIds.map((id, index) => (
               <a
                 key={id}
                 href={`#${id}`}
@@ -435,7 +446,7 @@ function Index() {
         </div>
         {menuOpen && (
           <nav className="border-t border-hero-foreground/20 bg-primary px-5 py-6 md:hidden">
-            {["projects", "office", "family", "services", "contact"].map((id, index) => (
+            {navIds.map((id, index) => (
               <a
                 key={id}
                 href={`#${id}`}
@@ -454,13 +465,11 @@ function Index() {
         className="hero-scene relative flex min-h-[96svh] items-end overflow-hidden"
       >
         <img
-          src={stoneHouse}
-          srcSet={`${stoneHouseSmall} 800w, ${stoneHouse} 1600w`}
-          sizes="100vw"
-          alt="Stone house with a blue pergola in Tourkopigado, Leros"
-          width={1600}
-          height={1323}
-          className="hero-image absolute inset-0 h-full w-full object-cover object-[60%_50%]"
+          src={hero}
+          alt="Whitewashed traditional Leros house overlooking the Aegean Sea"
+          width={1920}
+          height={1280}
+          className="hero-image absolute inset-0 h-full w-full object-cover"
         />
         <div className="absolute inset-0 bg-hero-shade" />
         <div className="relative z-10 mx-auto w-full max-w-[1600px] px-5 pb-10 pt-32 md:px-10 md:pb-12">
@@ -488,9 +497,9 @@ function Index() {
             <p className="max-w-4xl font-display text-3xl leading-[1.18] md:text-5xl lg:text-6xl">
               {t.intro}
             </p>
-            <dl className="mt-12 grid grid-cols-3 divide-x divide-border border-y border-border py-8 md:mt-16">
+            <dl className="mt-12 grid grid-cols-2 gap-y-8 border-y border-border py-8 md:mt-16 md:grid-cols-4">
               {t.figures.map((figure, index) => {
-                const Icon = [Building2, MapPin, Ruler][index] ?? Building2;
+                const Icon = [Building2, Hammer, Users, MapPin][index] ?? Building2;
                 return (
                   <div key={figure.label} className="flex flex-col items-center px-2 text-center">
                     <Icon size={22} strokeWidth={1.5} className="text-primary" aria-hidden="true" />
@@ -554,33 +563,20 @@ function Index() {
         </div>
       </section>
 
-      <section id="office" className="bg-primary py-24 text-primary-foreground md:py-40">
-        <div className="mx-auto grid max-w-[1600px] gap-12 px-5 md:grid-cols-12 md:px-10">
-          <p className="text-xs uppercase text-primary-foreground/60 md:col-span-3">
-            {t.officeLabel}
-          </p>
-          <div className="md:col-span-8 md:col-start-5">
-            <h2 className="max-w-[18ch] font-display text-4xl leading-[1.08] md:text-6xl">
-              {t.officeTitle}
-            </h2>
-            <p className="mt-10 max-w-2xl text-base leading-8 text-primary-foreground/70 md:text-lg">
-              {t.officeBody}
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section id="family" className="mx-auto max-w-[1600px] px-5 py-24 md:px-10 md:py-40">
+      <section id="office" className="mx-auto max-w-[1600px] px-5 py-24 md:px-10 md:py-40">
         <div className="grid gap-12 md:grid-cols-12">
           <div className="md:col-span-3">
-            <p className="text-xs uppercase text-muted-foreground">{t.familyLabel}</p>
+            <p className="text-xs uppercase text-muted-foreground">{t.officeLabel}</p>
             <p className="mt-6 font-display text-2xl text-primary md:text-3xl">{t.familyYears}</p>
           </div>
           <div className="md:col-span-8 md:col-start-5">
             <h2 className="max-w-[20ch] font-display text-4xl leading-[1.08] md:text-5xl">
-              {t.familyTitle}
+              {t.officeTitle}
             </h2>
             <p className="mt-8 max-w-2xl text-base leading-8 text-muted-foreground md:text-lg">
+              {t.officeBody}
+            </p>
+            <p className="mt-6 max-w-2xl text-base leading-8 text-muted-foreground md:text-lg">
               {t.familyBody}
             </p>
             <ul className="mt-14 border-t border-border">
@@ -705,7 +701,7 @@ function Index() {
         />
         <div className="absolute inset-0 bg-hero-shade" />
         <div className="relative z-10 mx-auto flex min-h-[80svh] max-w-[1600px] flex-col justify-between px-5 py-16 text-hero-foreground md:px-10 md:py-20">
-          <p className="text-xs uppercase text-hero-foreground/70">{t.nav[4]}</p>
+          <p className="text-xs uppercase text-hero-foreground/70">{t.nav[5]}</p>
           <div>
             <h2 className="max-w-[16ch] font-display text-4xl leading-[1.02] md:text-7xl">
               {t.closing}
