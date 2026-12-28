@@ -33,6 +33,11 @@ import designHillside from "../assets/design-hillside.webp";
 import designPoolSmall from "../assets/design-pool-800.webp";
 import designPool from "../assets/design-pool.webp";
 import hero from "../assets/katoikia-hero.jpg";
+import ateBuilding from "../assets/building-ate-800.webp";
+import designBlueFront from "../assets/design-blue-front-800.webp";
+import designBlueSide from "../assets/design-blue-side-800.webp";
+import designPoolHouse from "../assets/design-pool-house-800.webp";
+import stoneGarden from "../assets/house-stone-garden-800.webp";
 import alindaSmall from "../assets/house-alinda-800.webp";
 import alinda from "../assets/house-alinda.webp";
 import blueShuttersSmall from "../assets/house-blue-shutters-800.webp";
@@ -61,10 +66,26 @@ const designs: Photo[] = [
   { src: designHillside, small: designHillsideSmall },
   { src: designFacade, small: designFacadeSmall },
 ];
+const stoneGardenPhoto = { src: stoneGarden, small: stoneGarden };
+const ateBuildingPhoto = { src: ateBuilding, small: ateBuilding };
+const builtWork: Photo[] = [
+  temeniaPhoto,
+  alindaPhoto,
+  stoneGardenPhoto,
+  stoneHousePhoto,
+  pergolaPhoto,
+  blueShuttersPhoto,
+  ateBuildingPhoto,
+];
 const galleries: Photo[][] = [
-  [temeniaPhoto, pergolaPhoto, blueShuttersPhoto, alindaPhoto, stoneHousePhoto],
-  [alindaPhoto, blueShuttersPhoto, pergolaPhoto, temeniaPhoto, stoneHousePhoto],
-  designs,
+  builtWork,
+  [alindaPhoto, ...builtWork.filter((photo) => photo !== alindaPhoto)],
+  [
+    ...designs,
+    { src: designBlueFront, small: designBlueFront },
+    { src: designBlueSide, small: designBlueSide },
+    { src: designPoolHouse, small: designPoolHouse },
+  ],
 ];
 
 // Collage tiles: rectangles of varying size, arranged over a 6-column grid.
@@ -124,6 +145,7 @@ const copy = {
     projectNames: ["House in Temenia", "House in Alinda", "3D designs"],
     projectTypes: ["Two storeys · 144 m²", "Two storeys", "Before construction"],
     viewGallery: "More photos",
+    galleryTitles: ["Houses we have built", "Houses we have built", "3D designs"],
     galleryHint: "Tap a photo to see it larger.",
     meaningTitle: "What is a katoikia?",
     meaningBody:
@@ -252,6 +274,11 @@ const copy = {
     projectNames: ["Κατοικία στα Τεμένια", "Κατοικία στα Άλιντα", "Τρισδιάστατες μελέτες"],
     projectTypes: ["Διώροφη · 144 τ.μ.", "Διώροφη", "Πριν από την κατασκευή"],
     viewGallery: "Περισσότερες φωτογραφίες",
+    galleryTitles: [
+      "Σπίτια που έχουμε χτίσει",
+      "Σπίτια που έχουμε χτίσει",
+      "Τρισδιάστατες μελέτες",
+    ],
     galleryHint: "Πατήστε μια φωτογραφία για να τη δείτε μεγαλύτερη.",
     meaningTitle: "Τι είναι η κατοικιά;",
     meaningBody:
@@ -758,10 +785,10 @@ function Index() {
       >
         <DialogContent className="max-h-[92vh] max-w-[95vw] overflow-y-auto border-border bg-background p-6 md:max-w-6xl md:p-10">
           <DialogTitle className="font-display text-2xl md:text-3xl">
-            {openProject !== null ? t.projectNames[openProject] : ""}
+            {openProject !== null ? t.galleryTitles[openProject] : ""}
           </DialogTitle>
           <DialogDescription className="text-xs uppercase text-muted-foreground">
-            {openProject !== null ? `${t.projectTypes[openProject]} · ${t.galleryHint}` : ""}
+            {t.galleryHint}
           </DialogDescription>
           {openProject !== null && (
             <div className="mt-4 grid auto-rows-[110px] grid-cols-6 gap-3 md:auto-rows-[150px] md:gap-4">
@@ -774,7 +801,7 @@ function Index() {
                 >
                   <img
                     src={photo.small}
-                    alt={`${t.projectNames[openProject]} (${index + 1})`}
+                    alt={`${t.galleryTitles[openProject]} (${index + 1})`}
                     width={1600}
                     height={1200}
                     loading="lazy"
@@ -796,13 +823,13 @@ function Index() {
       <Dialog open={zoomed !== null} onOpenChange={(open) => !open && setZoomed(null)}>
         <DialogContent className="max-w-[96vw] border-none bg-background/95 p-2 md:max-w-6xl md:p-4">
           <DialogTitle className="sr-only">
-            {openProject !== null ? t.projectNames[openProject] : ""}
+            {openProject !== null ? t.galleryTitles[openProject] : ""}
           </DialogTitle>
           <DialogDescription className="sr-only">{t.galleryHint}</DialogDescription>
           {zoomed && (
             <img
               src={zoomed}
-              alt={openProject !== null ? t.projectNames[openProject] : ""}
+              alt={openProject !== null ? t.galleryTitles[openProject] : ""}
               className="max-h-[86vh] w-full object-contain"
             />
           )}
