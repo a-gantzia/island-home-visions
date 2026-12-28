@@ -48,6 +48,14 @@ import castleViewSmall from "../assets/leros-castle-view-small.webp";
 import castleView from "../assets/leros-castle-view.webp";
 import porchSmall from "../assets/leros-porch-small.webp";
 import porch from "../assets/leros-porch.webp";
+import archesSmall from "../assets/house-arches-800.webp";
+import arches from "../assets/house-arches.webp";
+import bougainvilleaHouseSmall from "../assets/house-bougainvillea-800.webp";
+import bougainvilleaHouse from "../assets/house-bougainvillea.webp";
+import pairSmall from "../assets/houses-pair-800.webp";
+import pair from "../assets/houses-pair.webp";
+import restaurantSmall from "../assets/restaurant-rock-800.webp";
+import restaurant from "../assets/restaurant-rock.webp";
 import alindaSmall from "../assets/house-alinda-800.webp";
 import alinda from "../assets/house-alinda.webp";
 import blueShuttersSmall from "../assets/house-blue-shutters-800.webp";
@@ -78,6 +86,11 @@ const designs: Photo[] = [
 ];
 const stoneGardenPhoto = { src: stoneGarden, small: stoneGarden };
 const ateBuildingPhoto = { src: ateBuilding, small: ateBuilding };
+const archesPhoto = { src: arches, small: archesSmall };
+const pairPhoto = { src: pair, small: pairSmall };
+const restaurantPhoto = { src: restaurant, small: restaurantSmall };
+const bougainvilleaHousePhoto = { src: bougainvilleaHouse, small: bougainvilleaHouseSmall };
+const extraWork = [archesPhoto, pairPhoto, restaurantPhoto, bougainvilleaHousePhoto];
 const builtWork: Photo[] = [
   temeniaPhoto,
   alindaPhoto,
@@ -86,7 +99,9 @@ const builtWork: Photo[] = [
   pergolaPhoto,
   blueShuttersPhoto,
   ateBuildingPhoto,
+  ...extraWork,
 ];
+const startWith = (first: Photo) => [first, ...builtWork.filter((photo) => photo !== first)];
 const galleries: Photo[][] = [
   builtWork,
   [alindaPhoto, ...builtWork.filter((photo) => photo !== alindaPhoto)],
@@ -107,6 +122,7 @@ const galleries: Photo[][] = [
     { src: katoikiaVine, small: katoikiaVineSmall },
     { src: katoikiaBougainvillea, small: katoikiaBougainvilleaSmall },
   ],
+  ...extraWork.map(startWith),
 ];
 
 // Collage tiles: rectangles of varying size, arranged over a 6-column grid.
@@ -162,8 +178,24 @@ const copy = {
     scroll: "About us",
     intro: "Two generations, working on homes, businesses and public buildings since 1995.",
     projects: "Our work",
-    projectNames: ["House in Temenia", "House in Alinda", "3D designs"],
-    projectTypes: ["Two storeys · 144 m²", "Two storeys", "Before construction"],
+    projectNames: [
+      "House in Temenia",
+      "House in Alinda",
+      "3D designs",
+      "House with arches",
+      "Two neighbouring houses",
+      "Restaurant under the rock",
+      "House with bougainvillea",
+    ],
+    projectTypes: [
+      "Two storeys · 144 m²",
+      "Two storeys",
+      "Before construction",
+      "Three levels",
+      "Two storeys each",
+      "Business premises",
+      "Two storeys",
+    ],
     viewGallery: "More photos",
     galleryTitles: [
       "Houses we have built",
@@ -171,6 +203,10 @@ const copy = {
       "3D designs",
       "Leros",
       "Katoikies on Leros",
+      "Houses we have built",
+      "Houses we have built",
+      "Houses we have built",
+      "Houses we have built",
     ],
     galleryHint: "Tap a photo to see it larger.",
     meaningTitle: "What is a katoikia?",
@@ -295,8 +331,24 @@ const copy = {
     intro:
       "Δύο γενιές που δουλεύουν σε κατοικίες, επαγγελματικούς χώρους και δημόσια κτίρια από το 1995.",
     projects: "Έργα μας",
-    projectNames: ["Κατοικία στα Τεμένια", "Κατοικία στα Άλιντα", "Τρισδιάστατες μελέτες"],
-    projectTypes: ["Διώροφη · 144 τ.μ.", "Διώροφη", "Πριν από την κατασκευή"],
+    projectNames: [
+      "Κατοικία στα Τεμένια",
+      "Κατοικία στα Άλιντα",
+      "Τρισδιάστατες μελέτες",
+      "Κατοικία με καμάρες",
+      "Δύο γειτονικές κατοικίες",
+      "Εστιατόριο κάτω από τον βράχο",
+      "Κατοικία με βουκαμβίλια",
+    ],
+    projectTypes: [
+      "Διώροφη · 144 τ.μ.",
+      "Διώροφη",
+      "Πριν από την κατασκευή",
+      "Τρία επίπεδα",
+      "Διώροφες",
+      "Επαγγελματικός χώρος",
+      "Διώροφη",
+    ],
     viewGallery: "Περισσότερες φωτογραφίες",
     galleryTitles: [
       "Σπίτια που έχουμε χτίσει",
@@ -304,6 +356,10 @@ const copy = {
       "Τρισδιάστατες μελέτες",
       "Λέρος",
       "Κατοικιές της Λέρου",
+      "Σπίτια που έχουμε χτίσει",
+      "Σπίτια που έχουμε χτίσει",
+      "Σπίτια που έχουμε χτίσει",
+      "Σπίτια που έχουμε χτίσει",
     ],
     galleryHint: "Πατήστε μια φωτογραφία για να τη δείτε μεγαλύτερη.",
     meaningTitle: "Τι είναι η κατοικιά;",
@@ -601,6 +657,24 @@ function Index() {
             height={900}
             landscape
           />
+          <div className="grid gap-6 sm:grid-cols-2 md:col-span-12 md:pt-24">
+            {extraWork.map((photo, index) => (
+              <Project
+                key={photo.src}
+                image={photo.src}
+                small={photo.small}
+                alt={t.projectNames[index + 3] ?? ""}
+                title={t.projectNames[index + 3] ?? ""}
+                meta={t.projectTypes[index + 3] ?? ""}
+                cta={t.viewGallery}
+                onOpen={() => setOpenProject(index + 5)}
+                className=""
+                width={1600}
+                height={1200}
+                landscape
+              />
+            ))}
+          </div>
         </div>
       </section>
 
