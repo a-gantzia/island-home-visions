@@ -160,8 +160,7 @@ const copy = {
     eyebrow: "Katoikia · Leros, Greece",
     hero: "Engineering and architecture on Leros.",
     scroll: "About us",
-    intro:
-      "Two generations of engineers and architects, working on homes, businesses and public buildings since 1995.",
+    intro: "Two generations, working on homes, businesses and public buildings since 1995.",
     projects: "Our work",
     projectNames: ["House in Temenia", "House in Alinda", "3D designs"],
     projectTypes: ["Two storeys · 144 m²", "Two storeys", "Before construction"],
@@ -294,7 +293,7 @@ const copy = {
     hero: "Μηχανική και αρχιτεκτονική στη Λέρο.",
     scroll: "Σχετικά με εμάς",
     intro:
-      "Δύο γενιές μηχανικών και αρχιτεκτόνων, σε κατοικίες, επαγγελματικούς χώρους και δημόσια κτίρια από το 1995.",
+      "Δύο γενιές που δουλεύουν σε κατοικίες, επαγγελματικούς χώρους και δημόσια κτίρια από το 1995.",
     projects: "Έργα μας",
     projectNames: ["Κατοικία στα Τεμένια", "Κατοικία στα Άλιντα", "Τρισδιάστατες μελέτες"],
     projectTypes: ["Διώροφη · 144 τ.μ.", "Διώροφη", "Πριν από την κατασκευή"],
