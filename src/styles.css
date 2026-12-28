@@ -1,6 +1,14 @@
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
+@import "@fontsource/didact-gothic/latin-400.css";
+@import "@fontsource/didact-gothic/greek-400.css";
+@import "@fontsource/manrope/latin-400.css";
+@import "@fontsource/manrope/latin-500.css";
+@import "@fontsource/manrope/latin-600.css";
+@import "@fontsource/manrope/greek-400.css";
+@import "@fontsource/manrope/greek-500.css";
+@import "@fontsource/manrope/greek-600.css";
 
 @custom-variant dark (&:is(.dark *));
 
