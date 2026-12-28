@@ -171,6 +171,13 @@ export const Route = createFileRoute("/")({
 
 type Language = "el" | "en";
 
+// Greek words lose their accent marks when written in capitals.
+const caps = (text: string) =>
+  text
+    .normalize("NFD")
+    .replace(/\u0301/g, "")
+    .normalize("NFC");
+
 const copy = {
   en: {
     nav: ["About", "Work", "Office", "Services", "Leros", "Contact"],
@@ -192,7 +199,7 @@ const copy = {
       "Houses we have built",
       "3D designs",
       "Leros",
-      "Katoikies on Leros",
+      "Katoikies of Leros",
       "Houses we have built",
       "Houses we have built",
       "Houses we have built",
@@ -200,7 +207,7 @@ const copy = {
     galleryHint: "Tap a photo to see it larger.",
     meaningTitle: "What is a katoikia?",
     meaningBody:
-      "Katoikia (κατοικιά) is what people on Leros call the small traditional house. It has thick whitewashed walls and usually one vaulted room, which grew a little with each generation. Next to it is a courtyard for shade and water. The openings go where they catch the wind, not the view. The office is named after it.",
+      "On Leros, a katoikia (κατοικιά) is the small traditional house: thick whitewashed walls, usually a single vaulted room, and a courtyard beside it for shade and water. Each generation added a little to it. Its windows were placed to catch the breeze, not the view. Our office takes its name from it.",
     figures: [
       { label: "Years", value: "30+" },
       { label: "Projects", value: "1,000+" },
@@ -209,10 +216,9 @@ const copy = {
     ],
     officeTitle: "Our office in Lakki.",
     officeBody:
-      "The office is in Lakki and belongs to Dionysis Gantzias, a civil engineer who graduated from the Aristotle University of Thessaloniki. He has worked on Leros since 1995, mostly on building projects. He is also a public works contractor, an energy inspector and a property valuer. In recent years the office has also taken on architectural design. Being reliable and doing good work is what has kept us going all these years.",
-    familyBody:
-      "The office has passed from one generation of the family to the next. These are the people who work here now.",
-    familyYears: "30+ years of experience",
+      "The office belongs to Dionysis Gantzias, a civil engineer and graduate of the Aristotle University of Thessaloniki. He has worked on Leros since 1995, mainly on building projects, and is also a public works contractor, an energy inspector and a property valuer. In recent years the office has added architectural design. Reliable, careful work is what has kept clients coming back all these years.",
+    familyBody: "Today two generations of the family work here, together with our team.",
+    familyYears: "A family office",
     team: [
       { name: "Dionysis Gantzias", role: "Civil Engineer, AUTh" },
       { name: "Spyros Gantzias", role: "Architect & Civil Engineer" },
@@ -220,58 +226,58 @@ const copy = {
       { name: "Giannis Ilias", role: "Designer" },
       { name: "Christos Gkamplias", role: "Designer" },
     ],
-    servicesTitle: "What we take on.",
+    servicesTitle: "What we do.",
     servicesIntro:
-      "Every building has to fit its plot, and most plots on the island slope. A wrong design can end up ugly or far more expensive than it should be.",
+      "Every building has to suit its plot, and most plots on Leros are on a slope. Get the design wrong, and the result can be ugly or cost far more than it should.",
     services: [
       {
         title: "Design, supervision & construction",
-        body: "We design, supervise and build houses, shops and larger building groups. Before work starts, we show you the building in a 3D photorealistic image.",
+        body: "We design, supervise and build houses, shops and larger developments. Before construction starts, you see the building in photorealistic 3D.",
         items: [
           "Architectural design and interior layout",
-          "Energy design: orientation, the position of openings and the choice of materials",
+          "Energy design: orientation, window placement and choice of materials",
           "Structural design under the Greek seismic code",
-          "The permit file, handled until the building permit is issued",
+          "The full permit application, through to the building permit",
           "Supervision of all the work on site",
-          "Construction by contract, for the whole building or in stages, with a written agreement on size, materials and budget",
-          "Operating licences for shops, cafés and restaurants, with the fire safety certificate",
+          "Construction of the whole building or in stages, under a written agreement on size, materials and budget",
+          "Operating licences for shops, cafés and restaurants, including fire safety certificates",
         ],
       },
       {
         title: "Renovations, restorations & outdoor spaces",
-        body: "Restoration of old buildings, renovations and extensions of existing homes, and the work around the house: retaining walls, paths, parking and courtyards.",
+        body: "We restore old buildings, renovate and extend homes, and take care of the work around the house: retaining walls, paths, parking and courtyards.",
         items: [
           "Restoration of old and traditional stone houses",
           "Renovations and extensions of existing homes",
           "New interior layouts",
-          "Revisions of building permits",
+          "Building permit revisions",
           "Earthworks and retaining walls in stone or concrete",
-          "Paths, parking, pergolas, kiosks and garden courtyards",
+          "Paths, parking, pergolas, gazebos and gardens",
         ],
       },
       {
         title: "Legalisations & engineer's certificates",
-        body: "An engineer's certificate is needed for every property transfer. We issue them, and have already legalised a large number of buildings with unauthorised parts on Leros.",
+        body: "Every property sale or transfer needs an engineer's certificate, and we issue them. We have also legalised many buildings on Leros with unauthorised additions.",
         items: [
           "Engineer's certificates for sales and transfers",
-          "Legalisation files for unauthorised constructions (τακτοποίηση αυθαιρέτων)",
+          "Legalising unauthorised construction (τακτοποίηση αυθαιρέτων)",
           "Electronic building ID (ηλεκτρονική ταυτότητα κτιρίου)",
         ],
       },
       {
         title: "Energy certificates",
-        body: "We issue the energy performance certificates needed to sell or rent, with recommendations for upgrading the building and the cost of each job. We have inspected buildings on Leros, Lipsi and Patmos.",
+        body: "We issue the energy performance certificates needed to sell or rent a property, with suggested upgrades and what each one costs. We have inspected buildings on Leros, Lipsi and Patmos.",
         items: [
           "Energy inspection and certificate for a sale or rental",
           "Advice on improvements: roof insulation, new windows, wall insulation, solar water heaters, heat pumps and photovoltaics",
-          "Documents usually needed: floor plans, topographic plan, building permit or legalisation, boiler service sheet",
+          "What you will usually need: floor plans, a topographic plan, the building permit or legalisation, and the boiler service record",
         ],
       },
       {
         title: "Structural checks & surveys",
         body: "We check whether existing buildings are structurally sound and carry out topographic surveys.",
         items: [
-          "Structural adequacy checks of existing buildings",
+          "Structural checks of existing buildings",
           "Studies for adding a floor or an extension",
           "Topographic surveys and plot boundaries",
           "Measured drawings of existing buildings",
@@ -280,16 +286,16 @@ const copy = {
       },
       {
         title: "Valuations & costings",
-        body: "Valuations of houses, plots, business premises and hotels at current market prices. With a detailed budget and measurements, you know the final cost of a project from the start.",
+        body: "We value houses, plots, business premises and hotels at current market prices. With a detailed budget and quantity survey, you know what a project will cost before it starts.",
         items: [
-          "Valuations for information, court cases and investment decisions",
-          "Detailed budgets and quantity measurements, before or after construction",
-          "Technical advice on special cases and expert reports",
+          "Valuations for your own information, court cases or investment decisions",
+          "Detailed budgets and quantity surveys, before or after construction",
+          "Technical advice on special cases, and expert reports",
         ],
       },
       {
         title: "Property sales",
-        body: "The office also handles the sale of houses and plots on Leros. We check the title deeds and, if you want, get a buildability certificate from the Leros building office.",
+        body: "We also handle the sale of houses and plots on Leros. We check the title deeds and, if you wish, obtain a buildability certificate from the Leros planning office.",
         items: [
           "Houses by the sea or elsewhere on the island",
           "Plots by the sea or elsewhere on the island",
@@ -299,11 +305,11 @@ const copy = {
     ],
     partnersTitle: "One point of contact",
     partnersBody:
-      "We work with local lawyers and notaries on the legal side, and on site with the best crews on the island. We buy materials mainly from local suppliers, to support the island's economy, unless you want them from elsewhere. You only need to deal with us.",
+      "For the legal side we work with local lawyers and notaries, and on site with the best crews on the island. We buy materials mostly from local suppliers to support the island's economy, unless you prefer something from elsewhere. You deal with us alone.",
     lerosTitle: "Our island.",
     lerosBody:
-      "We have lived and worked on Leros since 1995. We love its quiet and the sea, which you can see from almost anywhere on the island. Every job we do stays here, next to our own homes, so we build each one as if it were our own.",
-    closing: "Whatever your case, ask us.",
+      "We have lived and worked on Leros since 1995. We love its quiet, and the sea you can see from almost anywhere on the island. Everything we build stays here, next to our own homes, so we build it as if it were ours.",
+    closing: "Whatever you need, ask us.",
     contact: "Send us an email",
     location: "Lakki, Leros, Dodecanese, Greece",
     emailLabel: "Email",
@@ -315,16 +321,16 @@ const copy = {
   el: {
     nav: ["Σχετικά", "Έργα", "Γραφείο", "Υπηρεσίες", "Λέρος", "Επικοινωνία"],
     eyebrow: "Katoikia · Λέρος",
-    hero: "Μηχανική και αρχιτεκτονική στη Λέρο.",
+    hero: "Πολιτική μηχανική και αρχιτεκτονική στη Λέρο.",
     scroll: "Σχετικά με εμάς",
     intro:
       "Δύο γενιές που δουλεύουν σε κατοικίες, επαγγελματικούς χώρους και δημόσια κτίρια από το 1995.",
-    projects: "Έργα μας",
+    projects: "Τα έργα μας",
     projectNames: [
       "Διώροφη κατοικία",
       "Οικογενειακή κατοικία",
       "Πέτρινη κατοικία",
-      "Κατοικία στην πλαγιά",
+      "Κατοικία σε πλαγιά",
       "Δύο κατοικίες",
       "Τρισδιάστατες μελέτες",
     ],
@@ -341,7 +347,7 @@ const copy = {
     galleryHint: "Πατήστε μια φωτογραφία για να τη δείτε μεγαλύτερη.",
     meaningTitle: "Τι είναι η κατοικιά;",
     meaningBody:
-      "Κατοικιά λένε στη Λέρο το μικρό παραδοσιακό σπίτι. Έχει χοντρούς ασβεστωμένους τοίχους και συνήθως ένα καμαρωτό δωμάτιο, που μεγάλωνε λίγο με κάθε γενιά. Δίπλα έχει αυλή για σκιά και νερό. Τα ανοίγματα μπαίνουν εκεί που πιάνουν τον αέρα, όχι τη θέα. Από αυτό το σπίτι πήρε το όνομά του το γραφείο.",
+      "Κατοικιά λένε στη Λέρο το μικρό παραδοσιακό σπίτι: χοντροί ασβεστωμένοι τοίχοι, συνήθως ένα καμαρωτό δωμάτιο και δίπλα μια αυλή για σκιά και νερό. Κάθε γενιά το μεγάλωνε λίγο. Τα παράθυρα έμπαιναν εκεί που έπιαναν τον αέρα, όχι τη θέα. Από αυτό πήρε το όνομά του το γραφείο μας.",
     figures: [
       { label: "Χρόνια", value: "30+" },
       { label: "Έργα", value: "1.000+" },
@@ -350,10 +356,9 @@ const copy = {
     ],
     officeTitle: "Το γραφείο μας στο Λακκί.",
     officeBody:
-      "Το γραφείο μας βρίσκεται στο Λακκί και ανήκει στον Διονύση Γαντζία, διπλωματούχο πολιτικό μηχανικό του Α.Π.Θ. Δραστηριοποιείται στη Λέρο από το 1995, με κύρια ενασχόληση τα οικοδομικά έργα. Είναι επίσης εργολήπτης δημοσίων έργων, ενεργειακός επιθεωρητής και εκτιμητής ακινήτων. Τα τελευταία χρόνια το γραφείο αναλαμβάνει και αρχιτεκτονικές μελέτες. Η συνέπεια και η ποιότητα της δουλειάς μας είναι αυτά που μας ανέδειξαν όλα τα χρόνια.",
-    familyBody:
-      "Το γραφείο πέρασε από τη μια γενιά της οικογένειας στην επόμενη. Αυτοί είναι οι άνθρωποι που δουλεύουν εδώ σήμερα.",
-    familyYears: "30+ χρόνια εμπειρίας",
+      "Το γραφείο ανήκει στον Διονύση Γαντζία, διπλωματούχο πολιτικό μηχανικό του Α.Π.Θ. Δραστηριοποιείται στη Λέρο από το 1995, κυρίως σε οικοδομικά έργα, και είναι επίσης εργολήπτης δημοσίων έργων, ενεργειακός επιθεωρητής και εκτιμητής ακινήτων. Τα τελευταία χρόνια το γραφείο αναλαμβάνει και αρχιτεκτονικές μελέτες. Η συνέπεια και η ποιότητα της δουλειάς μας είναι αυτά που μας ανέδειξαν όλα αυτά τα χρόνια.",
+    familyBody: "Σήμερα στο γραφείο δουλεύουν δύο γενιές της οικογένειας, μαζί με την ομάδα μας.",
+    familyYears: "Οικογενειακό γραφείο",
     team: [
       { name: "Διονύσης Γαντζίας", role: "Πολιτικός Μηχανικός Α.Π.Θ." },
       { name: "Σπύρος Γαντζίας", role: "Αρχιτέκτων & Πολιτικός Μηχανικός" },
@@ -363,36 +368,36 @@ const copy = {
     ],
     servicesTitle: "Τι αναλαμβάνουμε.",
     servicesIntro:
-      "Θυμηθείτε ότι κάθε οικοδομή πρέπει να προσαρμόζεται στο οικόπεδό της, και τα περισσότερα οικόπεδα στο νησί μας είναι επικλινή. Ένας λάθος σχεδιασμός μπορεί να οδηγήσει σε αντιαισθητικές ή ασύμφορες λύσεις.",
+      "Κάθε οικοδομή πρέπει να προσαρμόζεται στο οικόπεδό της, και τα περισσότερα οικόπεδα στο νησί μας είναι επικλινή. Ένας λάθος σχεδιασμός μπορεί να οδηγήσει σε αντιαισθητικές ή ασύμφορες λύσεις.",
     services: [
       {
         title: "Μελέτη, επίβλεψη & κατασκευή",
         body: "Αναλαμβάνουμε τη μελέτη, την επίβλεψη και την κατασκευή κατοικιών, καταστημάτων και κτιριακών συγκροτημάτων. Πριν ξεκινήσει η κατασκευή, σας παρουσιάζουμε την οικοδομή σε τρισδιάστατη φωτορεαλιστική απεικόνιση.",
         items: [
-          "Αρχιτεκτονική μορφή και διαρρύθμιση των εσωτερικών χώρων",
+          "Αρχιτεκτονική μελέτη και διαρρύθμιση των εσωτερικών χώρων",
           "Ενεργειακός σχεδιασμός: προσανατολισμός, θέση των ανοιγμάτων, επιλογή υλικών",
           "Στατική μελέτη σύμφωνα με τον Αντισεισμικό Κανονισμό",
           "Σύνταξη φακέλου και διεκπεραίωση μέχρι την έκδοση της άδειας δόμησης",
           "Επίβλεψη όλων των εργασιών",
-          "Κατασκευή εργολαβικά, ολόκληρη ή τμηματικά, με ιδιωτικό συμφωνητικό για επιφάνεια, υλικά και προϋπολογισμό",
+          "Εργολαβική κατασκευή, ολόκληρη ή τμηματικά, με ιδιωτικό συμφωνητικό για επιφάνεια, υλικά και προϋπολογισμό",
           "Άδειες λειτουργίας καταστημάτων και χώρων συνάθροισης κοινού, με πιστοποιητικό πυρασφάλειας",
         ],
       },
       {
         title: "Ανακαινίσεις, αναπαλαιώσεις & εξωτερικοί χώροι",
-        body: "Αναπαλαιώσεις παλιών κτιρίων, ανακαινίσεις και επεκτάσεις υπαρχόντων κατοικιών, και οι εργασίες γύρω από το σπίτι: τοίχοι αντιστήριξης, διάδρομοι, πάρκινγκ, αυλές.",
+        body: "Αναλαμβάνουμε αναπαλαιώσεις παλιών κτιρίων, ανακαινίσεις και επεκτάσεις κατοικιών, αλλά και τις εργασίες γύρω από το σπίτι: τοίχους αντιστήριξης, διαδρόμους, χώρους στάθμευσης και αυλές.",
         items: [
           "Αναπαλαιώσεις παλιών και παραδοσιακών πέτρινων σπιτιών",
           "Ανακαινίσεις και επεκτάσεις κατοικιών",
           "Διαρρυθμίσεις εσωτερικών χώρων",
           "Αναθεωρήσεις οικοδομικών αδειών",
           "Χωματουργικά και τοίχοι αντιστήριξης, πέτρινοι ή από μπετόν",
-          "Διάδρομοι, πάρκινγκ, πέργκολες, κιόσκια και διαμόρφωση αυλών",
+          "Διάδρομοι, χώροι στάθμευσης, πέργκολες, κιόσκια και διαμόρφωση αυλών",
         ],
       },
       {
         title: "Τακτοποιήσεις αυθαιρέτων & βεβαιώσεις μηχανικού",
-        body: "Η βεβαίωση μηχανικού είναι απαραίτητη σε κάθε μεταβίβαση ακινήτου. Τις εκδίδουμε, και έχουμε ήδη τακτοποιήσει μεγάλο αριθμό οικοδομών με αυθαίρετα τμήματα στη Λέρο.",
+        body: "Κάθε μεταβίβαση ακινήτου χρειάζεται βεβαίωση μηχανικού, την οποία εκδίδουμε. Έχουμε επίσης τακτοποιήσει πολλές οικοδομές με αυθαίρετα τμήματα στη Λέρο.",
         items: [
           "Βεβαιώσεις μηχανικού για μεταβιβάσεις",
           "Φάκελοι τακτοποίησης αυθαιρέτων",
@@ -421,7 +426,7 @@ const copy = {
       },
       {
         title: "Εκτιμήσεις & κοστολογήσεις",
-        body: "Εκτιμήσεις κατοικιών, οικοπέδων, επαγγελματικών χώρων και ξενοδοχείων, με βάση τις τρέχουσες αγοραίες αξίες. Με την επιμέτρηση και τον αναλυτικό προϋπολογισμό ξέρετε από την αρχή το τελικό κόστος του έργου.",
+        body: "Εκτιμούμε κατοικίες, οικόπεδα, επαγγελματικούς χώρους και ξενοδοχεία με βάση τις τρέχουσες αγοραίες αξίες. Με αναλυτικό προϋπολογισμό και επιμέτρηση, ξέρετε από την αρχή το τελικό κόστος του έργου.",
         items: [
           "Εκτιμήσεις για ενημέρωση, δικαστικές διαφορές και επενδύσεις",
           "Προϋπολογισμοί και επιμετρήσεις, πριν ή μετά την κατασκευή",
@@ -430,7 +435,7 @@ const copy = {
       },
       {
         title: "Αγοραπωλησίες ακινήτων",
-        body: "Το γραφείο μας δραστηριοποιείται και στις αγοραπωλησίες κατοικιών και οικοπέδων στη Λέρο. Ελέγχουμε τους τίτλους ιδιοκτησίας και, αν θέλετε, φροντίζουμε για τη βεβαίωση οικοδομησιμότητας από την Υπηρεσία Δόμησης.",
+        body: "Αναλαμβάνουμε επίσης αγοραπωλησίες κατοικιών και οικοπέδων στη Λέρο. Ελέγχουμε τους τίτλους ιδιοκτησίας και, αν θέλετε, φροντίζουμε για τη βεβαίωση οικοδομησιμότητας από την Υπηρεσία Δόμησης.",
         items: [
           "Κατοικίες παραθαλάσσιες ή σε άλλες περιοχές του νησιού",
           "Οικόπεδα παραθαλάσσια ή σε άλλες περιοχές του νησιού",
@@ -443,7 +448,7 @@ const copy = {
       "Για τα νομικά συνεργαζόμαστε με τοπικούς δικηγόρους και συμβολαιογράφους, και στο εργοτάξιο με τα καλύτερα συνεργεία του νησιού μας. Τα υλικά τα προμηθευόμαστε κυρίως από την τοπική αγορά, για να στηρίζουμε την οικονομία της Λέρου, εκτός αν προτιμάτε κάτι από αλλού. Εσείς μιλάτε μόνο με εμάς.",
     lerosTitle: "Το νησί μας.",
     lerosBody:
-      "Ζούμε και δουλεύουμε στη Λέρο από το 1995. Αγαπάμε την ησυχία της και τη θάλασσα, που τη βλέπεις σχεδόν από παντού. Κάθε έργο που κάνουμε μένει εδώ, δίπλα στα δικά μας σπίτια, γι' αυτό το φτιάχνουμε σαν να ήταν δικό μας.",
+      "Ζούμε και δουλεύουμε στη Λέρο από το 1995. Αγαπάμε την ησυχία της και τη θάλασσα, που φαίνεται σχεδόν από παντού. Κάθε έργο που κάνουμε μένει εδώ, δίπλα στα δικά μας σπίτια, γι' αυτό το φτιάχνουμε σαν να ήταν δικό μας.",
     closing: "Για κάθε περίπτωση, συμβουλευτείτε μας.",
     contact: "Στείλτε μας email",
     location: "Λακκί, Λέρος, Δωδεκάνησα",
@@ -469,7 +474,7 @@ function Index() {
   };
 
   return (
-    <main className="overflow-clip bg-background text-foreground">
+    <main lang={language} className="overflow-clip bg-background text-foreground">
       <header className="fixed inset-x-0 top-0 z-50 border-b border-hero-foreground/20 bg-hero-overlay backdrop-blur-md">
         <div className="mx-auto flex h-20 max-w-[1600px] items-center justify-between px-5 md:px-10">
           <a
@@ -487,7 +492,7 @@ function Index() {
                 href={`#${id}`}
                 className="text-xs font-medium uppercase text-hero-foreground/80 transition-colors hover:text-hero-foreground"
               >
-                {t.nav[index]}
+                {caps(t.nav[index] ?? "")}
               </a>
             ))}
           </nav>
@@ -527,7 +532,7 @@ function Index() {
                 onClick={() => setMenuOpen(false)}
                 className="block py-3 text-sm uppercase text-primary-foreground"
               >
-                {t.nav[index]}
+                {caps(t.nav[index] ?? "")}
               </a>
             ))}
           </nav>
@@ -551,12 +556,14 @@ function Index() {
             {t.hero}
           </h1>
           <div className="mt-12 flex items-end justify-between gap-6 border-t border-hero-foreground/40 pt-5">
-            <p className="text-xs font-medium uppercase text-hero-foreground/85">{t.eyebrow}</p>
+            <p className="text-xs font-medium uppercase text-hero-foreground/85">
+              {caps(t.eyebrow)}
+            </p>
             <a
               href="#introduction"
               className="flex shrink-0 items-center gap-2 text-xs uppercase text-hero-foreground"
             >
-              <ArrowDown size={16} /> {t.scroll}
+              <ArrowDown size={16} /> {caps(t.scroll)}
             </a>
           </div>
         </div>
@@ -578,7 +585,7 @@ function Index() {
                   <div key={figure.label} className="flex flex-col items-center px-2 text-center">
                     <Icon size={22} strokeWidth={1.5} className="text-primary" aria-hidden="true" />
                     <dt className="mt-3 text-[11px] uppercase text-muted-foreground md:text-xs">
-                      {figure.label}
+                      {caps(figure.label)}
                     </dt>
                     <dd className="mt-1 font-display text-3xl text-primary md:text-5xl">
                       {figure.value}
@@ -632,7 +639,7 @@ function Index() {
                 >
                   <h3 className="font-display text-2xl md:text-3xl">{member.name}</h3>
                   {member.role && (
-                    <p className="text-xs uppercase text-muted-foreground">{member.role}</p>
+                    <p className="text-xs uppercase text-muted-foreground">{caps(member.role)}</p>
                   )}
                 </li>
               ))}
@@ -765,11 +772,11 @@ function Index() {
               href={`mailto:${EMAIL}`}
               className="mt-10 inline-flex items-center gap-3 border-b border-hero-foreground pb-2 text-sm uppercase"
             >
-              {t.contact} <ArrowUpRight size={17} />
+              {caps(t.contact)} <ArrowUpRight size={17} />
             </a>
             <dl className="mt-12 grid max-w-4xl gap-8 text-base sm:grid-cols-3">
               <div>
-                <dt className="text-xs uppercase text-hero-foreground/60">{t.phoneLabel}</dt>
+                <dt className="text-xs uppercase text-hero-foreground/60">{caps(t.phoneLabel)}</dt>
                 {PHONES.map((phone, index) => (
                   <dd key={phone.key} className={index === 0 ? "mt-2" : "mt-3"}>
                     <a
@@ -785,7 +792,7 @@ function Index() {
                 ))}
               </div>
               <div>
-                <dt className="text-xs uppercase text-hero-foreground/60">{t.emailLabel}</dt>
+                <dt className="text-xs uppercase text-hero-foreground/60">{caps(t.emailLabel)}</dt>
                 <dd className="mt-2">
                   <a
                     href={`mailto:${EMAIL}`}
@@ -796,7 +803,7 @@ function Index() {
                 </dd>
               </div>
               <div>
-                <dt className="text-xs uppercase text-hero-foreground/60">{t.findUsLabel}</dt>
+                <dt className="text-xs uppercase text-hero-foreground/60">{caps(t.findUsLabel)}</dt>
                 <dd className="mt-2">
                   <a
                     href={MAP_URL}
@@ -835,7 +842,7 @@ function Index() {
             {openProject !== null ? t.galleryTitles[openProject] : ""}
           </DialogTitle>
           <DialogDescription className="text-xs uppercase text-muted-foreground">
-            {t.galleryHint}
+            {caps(t.galleryHint)}
           </DialogDescription>
           {openProject !== null && (
             <div className="mt-4 grid auto-rows-[110px] grid-cols-6 gap-3 md:auto-rows-[150px] md:gap-4">
