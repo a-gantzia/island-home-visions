@@ -38,6 +38,16 @@ import designBlueFront from "../assets/design-blue-front-800.webp";
 import designBlueSide from "../assets/design-blue-side-800.webp";
 import designPoolHouse from "../assets/design-pool-house-800.webp";
 import stoneGarden from "../assets/house-stone-garden-800.webp";
+import katoikiaBougainvilleaSmall from "../assets/katoikia-bougainvillea-small.webp";
+import katoikiaBougainvillea from "../assets/katoikia-bougainvillea.webp";
+import katoikiaOldHouseSmall from "../assets/katoikia-old-house-small.webp";
+import katoikiaOldHouse from "../assets/katoikia-old-house.webp";
+import katoikiaVineSmall from "../assets/katoikia-vine-small.webp";
+import katoikiaVine from "../assets/katoikia-vine.webp";
+import castleViewSmall from "../assets/leros-castle-view-small.webp";
+import castleView from "../assets/leros-castle-view.webp";
+import porchSmall from "../assets/leros-porch-small.webp";
+import porch from "../assets/leros-porch.webp";
 import alindaSmall from "../assets/house-alinda-800.webp";
 import alinda from "../assets/house-alinda.webp";
 import blueShuttersSmall from "../assets/house-blue-shutters-800.webp";
@@ -85,6 +95,17 @@ const galleries: Photo[][] = [
     { src: designBlueFront, small: designBlueFront },
     { src: designBlueSide, small: designBlueSide },
     { src: designPoolHouse, small: designPoolHouse },
+  ],
+  [
+    { src: castleView, small: castleViewSmall },
+    { src: harbour, small: harbourSmall },
+    { src: courtyard, small: courtyard },
+    { src: porch, small: porchSmall },
+  ],
+  [
+    { src: katoikiaOldHouse, small: katoikiaOldHouseSmall },
+    { src: katoikiaVine, small: katoikiaVineSmall },
+    { src: katoikiaBougainvillea, small: katoikiaBougainvilleaSmall },
   ],
 ];
 
@@ -145,7 +166,13 @@ const copy = {
     projectNames: ["House in Temenia", "House in Alinda", "3D designs"],
     projectTypes: ["Two storeys · 144 m²", "Two storeys", "Before construction"],
     viewGallery: "More photos",
-    galleryTitles: ["Houses we have built", "Houses we have built", "3D designs"],
+    galleryTitles: [
+      "Houses we have built",
+      "Houses we have built",
+      "3D designs",
+      "Leros",
+      "Katoikies on Leros",
+    ],
     galleryHint: "Tap a photo to see it larger.",
     meaningTitle: "What is a katoikia?",
     meaningBody:
@@ -252,8 +279,6 @@ const copy = {
     lerosTitle: "Our island.",
     lerosBody:
       "We have lived and worked on Leros since 1995. We love its quiet and the sea, which you can see from almost anywhere on the island. Every job we do stays here, next to our own homes, so we build each one as if it were our own.",
-    lerosHarbourAlt: "Fishing boats in a Leros harbour below the white village",
-    lerosCourtyardAlt: "A shaded stone courtyard on Leros with two director chairs and cats",
     closing: "Whatever your case, ask us.",
     contact: "Send us an email",
     location: "Lakki, Leros, Dodecanese, Greece",
@@ -278,6 +303,8 @@ const copy = {
       "Σπίτια που έχουμε χτίσει",
       "Σπίτια που έχουμε χτίσει",
       "Τρισδιάστατες μελέτες",
+      "Λέρος",
+      "Κατοικιές της Λέρου",
     ],
     galleryHint: "Πατήστε μια φωτογραφία για να τη δείτε μεγαλύτερη.",
     meaningTitle: "Τι είναι η κατοικιά;",
@@ -385,8 +412,6 @@ const copy = {
     lerosTitle: "Το νησί μας.",
     lerosBody:
       "Ζούμε και δουλεύουμε στη Λέρο από το 1995. Αγαπάμε την ησυχία της και τη θάλασσα, που τη βλέπεις σχεδόν από παντού. Κάθε έργο που κάνουμε μένει εδώ, δίπλα στα δικά μας σπίτια, γι' αυτό το φτιάχνουμε σαν να ήταν δικό μας.",
-    lerosHarbourAlt: "Ψαρόβαρκες σε λιμανάκι της Λέρου κάτω από το λευκό χωριό",
-    lerosCourtyardAlt: "Σκιερή πέτρινη αυλή στη Λέρο με δύο καρέκλες και γάτες",
     closing: "Για κάθε περίπτωση, συμβουλευτείτε μας.",
     contact: "Στείλτε μας email",
     location: "Λακκί, Λέρος, Δωδεκάνησα",
@@ -664,24 +689,23 @@ function Index() {
             </p>
           </div>
           <div className="grid grid-cols-5 gap-3 md:col-span-7">
-            <img
-              src={harbour}
-              srcSet={`${harbourSmall} 600w, ${harbour} 1200w`}
-              sizes="(min-width: 768px) 35vw, 60vw"
-              alt={t.lerosHarbourAlt}
-              width={1200}
-              height={1600}
-              loading="lazy"
-              className="col-span-3 aspect-[3/4] h-full w-full object-cover"
-            />
-            <img
-              src={courtyard}
-              alt={t.lerosCourtyardAlt}
-              width={900}
-              height={1200}
-              loading="lazy"
-              className="col-span-2 aspect-[3/4] h-full w-full object-cover"
-            />
+            {(galleries[3] ?? []).slice(0, 3).map((photo, index) => (
+              <button
+                key={photo.src}
+                type="button"
+                onClick={() => setOpenProject(3)}
+                className={`group overflow-hidden ${index === 0 ? "col-span-5 aspect-[16/10]" : index === 1 ? "col-span-3 aspect-[3/4]" : "col-span-2 aspect-[3/4]"}`}
+              >
+                <img
+                  src={photo.small}
+                  srcSet={`${photo.small} 600w, ${photo.src} 1200w`}
+                  sizes="(min-width: 768px) 50vw, 100vw"
+                  alt={`${t.galleryTitles[3]} (${index + 1})`}
+                  loading="lazy"
+                  className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                />
+              </button>
+            ))}
           </div>
         </div>
       </section>
@@ -693,6 +717,25 @@ function Index() {
             <p className="mt-6 max-w-2xl text-base leading-8 text-muted-foreground md:text-lg">
               {t.meaningBody}
             </p>
+            <div className="mt-12 grid grid-cols-3 gap-3">
+              {(galleries[4] ?? []).map((photo, index) => (
+                <button
+                  key={photo.src}
+                  type="button"
+                  onClick={() => setOpenProject(4)}
+                  className="group aspect-[4/3] overflow-hidden"
+                >
+                  <img
+                    src={photo.small}
+                    srcSet={`${photo.small} 600w, ${photo.src} 1200w`}
+                    sizes="(min-width: 768px) 22vw, 33vw"
+                    alt={`${t.galleryTitles[4]} (${index + 1})`}
+                    loading="lazy"
+                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                  />
+                </button>
+              ))}
+            </div>
           </div>
         </div>
       </section>
