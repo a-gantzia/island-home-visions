@@ -10,7 +10,8 @@ import {
   Users,
   X,
 } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { startMotion } from "../lib/motion";
 
 import {
   Accordion,
@@ -463,6 +464,7 @@ const copy = {
 function Index() {
   const [language, setLanguage] = useState<Language>("en");
   const [menuOpen, setMenuOpen] = useState(false);
+  useEffect(() => startMotion(), [language]);
   const [openProject, setOpenProject] = useState<number | null>(null);
   const [zoomed, setZoomed] = useState<string | null>(null);
 
@@ -575,8 +577,15 @@ function Index() {
       >
         <div className="relative grid items-center gap-12 md:grid-cols-12">
           <div className="md:col-span-7">
-            <p className="max-w-4xl font-display text-3xl leading-[1.18] md:text-5xl lg:text-6xl">
-              {t.intro}
+            <p
+              data-words
+              className="max-w-4xl font-display text-3xl leading-[1.18] md:text-5xl lg:text-6xl"
+            >
+              {t.intro.split(" ").map((word, index) => (
+                <span key={`${language}-${index}`} className="reveal-w">
+                  {word}{" "}
+                </span>
+              ))}
             </p>
             <dl className="mt-12 grid grid-cols-2 gap-y-10 md:mt-16 md:grid-cols-4">
               {t.figures.map((figure, index) => {
@@ -587,7 +596,11 @@ function Index() {
                     <dt className="mt-3 text-[11px] uppercase text-muted-foreground md:text-xs">
                       {caps(figure.label)}
                     </dt>
-                    <dd className="mt-1 font-display text-3xl text-primary md:text-5xl">
+                    <dd
+                      key={`${language}-${figure.value}`}
+                      data-count={figure.value}
+                      className="mt-1 font-display text-3xl text-primary md:text-5xl"
+                    >
                       {figure.value}
                     </dd>
                   </div>
@@ -635,9 +648,11 @@ function Index() {
               {t.team.map((member) => (
                 <li
                   key={member.name}
-                  className="flex flex-col gap-2 border-b border-border py-6 sm:flex-row sm:items-baseline sm:justify-between sm:gap-8"
+                  className="group flex flex-col gap-2 border-b border-border py-6 sm:flex-row sm:items-baseline sm:justify-between sm:gap-8"
                 >
-                  <h3 className="font-display text-2xl md:text-3xl">{member.name}</h3>
+                  <h3 className="font-display text-2xl transition-transform duration-300 group-hover:translate-x-2 group-active:translate-x-2 motion-reduce:transform-none md:text-3xl">
+                    {member.name}
+                  </h3>
                   {member.role && (
                     <p className="text-xs uppercase text-muted-foreground">{caps(member.role)}</p>
                   )}

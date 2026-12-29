@@ -288,3 +288,12 @@
 .island-house__leaves {
   stroke: #5f7d3a;
 }
+
+/* Intro words light up as they scroll into view (only once the script has started). */
+[data-words].motion-ok .reveal-w {
+  opacity: 0.18;
+  transition: opacity 0.3s ease;
+}
+[data-words].motion-ok .reveal-w.on {
+  opacity: 1;
+}
