@@ -14,9 +14,24 @@ export function startMotion(): () => void {
       words.forEach((w, i) => w.classList.toggle("on", i < lit));
     });
   };
-  const onScroll = () => requestAnimationFrame(update);
+  // Photos marked data-zoom ease from a slight zoom to full size as they scroll through view.
+  const zooms = Array.from(document.querySelectorAll<HTMLElement>("[data-zoom]"));
+  const zoom = () => {
+    zooms.forEach((el) => {
+      const rect = (el.parentElement ?? el).getBoundingClientRect();
+      if (rect.bottom < 0 || rect.top > window.innerHeight) return;
+      const seen = Math.min(1, Math.max(0, 1 - rect.bottom / (window.innerHeight + rect.height)));
+      el.style.transform = `scale(${1.12 - seen * 0.12})`;
+    });
+  };
+  const onScroll = () =>
+    requestAnimationFrame(() => {
+      update();
+      zoom();
+    });
   window.addEventListener("scroll", onScroll, { passive: true });
   update();
+  zoom();
 
   const countUp = (el: HTMLElement) => {
     const raw = el.dataset["count"] ?? "";

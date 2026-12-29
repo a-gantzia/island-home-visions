@@ -10,15 +10,9 @@ import {
   Users,
   X,
 } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { startMotion } from "../lib/motion";
 
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { IslandHouse } from "@/components/brand/IslandHouse";
 import { HouseMark, LogoLockup, Wordmark } from "@/components/brand/Logo";
@@ -227,7 +221,7 @@ const copy = {
       { name: "Giannis Ilias", role: "Designer" },
       { name: "Christos Gkamplias", role: "Designer" },
     ],
-    servicesTitle: "What we do.",
+    servicesTitle: "What we do",
     servicesIntro:
       "Every building has to suit its plot, and most plots on Leros are on a slope. Get the design wrong, and the result can be ugly or cost far more than it should.",
     services: [
@@ -308,6 +302,9 @@ const copy = {
     partnersBody:
       "For the legal side we work with local lawyers and notaries, and on site with the best crews on the island. We buy materials mostly from local suppliers to support the island's economy, unless you prefer something from elsewhere. You deal with us alone.",
     lerosTitle: "Our island.",
+    photosLabel: "Photos",
+    compareLabels: ["Day", "Evening"],
+    compareHint: "Drag the handle to compare day and evening",
     lerosBody:
       "We have lived and worked on Leros since 1995. We love its quiet, and the sea you can see from almost anywhere on the island. Everything we build stays here, next to our own homes, so we build it as if it were ours.",
     closing: "Whatever you need, ask us.",
@@ -367,7 +364,7 @@ const copy = {
       { name: "Γιάννης Ηλίας", role: "Σχεδιασμός" },
       { name: "Χρήστος Γκαμπλιάς", role: "Σχεδιασμός" },
     ],
-    servicesTitle: "Τι αναλαμβάνουμε.",
+    servicesTitle: "Τι αναλαμβάνουμε",
     servicesIntro:
       "Κάθε οικοδομή πρέπει να προσαρμόζεται στο οικόπεδό της, και τα περισσότερα οικόπεδα στο νησί μας είναι επικλινή. Ένας λάθος σχεδιασμός μπορεί να οδηγήσει σε αντιαισθητικές ή ασύμφορες λύσεις.",
     services: [
@@ -448,6 +445,9 @@ const copy = {
     partnersBody:
       "Για τα νομικά συνεργαζόμαστε με τοπικούς δικηγόρους και συμβολαιογράφους, και στο εργοτάξιο με τα καλύτερα συνεργεία του νησιού μας. Τα υλικά τα προμηθευόμαστε κυρίως από την τοπική αγορά, για να στηρίζουμε την οικονομία της Λέρου, εκτός αν προτιμάτε κάτι από αλλού. Εσείς μιλάτε μόνο με εμάς.",
     lerosTitle: "Το νησί μας.",
+    photosLabel: "Φωτογραφίες",
+    compareLabels: ["Μέρα", "Βράδυ"],
+    compareHint: "Σύρετε τη λαβή για να συγκρίνετε μέρα και βράδυ",
     lerosBody:
       "Ζούμε και δουλεύουμε στη Λέρο από το 1995. Αγαπάμε την ησυχία της και τη θάλασσα, που φαίνεται σχεδόν από παντού. Κάθε έργο που κάνουμε μένει εδώ, δίπλα στα δικά μας σπίτια, γι' αυτό το φτιάχνουμε σαν να ήταν δικό μας.",
     closing: "Για κάθε περίπτωση, συμβουλευτείτε μας.",
@@ -617,15 +617,27 @@ function Index() {
           <h2 className="font-display text-4xl md:text-6xl">{t.projects}</h2>
         </div>
         <div className="mx-auto grid max-w-[1600px] grid-cols-2 gap-x-4 gap-y-10 px-5 md:grid-cols-3 md:gap-x-8 md:gap-y-16 md:px-10">
-          {workCards.map((card, index) => (
-            <Project
-              key={card.photo.src}
-              image={card.photo.src}
-              small={card.photo.small}
-              title={t.projectNames[index] ?? ""}
-              onOpen={() => setOpenProject(card.gallery)}
-            />
-          ))}
+          {workCards.map((card, index) =>
+            card.gallery === 2 ? (
+              <CompareCard
+                key="compare"
+                before={card.photo}
+                after={{ src: designDusk, small: designDuskSmall }}
+                labels={t.compareLabels}
+                hint={t.compareHint}
+                title={t.projectNames[index] ?? ""}
+                onOpen={() => setOpenProject(card.gallery)}
+              />
+            ) : (
+              <Project
+                key={card.photo.src}
+                image={card.photo.src}
+                small={card.photo.small}
+                title={t.projectNames[index] ?? ""}
+                onOpen={() => setOpenProject(card.gallery)}
+              />
+            ),
+          )}
         </div>
       </section>
 
@@ -664,75 +676,69 @@ function Index() {
       </section>
 
       <section id="services" className="mx-auto max-w-[1600px] px-5 py-24 md:px-10 md:py-36">
-        <div className="grid gap-12 md:grid-cols-12">
-          <div className="md:col-span-8 md:col-start-5">
-            <h2 className="max-w-[20ch] font-display text-4xl leading-[1.08] md:text-5xl">
-              {t.servicesTitle}
-            </h2>
-            <p className="mt-6 max-w-[58ch] text-base leading-relaxed text-muted-foreground md:text-lg">
-              {t.servicesIntro}
-            </p>
-            <Accordion type="single" collapsible className="mt-12 border-y border-border md:mt-16">
-              {t.services.map((service) => (
-                <AccordionItem
-                  key={service.title}
-                  value={service.title}
-                  className="border-b border-border last:border-b-0"
+        <h2 className="font-display text-4xl leading-[1.05] md:text-6xl">{t.servicesTitle}</h2>
+        <p className="mt-6 max-w-[60ch] text-base leading-relaxed text-muted-foreground md:text-lg">
+          {t.servicesIntro}
+        </p>
+        <div className="mt-12 md:mt-16">
+          {t.services.map((service) => (
+            <details
+              key={service.title}
+              className="group border-t border-border py-5 last:border-b md:py-6"
+            >
+              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 [&::-webkit-details-marker]:hidden">
+                <h3 className="font-display text-2xl md:text-4xl">{service.title}</h3>
+                <span
+                  aria-hidden="true"
+                  className="grid size-10 shrink-0 place-items-center rounded-full border border-current text-xl leading-none transition duration-300 group-open:rotate-45 group-open:border-primary group-open:bg-primary group-open:text-primary-foreground"
                 >
-                  <AccordionTrigger className="py-7 text-left hover:no-underline md:py-9">
-                    <span className="font-display text-2xl md:text-4xl">{service.title}</span>
-                  </AccordionTrigger>
-                  <AccordionContent>
-                    <p className="mb-5 max-w-3xl text-base leading-relaxed">{service.body}</p>
-                    <ul className="mb-6 space-y-3 text-base leading-relaxed text-muted-foreground">
-                      {service.items.map((item) => (
-                        <li key={item} className="flex gap-3">
-                          <span className="mt-2 h-px w-4 shrink-0 bg-primary" />
-                          {item}
-                        </li>
-                      ))}
-                    </ul>
-                  </AccordionContent>
-                </AccordionItem>
-              ))}
-            </Accordion>
-            <div className="mt-16 md:mt-20">
-              <h3 className="font-display text-2xl md:text-3xl">{t.partnersTitle}</h3>
-              <p className="mt-3 max-w-[58ch] text-base leading-relaxed text-muted-foreground md:text-lg">
-                {t.partnersBody}
-              </p>
-            </div>
-          </div>
+                  +
+                </span>
+              </summary>
+              <p className="mt-4 max-w-3xl text-base leading-relaxed">{service.body}</p>
+              <ul className="mt-4 mb-2 max-w-3xl space-y-3 text-base leading-relaxed text-muted-foreground">
+                {service.items.map((item) => (
+                  <li key={item} className="flex gap-3">
+                    <span className="mt-3 h-px w-4 shrink-0 bg-primary" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </details>
+          ))}
+        </div>
+        <div className="mt-20 grid gap-4 md:mt-28 md:grid-cols-12 md:gap-12">
+          <h3 className="font-display text-2xl md:col-span-5 md:text-3xl">{t.partnersTitle}</h3>
+          <p className="max-w-[60ch] text-base leading-relaxed text-muted-foreground md:col-span-7 md:text-lg">
+            {t.partnersBody}
+          </p>
         </div>
       </section>
 
-      <section id="leros" className="bg-muted/40">
-        <div className="mx-auto grid max-w-[1600px] items-center gap-10 px-5 py-24 md:grid-cols-12 md:px-10 md:py-36">
-          <div className="md:col-span-5">
-            <h2 className="font-display text-4xl leading-[1.08] md:text-6xl">{t.lerosTitle}</h2>
-            <p className="mt-6 max-w-[48ch] text-base leading-8 text-muted-foreground md:text-lg">
-              {t.lerosBody}
-            </p>
-          </div>
-          <div className="grid aspect-[16/10] grid-cols-5 gap-3 md:col-span-7">
-            {(galleries[3] ?? []).map((photo, index) => (
-              <button
-                key={photo.src}
-                type="button"
-                onClick={() => setOpenProject(3)}
-                className={`group h-full overflow-hidden ${index === 0 ? "col-span-3" : "col-span-2"}`}
-              >
-                <img
-                  src={photo.small}
-                  srcSet={`${photo.small} 600w, ${photo.src} 1200w`}
-                  sizes="(min-width: 768px) 50vw, 100vw"
-                  alt={`${t.galleryTitles[3]} (${index + 1})`}
-                  loading="lazy"
-                  className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
-                />
-              </button>
-            ))}
-          </div>
+      <section
+        id="leros"
+        className="relative mx-3 h-[82svh] min-h-[520px] overflow-hidden rounded-[22px] text-white md:mx-4 md:h-[86svh]"
+      >
+        <img
+          src={castleViewSmall}
+          srcSet={`${castleViewSmall} 800w, ${castleView} 1600w`}
+          sizes="100vw"
+          alt={t.lerosTitle}
+          loading="lazy"
+          data-zoom
+          className="absolute inset-0 h-full w-full scale-110 object-cover motion-reduce:scale-100"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent from-40% to-[oklch(0.15_0.04_255/0.78)]" />
+        <button
+          type="button"
+          onClick={() => setOpenProject(3)}
+          className="absolute top-4 right-4 z-10 inline-flex min-h-11 items-center gap-1.5 rounded-full bg-white/90 px-4 text-sm text-foreground md:top-6 md:right-6"
+        >
+          {t.photosLabel} <ArrowUpRight size={15} />
+        </button>
+        <div className="absolute right-6 bottom-7 left-6 z-10 max-w-[640px] md:bottom-12 md:left-12">
+          <h2 className="font-display text-5xl leading-[1.02] md:text-7xl">{t.lerosTitle}</h2>
+          <p className="mt-4 text-base leading-relaxed text-white/90 md:text-lg">{t.lerosBody}</p>
         </div>
       </section>
 
@@ -905,6 +911,96 @@ function Index() {
         </DialogContent>
       </Dialog>
     </main>
+  );
+}
+
+// A photo pair with a handle: drag the handle (or use the arrow keys) to wipe between the two.
+// Only the handle captures the pointer, so the page scrolls normally everywhere else.
+function CompareCard({
+  before,
+  after,
+  labels,
+  hint,
+  title,
+  onOpen,
+}: {
+  before: Photo;
+  after: Photo;
+  labels: readonly string[];
+  hint: string;
+  title: string;
+  onOpen: () => void;
+}) {
+  const [pos, setPos] = useState(50);
+  const box = useRef<HTMLDivElement>(null);
+  const moveTo = (clientX: number) => {
+    const rect = box.current?.getBoundingClientRect();
+    if (!rect) return;
+    setPos(Math.min(100, Math.max(0, ((clientX - rect.left) / rect.width) * 100)));
+  };
+  return (
+    <article>
+      <div
+        ref={box}
+        data-compare
+        className="relative aspect-[4/3] overflow-hidden bg-muted select-none"
+      >
+        <img
+          src={after.small}
+          srcSet={`${after.small} 800w, ${after.src} 1600w`}
+          sizes="(min-width: 768px) 33vw, 50vw"
+          alt=""
+          loading="lazy"
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+        <img
+          data-top
+          src={before.small}
+          srcSet={`${before.small} 800w, ${before.src} 1600w`}
+          sizes="(min-width: 768px) 33vw, 50vw"
+          alt={title}
+          loading="lazy"
+          style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+        <span className="absolute top-2 left-2 rounded-full bg-white/90 px-2.5 py-1 text-[11px] text-foreground md:top-3 md:left-3 md:text-xs">
+          {labels[0]}
+        </span>
+        <span className="absolute top-2 right-2 rounded-full bg-black/55 px-2.5 py-1 text-[11px] text-white md:top-3 md:right-3 md:text-xs">
+          {labels[1]}
+        </span>
+        <span
+          data-line
+          className="absolute inset-y-0 w-0.5 -translate-x-1/2 bg-white"
+          style={{ left: `${pos}%` }}
+        />
+        <button
+          type="button"
+          role="slider"
+          aria-label={hint}
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={Math.round(pos)}
+          style={{ left: `${pos}%` }}
+          className="absolute top-1/2 grid size-11 -translate-x-1/2 -translate-y-1/2 cursor-ew-resize touch-none place-items-center rounded-full bg-white text-foreground shadow-[0_4px_14px_-4px_rgb(0_0_0/0.35)]"
+          onPointerDown={(event) => event.currentTarget.setPointerCapture(event.pointerId)}
+          onPointerMove={(event) => {
+            if (event.currentTarget.hasPointerCapture(event.pointerId)) moveTo(event.clientX);
+          }}
+          onKeyDown={(event) => {
+            if (event.key === "ArrowLeft") setPos((p) => Math.max(0, p - 5));
+            if (event.key === "ArrowRight") setPos((p) => Math.min(100, p + 5));
+          }}
+        >
+          <span aria-hidden="true" className="text-sm tracking-tight">
+            &#8249;&#8250;
+          </span>
+        </button>
+      </div>
+      <button type="button" onClick={onOpen} className="mt-3 block text-left md:mt-4">
+        <h3 className="font-display text-base md:text-xl">{title}</h3>
+      </button>
+    </article>
   );
 }
 
