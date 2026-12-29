@@ -3,6 +3,7 @@ import {
   Link,
   createRootRoute,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
@@ -73,15 +74,7 @@ export const Route = createRootRoute({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Katoikia | Civil Engineering on Leros, Greece" },
-      {
-        name: "description",
-        content:
-          "Civil engineering office in Lakki, Leros, run by Dionysis Gantzias since 1995. Design, supervision and construction, renovations, legalisations, energy certificates and property valuations.",
-      },
       { name: "author", content: "Katoikia" },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
       {
@@ -100,8 +93,11 @@ export const Route = createRootRoute({
 });
 
 function RootShell({ children }: { children: ReactNode }) {
+  // The English page lives under /en/; everything else is Greek.
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
+  const lang = /\/en\/?$/.test(pathname) ? "en" : "el";
   return (
-    <html lang="en">
+    <html lang={lang}>
       <head>
         <HeadContent />
       </head>
