@@ -177,7 +177,7 @@ const copy = {
   en: {
     nav: ["About", "Work", "Office", "Services", "Leros", "Contact"],
     eyebrow: "Katoikia · Leros, Greece",
-    hero: "Engineering and architecture on Leros.",
+    hero: "Engineering and architecture on Leros",
     scroll: "About us",
     intro: "Two generations, working on homes, businesses and public buildings since 1995.",
     projects: "Our work",
@@ -209,7 +209,7 @@ const copy = {
       { label: "Clients who return", value: "75%" },
       { label: "Islands", value: "3" },
     ],
-    officeTitle: "Our office in Lakki.",
+    officeTitle: "Our office in Lakki",
     officeBody:
       "The office belongs to Dionysis Gantzias, a civil engineer and graduate of the Aristotle University of Thessaloniki. He has worked on Leros since 1995, mainly on building projects, and is also a public works contractor, an energy inspector and a property valuer. In recent years the office has added architectural design. Reliable, careful work is what has kept clients coming back all these years.",
     familyBody: "Today two generations of the family work here, together with our team.",
@@ -301,13 +301,13 @@ const copy = {
     partnersTitle: "One point of contact",
     partnersBody:
       "For the legal side we work with local lawyers and notaries, and on site with the best crews on the island. We buy materials mostly from local suppliers to support the island's economy, unless you prefer something from elsewhere. You deal with us alone.",
-    lerosTitle: "Our island.",
+    lerosTitle: "Our island",
     photosLabel: "Photos",
     compareLabels: ["Day", "Evening"],
     compareHint: "Drag the handle to compare day and evening",
     lerosBody:
       "We have lived and worked on Leros since 1995. We love its quiet, and the sea you can see from almost anywhere on the island. Everything we build stays here, next to our own homes, so we build it as if it were ours.",
-    closing: "Whatever you need, ask us.",
+    closing: "Whatever you need, ask us",
     contact: "Send us an email",
     location: "Lakki, Leros, Dodecanese, Greece",
     emailLabel: "Email",
@@ -319,7 +319,7 @@ const copy = {
   el: {
     nav: ["Σχετικά", "Έργα", "Γραφείο", "Υπηρεσίες", "Λέρος", "Επικοινωνία"],
     eyebrow: "Katoikia · Λέρος",
-    hero: "Πολιτική μηχανική και αρχιτεκτονική στη Λέρο.",
+    hero: "Πολιτική μηχανική και αρχιτεκτονική στη Λέρο",
     scroll: "Σχετικά με εμάς",
     intro:
       "Δύο γενιές που δουλεύουν σε κατοικίες, επαγγελματικούς χώρους και δημόσια κτίρια από το 1995.",
@@ -352,7 +352,7 @@ const copy = {
       { label: "Πελάτες που επιστρέφουν", value: "75%" },
       { label: "Νησιά", value: "3" },
     ],
-    officeTitle: "Το γραφείο μας στο Λακκί.",
+    officeTitle: "Το γραφείο μας στο Λακκί",
     officeBody:
       "Το γραφείο ανήκει στον Διονύση Γαντζία, διπλωματούχο πολιτικό μηχανικό του Α.Π.Θ. Δραστηριοποιείται στη Λέρο από το 1995, κυρίως σε οικοδομικά έργα, και είναι επίσης εργολήπτης δημοσίων έργων, ενεργειακός επιθεωρητής και εκτιμητής ακινήτων. Τα τελευταία χρόνια το γραφείο αναλαμβάνει και αρχιτεκτονικές μελέτες. Η συνέπεια και η ποιότητα της δουλειάς μας είναι αυτά που μας ανέδειξαν όλα αυτά τα χρόνια.",
     familyBody: "Σήμερα στο γραφείο δουλεύουν δύο γενιές της οικογένειας, μαζί με την ομάδα μας.",
@@ -444,13 +444,13 @@ const copy = {
     partnersTitle: "Ένας συνομιλητής για όλο το έργο",
     partnersBody:
       "Για τα νομικά συνεργαζόμαστε με τοπικούς δικηγόρους και συμβολαιογράφους, και στο εργοτάξιο με τα καλύτερα συνεργεία του νησιού μας. Τα υλικά τα προμηθευόμαστε κυρίως από την τοπική αγορά, για να στηρίζουμε την οικονομία της Λέρου, εκτός αν προτιμάτε κάτι από αλλού. Εσείς μιλάτε μόνο με εμάς.",
-    lerosTitle: "Το νησί μας.",
+    lerosTitle: "Το νησί μας",
     photosLabel: "Φωτογραφίες",
     compareLabels: ["Μέρα", "Βράδυ"],
     compareHint: "Σύρετε τη λαβή για να συγκρίνετε μέρα και βράδυ",
     lerosBody:
       "Ζούμε και δουλεύουμε στη Λέρο από το 1995. Αγαπάμε την ησυχία της και τη θάλασσα, που φαίνεται σχεδόν από παντού. Κάθε έργο που κάνουμε μένει εδώ, δίπλα στα δικά μας σπίτια, γι' αυτό το φτιάχνουμε σαν να ήταν δικό μας.",
-    closing: "Για κάθε περίπτωση, συμβουλευτείτε μας.",
+    closing: "Για κάθε περίπτωση, συμβουλευτείτε μας",
     contact: "Στείλτε μας email",
     location: "Λακκί, Λέρος, Δωδεκάνησα",
     emailLabel: "Email",
