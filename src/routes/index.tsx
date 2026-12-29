@@ -206,7 +206,7 @@ const copy = {
     figures: [
       { label: "Years", value: "30+" },
       { label: "Projects", value: "1,000+" },
-      { label: "Clients who return", value: "75%" },
+      { label: "Returning clients", value: "75%" },
       { label: "Islands", value: "3" },
     ],
     officeTitle: "Our office in Lakki",
