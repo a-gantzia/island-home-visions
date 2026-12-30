@@ -178,7 +178,7 @@ const copy = {
   en: {
     nav: ["About", "Work", "Office", "Services", "Leros", "Contact"],
     eyebrow: "Katoikia · Leros, Greece",
-    hero: "Engineering and architecture on Leros",
+    hero: "Civil engineers and architects on Leros",
     scroll: "About us",
     intro: "Two generations, working on homes, businesses and public buildings since 1995.",
     projects: "Our work",
@@ -217,8 +217,8 @@ const copy = {
     familyYears: "A family office",
     team: [
       { name: "Dionysis Gantzias", role: "Civil Engineer, AUTh" },
-      { name: "Spyros Gantzias", role: "Architect & Civil Engineer" },
-      { name: "Giorgos Nikiforos", role: "Urban planner" },
+      { name: "Spyros Gantzias", role: "Architect & Civil Engineer, UTH" },
+      { name: "Giorgos Nikiforos", role: "Urban & Regional Planning Engineer, UTH" },
       { name: "Giannis Ilias", role: "Designer" },
       { name: "Christos Gkamplias", role: "Designer" },
     ],
@@ -320,7 +320,7 @@ const copy = {
   el: {
     nav: ["Σχετικά", "Έργα", "Γραφείο", "Υπηρεσίες", "Λέρος", "Επικοινωνία"],
     eyebrow: "Katoikia · Λέρος",
-    hero: "Πολιτική μηχανική και αρχιτεκτονική στη Λέρο",
+    hero: "Πολιτικοί μηχανικοί και αρχιτέκτονες στη Λέρο",
     scroll: "Σχετικά με εμάς",
     intro:
       "Δύο γενιές που δουλεύουν σε κατοικίες, επαγγελματικούς χώρους και δημόσια κτίρια από το 1995.",
@@ -359,11 +359,11 @@ const copy = {
     familyBody: "Σήμερα στο γραφείο δουλεύουν δύο γενιές της οικογένειας, μαζί με την ομάδα μας.",
     familyYears: "Οικογενειακό γραφείο",
     team: [
-      { name: "Διονύσης Γαντζίας", role: "Πολιτικός Μηχανικός Α.Π.Θ." },
-      { name: "Σπύρος Γαντζίας", role: "Αρχιτέκτων & Πολιτικός Μηχανικός" },
-      { name: "Γιώργος Νικηφόρος", role: "Πολεοδόμος" },
-      { name: "Γιάννης Ηλίας", role: "Σχεδιασμός" },
-      { name: "Χρήστος Γκαμπλιάς", role: "Σχεδιασμός" },
+      { name: "Διονύσης Γαντζίας", role: "Πολιτικός Μηχανικός, Α.Π.Θ." },
+      { name: "Σπύρος Γαντζίας", role: "Αρχιτέκτων & Πολιτικός Μηχανικός, Π.Θ." },
+      { name: "Γιώργος Νικηφόρος", role: "Χωροτάκτης - Πολεοδόμος Μηχανικός, Π.Θ." },
+      { name: "Γιάννης Ηλίας", role: "Σχεδιαστής" },
+      { name: "Χρήστος Γκαμπλιάς", role: "Σχεδιαστής" },
     ],
     servicesTitle: "Τι αναλαμβάνουμε",
     servicesIntro:

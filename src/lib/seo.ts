@@ -5,14 +5,14 @@ export const pageMeta = {
   el: {
     path: "/",
     locale: "el_GR",
-    title: "Πολιτικός μηχανικός & αρχιτέκτονας στη Λέρο | Κατοικιά",
+    title: "Πολιτικοί μηχανικοί & αρχιτέκτονες στη Λέρο | Κατοικιά",
     description:
       "Γραφείο πολιτικού μηχανικού και αρχιτεκτονικών μελετών στο Λακκί της Λέρου από το 1995. Μελέτες, άδειες δόμησης, επίβλεψη και κατασκευή, ανακαινίσεις, τακτοποιήσεις αυθαιρέτων, ενεργειακά πιστοποιητικά και εκτιμήσεις ακινήτων.",
   },
   en: {
     path: "/en/",
     locale: "en_GB",
-    title: "Katoikia | Civil Engineer & Architect on Leros, Greece",
+    title: "Katoikia | Civil Engineers & Architects on Leros, Greece",
     description:
       "Civil engineering and architecture office in Lakki, Leros, run by Dionysis Gantzias since 1995. Design, building permits, supervision and construction, renovations, legalisations, energy certificates and property valuations.",
   },
