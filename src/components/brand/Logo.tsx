@@ -28,12 +28,14 @@ export function HouseMark({ className, strokeWidth = 12 }: MarkProps) {
 
 /**
  * KATOIKIA in thin, wide geometric capitals, with the short bar over the
- * last A that marks the stress of κατοικιά.
+ * last A that marks the stress of κατοικιά. The K follows KyivType Sans
+ * Light, as in the office's logo file: a short level bar joins the stem
+ * to the point where the arm and leg meet.
  */
 export function Wordmark({ className, strokeWidth = 5.5 }: MarkProps) {
   return (
     <svg
-      viewBox="-6 -44 704 150"
+      viewBox="-6 -44 690 150"
       fill="none"
       stroke="currentColor"
       strokeWidth={strokeWidth}
@@ -42,8 +44,8 @@ export function Wordmark({ className, strokeWidth = 5.5 }: MarkProps) {
       aria-label="Katoikia"
       className={className}
     >
-      <path d="M2.75 0V100M74 0L6 53M28 36L77 100M86 100L133.5 0L181 100M101.7 67H165.3M186 2.75H275M230.5 0V100M410 0V100M460.75 0V100M532 0L464 53M486 36L535 100M572 0V100M600 100L646 0L692 100M615.2 67H676.8M636.5 -36H659.5" />
-      <ellipse cx="333.5" cy="50" rx="41.75" ry="47.25" />
+      <path d="M2.75 0V100M2.75 49H30M69 0L30 49L70 100M79 100L126.5 0L174 100M94.7 67H158.3M179 2.75H268M223.5 0V100M403 0V100M453.75 0V100M453.75 49H481M520 0L481 49L521 100M558 0V100M586 100L632 0L678 100M601.2 67H662.8M622.5 -36H645.5" />
+      <ellipse cx="326.5" cy="50" rx="41.75" ry="47.25" />
     </svg>
   );
 }
