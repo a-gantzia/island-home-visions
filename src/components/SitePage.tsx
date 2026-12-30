@@ -675,35 +675,28 @@ export function SitePage({ language }: { language: Language }) {
         </div>
       </section>
 
-      <section
-        id="services"
-        className="mx-auto grid max-w-[1600px] gap-8 px-5 py-16 md:grid-cols-12 md:gap-12 md:px-10 md:py-24"
-      >
-        <div className="md:col-span-4">
-          <h2 className="font-display text-3xl leading-[1.05] md:text-4xl">{t.servicesTitle}</h2>
-          <p className="mt-4 max-w-[60ch] text-[15px] leading-relaxed text-muted-foreground">
-            {t.servicesIntro}
-          </p>
-        </div>
-        <div className="md:col-span-8">
+      <section id="services" className="mx-auto max-w-[1600px] px-5 py-24 md:px-10 md:py-36">
+        <h2 className="font-display text-3xl leading-[1.05] md:text-5xl">{t.servicesTitle}</h2>
+        <p className="mt-5 max-w-[60ch] text-[15px] leading-relaxed text-muted-foreground md:text-base">
+          {t.servicesIntro}
+        </p>
+        <div className="mt-12 md:mt-16">
           {t.services.map((service) => (
             <details
               key={service.title}
-              className="group border-t border-border/70 py-2 last:border-b"
+              className="group border-t border-border py-5 last:border-b md:py-6"
             >
               <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 [&::-webkit-details-marker]:hidden">
-                <h3 className="text-[15px] text-foreground/80 md:text-base">{service.title}</h3>
+                <h3 className="font-display text-lg md:text-2xl">{service.title}</h3>
                 <span
                   aria-hidden="true"
-                  className="grid size-6 shrink-0 place-items-center text-base leading-none font-light text-muted-foreground/70 transition duration-300 group-open:rotate-45 group-open:text-primary"
+                  className="grid size-9 shrink-0 place-items-center rounded-full border border-current text-lg leading-none transition duration-300 group-open:rotate-45 group-open:border-primary group-open:bg-primary group-open:text-primary-foreground"
                 >
                   +
                 </span>
               </summary>
-              <p className="mt-1 max-w-3xl text-sm leading-relaxed text-foreground/80">
-                {service.body}
-              </p>
-              <ul className="mt-2 mb-3 max-w-3xl space-y-1.5 text-sm leading-relaxed text-muted-foreground">
+              <p className="mt-4 max-w-3xl text-[15px] leading-relaxed">{service.body}</p>
+              <ul className="mt-4 mb-2 max-w-3xl space-y-3 text-[15px] leading-relaxed text-muted-foreground">
                 {service.items.map((item) => (
                   <li key={item} className="flex gap-3">
                     <span className="mt-3 h-px w-4 shrink-0 bg-primary" />
@@ -714,9 +707,9 @@ export function SitePage({ language }: { language: Language }) {
             </details>
           ))}
         </div>
-        <div className="mt-6 md:col-span-8 md:col-start-5 md:mt-4">
-          <h3 className="font-display text-xl md:text-2xl">{t.partnersTitle}</h3>
-          <p className="mt-3 max-w-[60ch] text-[15px] leading-relaxed text-muted-foreground">
+        <div className="mt-20 grid gap-4 md:mt-28 md:grid-cols-12 md:gap-12">
+          <h3 className="font-display text-xl md:col-span-5 md:text-2xl">{t.partnersTitle}</h3>
+          <p className="max-w-[60ch] text-[15px] leading-relaxed text-muted-foreground md:col-span-7 md:text-base">
             {t.partnersBody}
           </p>
         </div>
