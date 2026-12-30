@@ -687,7 +687,9 @@ export function SitePage({ language }: { language: Language }) {
               className="group border-t border-border py-5 last:border-b md:py-6"
             >
               <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 [&::-webkit-details-marker]:hidden">
-                <h3 className="font-display text-lg md:text-2xl">{service.title}</h3>
+                <h3 className="font-display text-lg transition-transform duration-300 group-hover:translate-x-2 group-active:translate-x-2 group-open:translate-x-2 motion-reduce:transform-none md:text-2xl">
+                  {service.title}
+                </h3>
                 <span
                   aria-hidden="true"
                   className="grid size-9 shrink-0 place-items-center rounded-full border border-current text-lg leading-none transition duration-300 group-open:rotate-45 group-open:border-primary group-open:bg-primary group-open:text-primary-foreground"
