@@ -484,7 +484,7 @@ export function SitePage({ language }: { language: Language }) {
             className="flex items-center gap-3 text-hero-foreground"
           >
             <HouseMark className="h-6 w-auto md:h-7" strokeWidth={20} />
-            <Wordmark className="h-[18px] w-auto md:h-5" strokeWidth={8} />
+            <Wordmark className="h-[18px] w-auto md:h-5" />
           </a>
           <nav className="hidden items-center gap-6 md:flex lg:gap-8">
             {navIds.map((id, index) => (

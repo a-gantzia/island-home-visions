@@ -1,3 +1,5 @@
+import { useId } from "react";
+
 /*
  * The Katoikia mark, redrawn from the office's business card.
  * Both pieces are single-stroke line drawings that take the current text
@@ -7,7 +9,7 @@
 type MarkProps = { className?: string; strokeWidth?: number };
 
 /** The low island house with its courtyard wall, arched door and steps. */
-export function HouseMark({ className, strokeWidth = 12 }: MarkProps) {
+export function HouseMark({ className, strokeWidth = 15 }: MarkProps) {
   return (
     <svg
       viewBox="30 28 1004 370"
@@ -27,15 +29,17 @@ export function HouseMark({ className, strokeWidth = 12 }: MarkProps) {
 }
 
 /**
- * KATOIKIA in thin, wide geometric capitals, with the short bar over the
- * last A that marks the stress of κατοικιά. The K follows KyivType Sans
- * Light, as in the office's logo file: a short level bar joins the stem
- * to the point where the arm and leg meet.
+ * KATOIKIA traced from the office's logo file, which is set in KyivType Sans
+ * Light: the K has a short level bar from the stem to where its arm and leg
+ * meet, the A has a flat top, and the thin bar over the last A marks the
+ * stress of κατοικιά. Units: cap height 100. The letters are clipped to the
+ * cap height so the diagonals end flat, as in the font.
  */
-export function Wordmark({ className, strokeWidth = 5.5 }: MarkProps) {
+export function Wordmark({ className, strokeWidth = 8.47 }: MarkProps) {
+  const clipId = `katoikia-caps-${useId().replace(/:/g, "")}`;
   return (
     <svg
-      viewBox="-6 -44 690 150"
+      viewBox="-1 -39 708 142"
       fill="none"
       stroke="currentColor"
       strokeWidth={strokeWidth}
@@ -44,8 +48,17 @@ export function Wordmark({ className, strokeWidth = 5.5 }: MarkProps) {
       aria-label="Katoikia"
       className={className}
     >
-      <path d="M2.75 0V100M2.75 49H30M69 0L30 49L70 100M79 100L126.5 0L174 100M94.7 67H158.3M179 2.75H268M223.5 0V100M403 0V100M453.75 0V100M453.75 49H481M520 0L481 49L521 100M558 0V100M586 100L632 0L678 100M601.2 67H662.8M622.5 -36H645.5" />
-      <ellipse cx="326.5" cy="50" rx="41.75" ry="47.25" />
+      <defs>
+        <clipPath id={clipId}>
+          <rect x="-10" y="0" width="730" height="100" />
+        </clipPath>
+      </defs>
+      <path
+        clipPath={`url(#${clipId})`}
+        d="M4.24 0V100M4.24 50H29.5M75.4 -6L29.5 50L75.8 106M90.69 106L136.8 -2.82L183 106M107.2 66.95H166.4M189.83 4.24H279.66M234.75 0V100M417.8 0V100M470.34 0V100M470.34 50H495.6M541.5 -6L495.6 50L541.9 106M577.12 0V100M611.03 106L657.12 -2.81L703.34 106M627.57 66.95H686.74"
+      />
+      <ellipse cx="338.98" cy="50.85" rx="39.83" ry="46.61" />
+      <path d="M647.46 -34.75H671.19" strokeWidth={5.08} />
     </svg>
   );
 }
