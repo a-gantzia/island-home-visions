@@ -133,10 +133,7 @@ const collageTiles = [
 const navIds = ["introduction", "projects", "office", "services", "leros", "contact"];
 
 const EMAIL = "office@katoikia.com.gr";
-const PHONES = [
-  { key: "office", display: "+30 22470 28118", tel: "+302247028118" },
-  { key: "mobile", display: "+30 698 413 0417", tel: "+306984130417" },
-] as const;
+const PHONES = [{ key: "office", display: "+30 22470 28118", tel: "+302247028118" }] as const;
 const MAP_URL = "https://maps.app.goo.gl/mLjfRJeqDZSeVwCL9";
 
 // Business details in the form search engines read (schema.org).
@@ -313,7 +310,6 @@ const copy = {
     location: "Lakki, Leros, Dodecanese, Greece",
     emailLabel: "Email",
     phoneLabel: "Phone",
-    phoneKinds: { office: "Office", mobile: "Mobile" },
     findUsLabel: "Find the office",
     openMap: "Open in Google Maps",
   },
@@ -456,7 +452,6 @@ const copy = {
     location: "Λακκί, Λέρος, Δωδεκάνησα",
     emailLabel: "Email",
     phoneLabel: "Τηλέφωνο",
-    phoneKinds: { office: "Γραφείο", mobile: "Κινητό" },
     findUsLabel: "Πού θα μας βρείτε",
     openMap: "Άνοιγμα στους Χάρτες Google",
   },
@@ -680,28 +675,35 @@ export function SitePage({ language }: { language: Language }) {
         </div>
       </section>
 
-      <section id="services" className="mx-auto max-w-[1600px] px-5 py-24 md:px-10 md:py-36">
-        <h2 className="font-display text-4xl leading-[1.05] md:text-6xl">{t.servicesTitle}</h2>
-        <p className="mt-6 max-w-[60ch] text-base leading-relaxed text-muted-foreground md:text-lg">
-          {t.servicesIntro}
-        </p>
-        <div className="mt-10 md:mt-12">
+      <section
+        id="services"
+        className="mx-auto grid max-w-[1600px] gap-8 px-5 py-16 md:grid-cols-12 md:gap-12 md:px-10 md:py-24"
+      >
+        <div className="md:col-span-4">
+          <h2 className="font-display text-3xl leading-[1.05] md:text-4xl">{t.servicesTitle}</h2>
+          <p className="mt-4 max-w-[60ch] text-[15px] leading-relaxed text-muted-foreground">
+            {t.servicesIntro}
+          </p>
+        </div>
+        <div className="md:col-span-8">
           {t.services.map((service) => (
             <details
               key={service.title}
-              className="group border-t border-border py-3 last:border-b md:py-4"
+              className="group border-t border-border/70 py-2 last:border-b"
             >
               <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 [&::-webkit-details-marker]:hidden">
-                <h3 className="font-display text-lg md:text-2xl">{service.title}</h3>
+                <h3 className="text-[15px] text-foreground/80 md:text-base">{service.title}</h3>
                 <span
                   aria-hidden="true"
-                  className="grid size-8 shrink-0 place-items-center text-xl leading-none font-light text-muted-foreground transition duration-300 group-open:rotate-45 group-open:text-primary"
+                  className="grid size-6 shrink-0 place-items-center text-base leading-none font-light text-muted-foreground/70 transition duration-300 group-open:rotate-45 group-open:text-primary"
                 >
                   +
                 </span>
               </summary>
-              <p className="mt-2 max-w-3xl text-[15px] leading-relaxed">{service.body}</p>
-              <ul className="mt-3 mb-2 max-w-3xl space-y-2 text-[15px] leading-relaxed text-muted-foreground">
+              <p className="mt-1 max-w-3xl text-sm leading-relaxed text-foreground/80">
+                {service.body}
+              </p>
+              <ul className="mt-2 mb-3 max-w-3xl space-y-1.5 text-sm leading-relaxed text-muted-foreground">
                 {service.items.map((item) => (
                   <li key={item} className="flex gap-3">
                     <span className="mt-3 h-px w-4 shrink-0 bg-primary" />
@@ -712,9 +714,9 @@ export function SitePage({ language }: { language: Language }) {
             </details>
           ))}
         </div>
-        <div className="mt-20 grid gap-4 md:mt-28 md:grid-cols-12 md:gap-12">
-          <h3 className="font-display text-2xl md:col-span-5 md:text-3xl">{t.partnersTitle}</h3>
-          <p className="max-w-[60ch] text-base leading-relaxed text-muted-foreground md:col-span-7 md:text-lg">
+        <div className="mt-6 md:col-span-8 md:col-start-5 md:mt-4">
+          <h3 className="font-display text-xl md:text-2xl">{t.partnersTitle}</h3>
+          <p className="mt-3 max-w-[60ch] text-[15px] leading-relaxed text-muted-foreground">
             {t.partnersBody}
           </p>
         </div>
@@ -803,17 +805,14 @@ export function SitePage({ language }: { language: Language }) {
             <dl className="mt-12 grid max-w-4xl gap-8 text-base sm:grid-cols-3">
               <div>
                 <dt className="text-xs uppercase text-hero-foreground/60">{caps(t.phoneLabel)}</dt>
-                {PHONES.map((phone, index) => (
-                  <dd key={phone.key} className={index === 0 ? "mt-2" : "mt-3"}>
+                {PHONES.map((phone) => (
+                  <dd key={phone.key} className="mt-2">
                     <a
                       href={`tel:${phone.tel}`}
                       className="border-b border-hero-foreground/40 pb-1 hover:border-hero-foreground"
                     >
                       {phone.display}
                     </a>
-                    <span className="ml-2 text-xs text-hero-foreground/60">
-                      {t.phoneKinds[phone.key]}
-                    </span>
                   </dd>
                 ))}
               </div>
