@@ -1,6 +1,7 @@
 // Turns the server build into a static site for GitHub Pages:
 // starts the built server, saves the Greek home page as index.html (and 404.html)
-// and the English page as en/index.html, then stops the server.
+// the English page as en/index.html and the private feedback copy as
+// sxolia/index.html, then stops the server.
 import { spawn } from "node:child_process";
 import { mkdir, writeFile } from "node:fs/promises";
 
@@ -30,6 +31,10 @@ try {
   await mkdir(".output/public/en", { recursive: true });
   await writeFile(".output/public/en/index.html", enHtml);
   console.log(`Saved the English page (${enHtml.length} bytes).`);
+  const sxolia = await fetch(`http://localhost:${port}${base}sxolia/`);
+  if (!sxolia.ok) throw new Error(`Feedback page returned ${sxolia.status}`);
+  await mkdir(".output/public/sxolia", { recursive: true });
+  await writeFile(".output/public/sxolia/index.html", await sxolia.text());
   await writeFile(".output/public/404.html", html);
   await writeFile(".output/public/.nojekyll", "");
   console.log(`Saved the home page (${html.length} bytes) as static HTML.`);
