@@ -170,8 +170,8 @@ const copy = {
     intro: "Two generations, working on homes, businesses and public buildings since 1995.",
     projects: "Our work",
     projectNames: [
-      "Two-storey house",
-      "Family home",
+      "Two-storey house in Temenia",
+      "Two-storey house in Alinda",
       "Stone house",
       "Hillside house",
       "Two houses",
@@ -311,8 +311,8 @@ const copy = {
       "Δύο γενιές που δουλεύουν σε κατοικίες, επαγγελματικούς χώρους και δημόσια κτίρια από το 1995.",
     projects: "Τα έργα μας",
     projectNames: [
-      "Διώροφη κατοικία",
-      "Οικογενειακή κατοικία",
+      "Διώροφη κατοικία στα Τεμένια",
+      "Διώροφη κατοικία στα Άλιντα",
       "Πέτρινη κατοικία",
       "Κατοικία σε πλαγιά",
       "Δύο κατοικίες",
