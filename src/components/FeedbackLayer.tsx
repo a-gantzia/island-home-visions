@@ -154,7 +154,7 @@ export function FeedbackLayer() {
   const [, setTick] = useState(0);
   const modeRef = useRef(mode);
   modeRef.current = mode;
-  const ready = Boolean(FEEDBACK.formAction && FEEDBACK.csv);
+  const ready = Boolean(FEEDBACK.formAction);
 
   const load = useCallback(async () => {
     let remote: Pin[] = [];
