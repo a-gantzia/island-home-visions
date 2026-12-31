@@ -9,7 +9,7 @@ export const FEEDBACK = {
     name: "entry.1252959485",
     place: "entry.62194019",
   },
-  csv: "",
+  csv: "https://docs.google.com/spreadsheets/d/e/2PACX-1vR0Ppht-OrWHES9CxxO536yUnjK6gxXaNa0B5mR0Ul_Ve3-aYttQaadDDmUPGQb5SBwwi57liucd0_x/pub?gid=148645122&single=true&output=csv",
 };
 
 export const FEEDBACK_SECTIONS: Record<string, string> = {
